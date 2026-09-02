@@ -1,0 +1,2513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Job, estimate and invoice management for an independent renovation and moving contractor.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%94%A8%3C%2Ftext%3E%3C%2Fsvg%3E">
+<title>KJC Jobsite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --ground:#EDF0F2; --surface:#FFFFFF; --surface-2:#F6F8F9; --surface-3:#EAEEF1;
+  --ink:#12171B; --ink-2:#57626A; --ink-3:#87929A;
+  --line:#D5DCE1; --line-2:#E6EBEE;
+  --brand:#12467E; --brand-2:#2E6DB4; --brand-soft:#E3ECF7; --brand-ink:#FFFFFF;
+  --good:#157F5B; --good-soft:#E0F1EA;
+  --warn:#A8730B; --warn-soft:#F8EEDA;
+  --crit:#C0392B; --crit-soft:#FAE5E2;
+  --shadow:0 1px 2px rgba(18,23,27,.06), 0 8px 24px rgba(18,23,27,.08);
+  --r:3px;
+  --f-display:'Archivo','Helvetica Neue',Arial,sans-serif;
+  --f-body:'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif;
+  --f-mono:'IBM Plex Mono','SFMono-Regular',Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#0D1115; --surface:#161B20; --surface-2:#1B2228; --surface-3:#222B33;
+    --ink:#E6EBEE; --ink-2:#98A4AC; --ink-3:#6C7982;
+    --line:#28313A; --line-2:#1F272E;
+    --brand:#6BA6E8; --brand-2:#6BA6E8; --brand-soft:#16283C; --brand-ink:#0D1115;
+    --good:#43B98B; --good-soft:#122E25;
+    --warn:#E0A32E; --warn-soft:#332810;
+    --crit:#E8736A; --crit-soft:#3A1E1C;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 12px 32px rgba(0,0,0,.5);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0D1115; --surface:#161B20; --surface-2:#1B2228; --surface-3:#222B33;
+  --ink:#E6EBEE; --ink-2:#98A4AC; --ink-3:#6C7982;
+  --line:#28313A; --line-2:#1F272E;
+  --brand:#6BA6E8; --brand-2:#6BA6E8; --brand-soft:#16283C; --brand-ink:#0D1115;
+  --good:#43B98B; --good-soft:#122E25;
+  --warn:#E0A32E; --warn-soft:#332810;
+  --crit:#E8736A; --crit-soft:#3A1E1C;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 12px 32px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--ground); color:var(--ink);
+  font-family:var(--f-body); font-size:14px; line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:var(--f-display); margin:0; text-wrap:balance; letter-spacing:-.01em}
+button,input,select,textarea{font:inherit; color:inherit}
+a{color:var(--brand-2)}
+:focus-visible{outline:2px solid var(--brand-2); outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms !important; transition-duration:.001ms !important}}
+
+/* ---------- shell ---------- */
+#app{display:grid; grid-template-columns:236px 1fr; height:100dvh; min-height:560px}
+#rail{
+  background:var(--surface); border-right:1px solid var(--line);
+  display:flex; flex-direction:column; overflow:hidden;
+}
+.brand{padding:18px 18px 16px; border-bottom:1px solid var(--line-2)}
+.brand .mark{
+  display:inline-flex; align-items:center; gap:8px; font-family:var(--f-display);
+  font-weight:700; font-size:16px; letter-spacing:-.02em; line-height:1.15;
+}
+.brand .chip{
+  width:22px; height:22px; flex:0 0 22px; border-radius:2px; background:var(--brand);
+  color:var(--brand-ink); font-size:10px; font-family:var(--f-mono); font-weight:600;
+  display:grid; place-items:center; letter-spacing:0;
+}
+.brand .sub{
+  margin-top:5px; font-size:10.5px; text-transform:uppercase; letter-spacing:.12em;
+  color:var(--ink-3); font-weight:500;
+}
+nav{padding:10px 10px; display:flex; flex-direction:column; gap:1px; overflow-y:auto; flex:1}
+.navbtn{
+  display:flex; align-items:center; gap:10px; width:100%; text-align:left;
+  padding:8px 10px; border:0; background:transparent; border-radius:var(--r);
+  color:var(--ink-2); cursor:pointer; font-size:13.5px; font-weight:500;
+}
+.navbtn svg{width:16px; height:16px; flex:0 0 16px; opacity:.75}
+.navbtn:hover{background:var(--surface-2); color:var(--ink)}
+.navbtn[aria-current="true"]{background:var(--brand-soft); color:var(--brand); font-weight:600}
+.navbtn[aria-current="true"] svg{opacity:1}
+.navbtn .count{
+  margin-left:auto; font-family:var(--f-mono); font-size:11px; color:var(--ink-3);
+  font-variant-numeric:tabular-nums;
+}
+.navbtn[aria-current="true"] .count{color:var(--brand)}
+.railfoot{padding:12px 14px; border-top:1px solid var(--line-2); font-size:11px; color:var(--ink-3)}
+.sync{display:flex; align-items:center; gap:7px}
+.sync .dot{width:6px; height:6px; border-radius:50%; background:var(--good); flex:0 0 6px}
+.sync.local .dot{background:var(--warn)}
+.sync.off .dot{background:var(--ink-3)}
+
+#main{overflow-y:auto; display:flex; flex-direction:column; min-width:0}
+#main > *{flex-shrink:0; min-width:0}
+.topbar{
+  position:sticky; top:0; z-index:20; background:var(--ground);
+  border-bottom:1px solid var(--line); padding:16px 26px 14px;
+  display:flex; align-items:flex-end; gap:16px; flex-wrap:wrap;
+}
+.topbar h1{font-size:21px; font-weight:600}
+.topbar .crumb{
+  font-size:10.5px; text-transform:uppercase; letter-spacing:.12em;
+  color:var(--ink-3); font-weight:600; margin-bottom:3px;
+}
+.topbar .acts{margin-left:auto; display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+.page{padding:22px 26px 60px; display:flex; flex-direction:column; gap:20px}
+
+/* ---------- controls ---------- */
+.btn{
+  display:inline-flex; align-items:center; gap:7px; padding:7px 13px;
+  border:1px solid var(--line); background:var(--surface); color:var(--ink);
+  border-radius:var(--r); cursor:pointer; font-size:13px; font-weight:500; white-space:nowrap;
+}
+.btn:hover{background:var(--surface-2); border-color:var(--ink-3)}
+.btn svg{width:14px; height:14px}
+.btn.primary{background:var(--brand); border-color:var(--brand); color:var(--brand-ink); font-weight:600}
+.btn.primary:hover{background:var(--brand-2); border-color:var(--brand-2)}
+.btn.danger{color:var(--crit); border-color:var(--line)}
+.btn.danger:hover{background:var(--crit-soft); border-color:var(--crit)}
+.btn.sm{padding:4px 9px; font-size:12px}
+.btn.ghost{border-color:transparent; background:transparent; color:var(--ink-2)}
+.btn.ghost:hover{background:var(--surface-2); color:var(--ink)}
+.btn:disabled{opacity:.45; cursor:not-allowed}
+.seg{display:inline-flex; border:1px solid var(--line); border-radius:var(--r); overflow:hidden; background:var(--surface)}
+.seg button{
+  border:0; background:transparent; padding:6px 11px; font-size:12.5px; cursor:pointer;
+  color:var(--ink-2); border-right:1px solid var(--line-2); font-weight:500;
+}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--brand-soft); color:var(--brand); font-weight:600}
+.seg button:hover:not([aria-pressed="true"]){background:var(--surface-2)}
+input[type=text],input[type=number],input[type=date],input[type=time],input[type=email],input[type=tel],select,textarea{
+  width:100%; padding:7px 10px; border:1px solid var(--line); border-radius:var(--r);
+  background:var(--surface); font-size:13.5px;
+}
+textarea{resize:vertical; min-height:70px; line-height:1.55}
+input::placeholder,textarea::placeholder{color:var(--ink-3)}
+.search{position:relative; min-width:200px}
+.search svg{position:absolute; left:9px; top:50%; transform:translateY(-50%); width:14px; height:14px; color:var(--ink-3)}
+.search input{padding-left:29px}
+label.fld{display:flex; flex-direction:column; gap:5px}
+label.fld > span{
+  font-size:10.5px; text-transform:uppercase; letter-spacing:.1em;
+  color:var(--ink-2); font-weight:600;
+}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:13px}
+.grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:13px}
+.chk{display:flex; align-items:center; gap:8px; font-size:13px; cursor:pointer}
+.chk input{width:15px; height:15px; accent-color:var(--brand-2)}
+
+/* ---------- surfaces ---------- */
+.card{background:var(--surface); border:1px solid var(--line); border-radius:var(--r)}
+.card > header{
+  padding:12px 15px; border-bottom:1px solid var(--line-2);
+  display:flex; align-items:center; gap:10px;
+}
+.card > header h2{font-size:13px; font-weight:600; letter-spacing:.01em}
+.card > header .hint{font-size:11.5px; color:var(--ink-3); margin-left:auto; font-weight:500}
+.card .body{padding:15px}
+.eyebrow{
+  font-size:10.5px; text-transform:uppercase; letter-spacing:.12em;
+  color:var(--ink-3); font-weight:600;
+}
+.cols{display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start}
+.cols.wide{grid-template-columns:1.55fr 1fr}
+/* grid/flex items default to min-width:auto and refuse to shrink below
+   their content — every column here must be allowed to narrow */
+.cols > *,.tiles > *,.card{min-width:0}
+
+/* ---------- stat tiles ---------- */
+.tiles{display:grid; grid-template-columns:repeat(auto-fit,minmax(148px,1fr)); gap:10px}
+.tile{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:14px 15px 15px; display:flex; flex-direction:column; gap:5px;
+}
+.tile .k{font-size:10.5px; text-transform:uppercase; letter-spacing:.1em; color:var(--ink-2); font-weight:600}
+.tile .v{font-family:var(--f-display); font-size:25px; font-weight:600; letter-spacing:-.02em; font-variant-numeric:tabular-nums; line-height:1.1}
+.tile .n{font-size:11.5px; color:var(--ink-3)}
+.tile .v.crit{color:var(--crit)} .tile .v.good{color:var(--good)} .tile .v.warn{color:var(--warn)}
+
+/* ---------- tables ---------- */
+.tw{overflow-x:auto}
+table{width:100%; border-collapse:collapse; font-size:13px}
+th{
+  text-align:left; font-size:10.5px; text-transform:uppercase; letter-spacing:.1em;
+  color:var(--ink-3); font-weight:600; padding:9px 12px; border-bottom:1px solid var(--line);
+  white-space:nowrap; background:var(--surface);
+}
+td{padding:10px 12px; border-bottom:1px solid var(--line-2); vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tr.click{cursor:pointer}
+tr.click:hover td{background:var(--surface-2)}
+.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap}
+.mono{font-family:var(--f-mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+.tid{font-family:var(--f-mono); font-size:12px; color:var(--ink-2)}
+.strong{font-weight:600}
+.muted{color:var(--ink-3)}
+.wrap{min-width:150px}
+
+/* ---------- status ---------- */
+.st{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:500; white-space:nowrap}
+.st i{width:8px; height:8px; border-radius:1px; flex:0 0 8px; background:var(--ink-3); display:block}
+.st.good i{background:var(--good)} .st.good{color:var(--good)}
+.st.warn i{background:var(--warn)} .st.warn{color:var(--warn)}
+.st.crit i{background:var(--crit)} .st.crit{color:var(--crit)}
+.st.info i{background:var(--brand-2)} .st.info{color:var(--brand-2)}
+.st.idle i{background:transparent; border:1.5px solid var(--ink-3)} .st.idle{color:var(--ink-2)}
+.tag{
+  display:inline-flex; align-items:center; gap:5px; padding:2px 7px; border-radius:2px;
+  font-size:10.5px; font-weight:600; text-transform:uppercase; letter-spacing:.08em;
+  border:1px solid var(--line); color:var(--ink-2); background:var(--surface-2);
+}
+.tag.reno{color:var(--brand); background:var(--brand-soft); border-color:transparent}
+.tag.moving{color:var(--ink); background:var(--surface-3); border-color:transparent}
+
+/* ---------- misc blocks ---------- */
+.empty{padding:38px 24px; text-align:center; color:var(--ink-2); display:flex; flex-direction:column; align-items:center; gap:11px}
+.empty h3{font-size:15px; font-weight:600; color:var(--ink)}
+.empty p{margin:0; font-size:13px; max-width:44ch; line-height:1.55}
+.rowlist{display:flex; flex-direction:column}
+.rowitem{
+  display:flex; gap:12px; align-items:center; padding:11px 15px;
+  border-bottom:1px solid var(--line-2); cursor:pointer;
+}
+.rowitem:last-child{border-bottom:0}
+.rowitem:hover{background:var(--surface-2)}
+.rowitem .when{
+  font-family:var(--f-mono); font-size:11px; color:var(--ink-2); width:58px; flex:0 0 58px;
+  line-height:1.35; text-transform:uppercase;
+}
+.rowitem .who{flex:1; min-width:0}
+.rowitem .who b{display:block; font-weight:600; font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.rowitem .who span{display:block; font-size:12px; color:var(--ink-3); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.kv{display:grid; grid-template-columns:auto 1fr; gap:7px 16px; font-size:13px; align-items:baseline}
+.kv dt{color:var(--ink-3); font-size:11px; text-transform:uppercase; letter-spacing:.08em; font-weight:600; white-space:nowrap}
+.kv dd{margin:0}
+.totals{display:flex; flex-direction:column; gap:7px; margin-left:auto; min-width:250px}
+.totals .r{display:flex; justify-content:space-between; gap:26px; font-size:13px}
+.totals .r span:last-child{font-family:var(--f-mono); font-variant-numeric:tabular-nums}
+.totals .r.grand{
+  border-top:1px solid var(--line); padding-top:8px; margin-top:2px;
+  font-family:var(--f-display); font-weight:600; font-size:16px;
+}
+.totals .r.due{color:var(--crit); font-weight:600}
+.totals .r.paid{color:var(--good)}
+
+/* ---------- pipeline stepper ---------- */
+.steps{display:flex; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--r); overflow:hidden}
+.steps button{
+  flex:1; border:0; background:var(--surface); padding:9px 6px; cursor:pointer;
+  font-size:11.5px; font-weight:600; color:var(--ink-3); display:flex;
+  flex-direction:column; align-items:center; gap:3px; min-width:0;
+}
+.steps button .idx{font-family:var(--f-mono); font-size:9.5px; opacity:.7}
+.steps button:hover{background:var(--surface-2); color:var(--ink)}
+.steps button.done{background:var(--brand-soft); color:var(--brand)}
+.steps button.now{background:var(--brand); color:var(--brand-ink)}
+
+/* ---------- schedule ---------- */
+.week{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--r); overflow:hidden}
+.day{background:var(--surface); min-height:190px; display:flex; flex-direction:column}
+.day.today{background:var(--brand-soft)}
+.day.past .dh .dn{opacity:.5}
+.dh{padding:8px 10px 7px; border-bottom:1px solid var(--line-2); display:flex; align-items:baseline; gap:6px}
+.dh .dw{font-size:10px; text-transform:uppercase; letter-spacing:.1em; color:var(--ink-3); font-weight:600}
+.dh .dn{font-family:var(--f-display); font-size:15px; font-weight:600; margin-left:auto; font-variant-numeric:tabular-nums}
+.day.today .dh .dn{color:var(--brand)}
+.dbody{padding:7px; display:flex; flex-direction:column; gap:5px; flex:1}
+.ev{
+  border:1px solid var(--line); border-left:3px solid var(--brand-2); background:var(--surface);
+  border-radius:2px; padding:6px 7px; cursor:pointer; text-align:left; font-size:12px;
+}
+.ev:hover{background:var(--surface-2)}
+.ev.moving{border-left-color:var(--ink-2)}
+.ev.done{opacity:.6}
+.ev .t{font-family:var(--f-mono); font-size:10px; color:var(--ink-3); display:block}
+.ev .c{font-weight:600; display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.ev .j{color:var(--ink-3); display:block; font-size:11px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.dayfoot{padding:5px 7px 8px}
+.addday{
+  width:100%; border:1px dashed var(--line); background:transparent; color:var(--ink-3);
+  border-radius:2px; padding:4px; cursor:pointer; font-size:16px; line-height:1;
+}
+.addday:hover{border-color:var(--brand-2); color:var(--brand-2); background:var(--surface-2)}
+
+/* ---------- chart ---------- */
+.chart{width:100%; height:auto; max-height:210px; display:block}
+.chart .bar{fill:var(--brand-2); cursor:pointer}
+.chart .bar:hover{fill:var(--brand)}
+.chart .zero{fill:var(--line)}
+.chart .base{stroke:var(--line); stroke-width:1}
+.chart .glab{fill:var(--ink-3); font-family:var(--f-mono); font-size:12px}
+.chart .vlab{fill:var(--ink); font-family:var(--f-mono); font-size:13px; font-weight:600}
+
+/* ---------- modal ---------- */
+#modal{position:fixed; inset:0; z-index:100; display:none; align-items:flex-start; justify-content:center; padding:34px 18px}
+#modal.open{display:flex}
+#modal .scrim{position:absolute; inset:0; background:rgba(10,14,18,.5); backdrop-filter:blur(2px)}
+#modal .sheet{
+  position:relative; background:var(--surface); border:1px solid var(--line);
+  border-radius:var(--r); box-shadow:var(--shadow); width:min(660px,100%);
+  max-height:calc(100dvh - 68px); display:flex; flex-direction:column;
+}
+#modal .sheet.wide{width:min(860px,100%)}
+#modal header{padding:15px 18px; border-bottom:1px solid var(--line-2); display:flex; align-items:center; gap:12px}
+#modal header h2{font-size:15px; font-weight:600}
+#modal .mbody{padding:18px; overflow-y:auto; display:flex; flex-direction:column; gap:14px}
+/* a scrolling column flex container shrinks its children — never let it */
+#modal .mbody > *{flex-shrink:0}
+#modal footer{padding:13px 18px; border-top:1px solid var(--line-2); display:flex; gap:8px; justify-content:flex-end; background:var(--surface-2)}
+.x{margin-left:auto; border:0; background:transparent; color:var(--ink-3); cursor:pointer; font-size:19px; line-height:1; padding:3px 6px; border-radius:2px}
+.x:hover{background:var(--surface-3); color:var(--ink)}
+
+/* ---------- toast ---------- */
+#toast{position:fixed; left:50%; bottom:24px; transform:translateX(-50%); z-index:200; display:flex; flex-direction:column; gap:8px; align-items:center; pointer-events:none}
+.tst{
+  background:var(--ink); color:var(--ground); padding:9px 15px; border-radius:var(--r);
+  font-size:13px; font-weight:500; box-shadow:var(--shadow); max-width:min(440px,92vw);
+}
+.tst.bad{background:var(--crit); color:#fff}
+
+/* ---------- responsive ---------- */
+@media (max-width:940px){
+  #app{grid-template-columns:1fr; height:auto; min-height:100dvh}
+  #rail{
+    border-right:0; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:30;
+    flex-direction:row; align-items:center; gap:8px; padding-right:8px;
+  }
+  .brand{border-bottom:0; padding:12px 14px; flex:0 0 auto}
+  .brand .sub{display:none}
+  nav{flex-direction:row; padding:8px 4px; gap:2px; flex:1; min-width:0; overflow-x:auto; overflow-y:hidden}
+  .navbtn{width:auto; padding:7px 9px; white-space:nowrap}
+  .navbtn span.lbl{display:none}
+  .navbtn .count{display:none}
+  .railfoot{display:none}
+  .cols,.cols.wide{grid-template-columns:1fr}
+  .week{grid-template-columns:1fr; }
+  .day{min-height:0}
+  .topbar,.page{padding-left:16px; padding-right:16px}
+  .grid2,.grid3{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="rail">
+    <div class="brand">
+      <div class="mark"><span class="chip" id="brandChip">KJ</span><span id="brandName">KJC Contracting</span></div>
+      <div class="sub" id="brandSub">Renovations &amp; Moving</div>
+    </div>
+    <nav id="nav"></nav>
+    <div class="railfoot">
+      <div class="sync off" id="syncBox"><span class="dot"></span><span id="syncTxt">Connecting…</span></div>
+    </div>
+  </aside>
+  <div id="main">
+    <div class="topbar" id="topbar"></div>
+    <div class="page" id="page"></div>
+  </div>
+</div>
+<div id="modal" role="dialog" aria-modal="true"><div class="scrim" data-act="close-modal"></div><div class="sheet" id="sheet"></div></div>
+<div id="toast" aria-live="polite"></div>
+<script>
+"use strict";
+/* ==========================================================================
+   KJC Jobsite — job, estimate and invoice management for a renovation
+   and moving contractor. Data lives in the artifact database when the
+   viewer can run it, and in this browser otherwise.
+   ========================================================================== */
+
+const COLLS = ["customers","jobs","estimates","invoices","pricebook","meta"];
+const LS_KEY = "kjc_jobsite_v1";
+
+const DEFAULTS = {
+  businessName:"KJC Contracting",
+  tagline:"Renovations & Moving",
+  ownerName:"", phone:"", email:"", address:"", license:"",
+  taxRate:0, depositPct:30, netDays:14,
+  terms:"Payment is due within 14 days of the invoice date. Thank you for your business."
+};
+
+const state = {customers:{}, jobs:{}, estimates:{}, invoices:{}, pricebook:{}, meta:{}};
+let dbh = null, backend = "loading", loaded = false;
+let view = {name:"dashboard", id:null};
+let weekAnchor = new Date();
+const filters = {
+  jobs:{q:"", status:"all", type:"all"},
+  customers:{q:""},
+  estimates:{q:"", status:"all"},
+  invoices:{q:"", status:"all"},
+  pricebook:{q:"", type:"all"}
+};
+
+/* ---------- small helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const num = v => { const n = parseFloat(v); return isFinite(n) ? n : 0; };
+const money = n => (n<0?"-":"") + "$" + Math.abs(num(n)).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const money0 = n => (n<0?"-":"") + "$" + Math.round(Math.abs(num(n))).toLocaleString("en-US");
+const todayISO = () => localISO(new Date());
+function localISO(d){ return new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,10); }
+function parseISO(iso){ return iso ? new Date(iso + "T12:00:00") : null; }
+function fmtDate(iso, opts){
+  const d = parseISO(iso); if(!d) return "—";
+  return d.toLocaleDateString("en-US", opts || {weekday:"short", month:"short", day:"numeric"});
+}
+function fmtDateLong(iso){ const d=parseISO(iso); return d ? d.toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"}) : "—"; }
+function fmtTime(t){
+  if(!t) return "";
+  const parts = t.split(":").map(Number);
+  const h = parts[0], m = parts[1] || 0;
+  const ap = h >= 12 ? "pm" : "am", hh = h % 12 === 0 ? 12 : h % 12;
+  return hh + (m ? ":" + String(m).padStart(2,"0") : "") + ap;
+}
+function addDays(iso,n){ const d=parseISO(iso); d.setDate(d.getDate()+n); return localISO(d); }
+function startOfWeek(d){ const x=new Date(d); x.setDate(x.getDate() - x.getDay()); x.setHours(12,0,0,0); return x; }
+function initials(name){
+  const p = String(name||"").trim().split(/\s+/).filter(Boolean);
+  if(!p.length) return "KJ";
+  return (p.length===1 ? p[0].slice(0,2) : p[0][0]+p[1][0]).toUpperCase();
+}
+const settings = () => Object.assign({}, DEFAULTS, state.meta.settings || {});
+const list = c => Object.values(state[c] || {});
+const byId = (c,id) => (state[c] || {})[id] || null;
+
+function toast(msg, bad){
+  const el = document.createElement("div");
+  el.className = "tst" + (bad ? " bad" : "");
+  el.textContent = msg;
+  $("#toast").appendChild(el);
+  setTimeout(function(){ el.remove(); }, 3600);
+}
+
+/* ---------- storage ---------- */
+function loadLocal(){
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if(raw){ const d = JSON.parse(raw); COLLS.forEach(function(c){ if(d[c]) state[c] = d[c]; }); }
+  }catch(e){ /* corrupted or blocked — start clean */ }
+}
+function saveLocal(){
+  try{
+    const out = {};
+    COLLS.forEach(function(c){ out[c] = state[c]; });
+    localStorage.setItem(LS_KEY, JSON.stringify(out));
+  }catch(e){ toast("Couldn't save to this browser — storage is full or blocked.", true); }
+}
+
+async function put(coll, id, data){
+  const body = Object.assign({}, data, {id:id, updatedAt:new Date().toISOString()});
+  state[coll][id] = body;
+  if(backend === "db"){
+    try{ await dbh.collection(coll).doc(id).set(body); }
+    catch(err){ handleDbError(err, "save"); }
+  } else { saveLocal(); }
+  render();
+  return body;
+}
+async function remove(coll, id){
+  delete state[coll][id];
+  if(backend === "db"){
+    try{ await dbh.collection(coll).doc(id).delete(); }
+    catch(err){ handleDbError(err, "delete"); }
+  } else { saveLocal(); }
+  render();
+}
+function handleDbError(err, what){
+  const code = err && err.code;
+  if(code === "quota_exceeded") toast("The database is full. Delete some old records before adding new ones.", true);
+  else if(code === "resource_exhausted") toast("Too many changes at once. Wait a moment, then try again.", true);
+  else if(code === "revoked"){ setSync("off","Disconnected"); toast("Your access to this data ended. Reload the page.", true); }
+  else toast("Couldn't " + what + " that. Check your connection and try again.", true);
+}
+function setSync(kind, txt){
+  $("#syncBox").className = "sync " + kind;
+  $("#syncTxt").textContent = txt;
+}
+
+async function initStore(){
+  let cap = null;
+  try{ cap = (window.claude && typeof window.claude.use === "function") ? await window.claude.use("db") : null; }
+  catch(e){ cap = null; }
+
+  if(cap){
+    dbh = cap; backend = "db";
+    setSync("", "Synced to cloud");
+    COLLS.forEach(function(c){
+      dbh.collection(c).onSnapshot(function(snap){
+        const m = {};
+        snap.docs.forEach(function(d){ const v = d.data(); if(v) m[d.id] = Object.assign({id:d.id}, v); });
+        state[c] = m;
+        loaded = true;
+        render();
+      }, function(err){
+        if(err && err.code === "revoked") setSync("off","Disconnected");
+        else setSync("local","Sync interrupted");
+      });
+    });
+    setTimeout(function(){ loaded = true; render(); }, 2500);
+  } else {
+    backend = "local"; loadLocal(); loaded = true;
+    setSync("local", "Saved on this device");
+  }
+  render();
+}
+
+/* ---------- domain ---------- */
+const JOB_STATUS = [
+  {k:"unscheduled", n:"Unscheduled", c:"idle"},
+  {k:"scheduled",   n:"Scheduled",   c:"info"},
+  {k:"in_progress", n:"In progress", c:"warn"},
+  {k:"completed",   n:"Completed",   c:"good"}
+];
+const EST_STATUS = {
+  draft:{n:"Draft", c:"idle"}, sent:{n:"Sent", c:"info"},
+  approved:{n:"Approved", c:"good"}, declined:{n:"Declined", c:"crit"}
+};
+const UNITS = ["hour","day","sq ft","lin ft","each","flat","job","room","load","flight","month"];
+
+function customerName(id){ const c = byId("customers", id); return c ? c.name : "No customer"; }
+function jobLabel(j){ return j ? ("#" + j.number + " · " + (j.title || "Untitled job")) : "—"; }
+
+function lineTotal(it){ return num(it.qty) * num(it.rate); }
+function totalsFor(items, taxRate, discount){
+  const its = items || [];
+  const sub = its.reduce(function(s,i){ return s + lineTotal(i); }, 0);
+  const disc = Math.min(num(discount), sub);
+  const taxableBase = its.filter(function(i){ return i.taxable; }).reduce(function(s,i){ return s + lineTotal(i); }, 0);
+  const ratio = sub > 0 ? (sub - disc) / sub : 1;
+  const tax = taxableBase * ratio * (num(taxRate) / 100);
+  return {sub:sub, disc:disc, tax:tax, total: sub - disc + tax};
+}
+function jobTotals(j){ return totalsFor(j.items, j.taxRate != null ? j.taxRate : settings().taxRate, j.discount); }
+function invTotals(inv){
+  const t = totalsFor(inv.items, inv.taxRate != null ? inv.taxRate : settings().taxRate, inv.discount);
+  const paid = (inv.payments || []).reduce(function(s,p){ return s + num(p.amount); }, 0);
+  t.paid = paid; t.due = Math.max(0, t.total - paid);
+  return t;
+}
+function invStatus(inv){
+  const t = invTotals(inv);
+  if(t.total > 0 && t.paid >= t.total - 0.005) return {k:"paid", n:"Paid", c:"good"};
+  if(!inv.sent) return {k:"draft", n:"Draft", c:"idle"};
+  if(inv.dueDate && inv.dueDate < todayISO()) return {k:"overdue", n:"Overdue", c:"crit"};
+  if(t.paid > 0) return {k:"partial", n:"Part paid", c:"warn"};
+  return {k:"sent", n:"Sent", c:"info"};
+}
+function jobStatusMeta(k){
+  for(let i=0;i<JOB_STATUS.length;i++) if(JOB_STATUS[i].k === k) return JOB_STATUS[i];
+  return JOB_STATUS[0];
+}
+function invoicesForJob(id){ return list("invoices").filter(function(i){ return i.jobId === id; }); }
+function nextNumber(coll, base){
+  const nums = list(coll).map(function(d){ return parseInt(String(d.number || "").replace(/\D/g,""), 10); })
+                         .filter(function(n){ return isFinite(n); });
+  return (nums.length ? Math.max.apply(null, nums) : base) + 1;
+}
+
+/* ---------- icons ---------- */
+const I = {
+  dash:'<path d="M3 3h7v7H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 14h7v7H3z"/>',
+  cal:'<rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  job:'<path d="M9 4h6v3H9z"/><path d="M6 5H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-1"/><path d="M8 12h8M8 16h5"/>',
+  est:'<path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z"/><path d="M14 3v4h4M9 13h6M9 17h4"/>',
+  inv:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 8h8M8 12h8M8 16h4"/>',
+  cust:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.3a3.2 3.2 0 0 1 0 5.4M17.5 20a5.6 5.6 0 0 0-2-4"/>',
+  book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 8h7M8 12h5"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+  back:'<path d="M15 5l-7 7 7 7"/>',
+  down:'<path d="M12 4v12M7 12l5 5 5-5M4 20h16"/>',
+  edit:'<path d="M4 20h4L20 8l-4-4L4 16z"/>',
+  check:'<path d="M4 12l5 5L20 6"/>',
+  trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>',
+  pin:'<path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/>'
+};
+function ico(k, w){
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w||1.7) +
+         '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + I[k] + '</svg>';
+}
+
+const NAV = [
+  {k:"dashboard", n:"Dashboard", i:"dash"},
+  {k:"schedule",  n:"Schedule",  i:"cal"},
+  {k:"jobs",      n:"Jobs",      i:"job"},
+  {k:"estimates", n:"Estimates", i:"est"},
+  {k:"invoices",  n:"Invoices",  i:"inv"},
+  {k:"customers", n:"Customers", i:"cust"},
+  {k:"pricebook", n:"Price book",i:"book"},
+  {k:"settings",  n:"Settings",  i:"gear"}
+];
+function navCount(k){
+  if(k === "jobs") return list("jobs").filter(function(j){ return j.status !== "completed"; }).length;
+  if(k === "estimates") return list("estimates").filter(function(e){ return e.status === "sent"; }).length;
+  if(k === "invoices") return list("invoices").filter(function(i){
+    return ["sent","overdue","partial"].indexOf(invStatus(i).k) >= 0; }).length;
+  if(k === "customers") return list("customers").length;
+  return 0;
+}
+function renderNav(){
+  $("#nav").innerHTML = NAV.map(function(n){
+    const c = navCount(n.k);
+    return '<button class="navbtn" data-act="go" data-view="' + n.k + '" aria-current="' + (view.name === n.k) + '">' +
+      ico(n.i) + '<span class="lbl">' + n.n + '</span>' + (c ? '<span class="count">' + c + '</span>' : '') + '</button>';
+  }).join("");
+  const s = settings();
+  $("#brandName").textContent = s.businessName || "KJC Contracting";
+  $("#brandChip").textContent = initials(s.businessName);
+  $("#brandSub").textContent = s.tagline || "Renovations & Moving";
+}
+function go(name, id){ view = {name:name, id:id || null}; $("#main").scrollTop = 0; render(); }
+
+/* ==========================================================================
+   Shared render pieces
+   ========================================================================== */
+function st(cls, label){ return '<span class="st ' + cls + '"><i></i>' + esc(label) + '</span>'; }
+function typeTag(t){
+  return t === "moving" ? '<span class="tag moving">Moving</span>' : '<span class="tag reno">Renovation</span>';
+}
+function emptyState(title, body, actionHtml){
+  return '<div class="empty"><h3>' + esc(title) + '</h3><p>' + esc(body) + '</p>' + (actionHtml || "") + '</div>';
+}
+function searchBox(scope, placeholder){
+  return '<div class="search">' + ico("search") +
+    '<input type="text" data-filter="' + scope + '" data-key="q" value="' + esc(filters[scope].q) +
+    '" placeholder="' + esc(placeholder) + '" aria-label="' + esc(placeholder) + '"></div>';
+}
+function segment(scope, key, opts){
+  return '<div class="seg">' + opts.map(function(o){
+    return '<button data-filter="' + scope + '" data-key="' + key + '" data-val="' + o.v +
+      '" aria-pressed="' + (filters[scope][key] === o.v) + '">' + esc(o.n) + '</button>';
+  }).join("") + '</div>';
+}
+function customerOptions(sel){
+  const cs = list("customers").sort(function(a,b){ return a.name.localeCompare(b.name); });
+  return '<option value="">— Select customer —</option>' + cs.map(function(c){
+    return '<option value="' + c.id + '"' + (c.id === sel ? " selected" : "") + '>' + esc(c.name) + '</option>';
+  }).join("");
+}
+function unitOptions(sel){
+  return UNITS.map(function(u){
+    return '<option value="' + u + '"' + (u === sel ? " selected" : "") + '>' + u + '</option>';
+  }).join("");
+}
+function backBtn(to, label){
+  return '<button class="btn ghost sm" data-act="go" data-view="' + to + '">' + ico("back") + esc(label) + '</button>';
+}
+
+/* line-item table shared by jobs, estimates and invoices */
+function itemsTable(owner, coll, editable){
+  const items = owner.items || [];
+  const rate = owner.taxRate != null ? owner.taxRate : settings().taxRate;
+  const t = totalsFor(items, rate, owner.discount);
+  const rows = items.length ? items.map(function(it, ix){
+    return '<tr>' +
+      '<td class="wrap"><span class="strong">' + esc(it.desc || "Item") + '</span>' +
+        (it.co ? ' <span class="tag">Change order</span>' : "") +
+        (it.note ? '<div class="muted" style="font-size:12px">' + esc(it.note) + '</div>' : "") + '</td>' +
+      '<td class="num">' + (Math.round(num(it.qty)*100)/100) + '</td>' +
+      '<td class="muted">' + esc(it.unit || "") + '</td>' +
+      '<td class="num">' + money(it.rate) + '</td>' +
+      '<td class="num strong">' + money(lineTotal(it)) + '</td>' +
+      (editable ? '<td class="num" style="width:1%; white-space:nowrap">' +
+        '<button class="btn ghost sm" data-act="item-edit" data-coll="' + coll + '" data-id="' + owner.id + '" data-ix="' + ix + '" aria-label="Edit item">' + ico("edit") + '</button>' +
+        '<button class="btn ghost sm" data-act="item-del" data-coll="' + coll + '" data-id="' + owner.id + '" data-ix="' + ix + '" aria-label="Remove item">' + ico("trash") + '</button>' +
+        '</td>' : "") +
+      '</tr>';
+  }).join("") : '<tr><td colspan="' + (editable?6:5) + '" class="muted" style="padding:20px 12px; text-align:center">No line items yet.</td></tr>';
+
+  return '<div class="card"><header><h2>Line items</h2>' +
+    (editable ? '<div style="margin-left:auto; display:flex; gap:6px">' +
+      '<button class="btn sm" data-act="item-new" data-coll="' + coll + '" data-id="' + owner.id + '">' + ico("plus") + 'Add item</button>' +
+      '<button class="btn sm" data-act="item-book" data-coll="' + coll + '" data-id="' + owner.id + '">From price book</button></div>' : "") +
+    '</header>' +
+    '<div class="tw"><table><thead><tr><th>Description</th><th class="num">Qty</th><th>Unit</th><th class="num">Rate</th><th class="num">Amount</th>' +
+    (editable ? '<th></th>' : "") + '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '<div class="body" style="display:flex; flex-wrap:wrap; gap:16px">' + totalsBlock(owner, t, coll) + '</div></div>';
+}
+function totalsBlock(owner, t, coll){
+  let extra = "";
+  if(coll === "invoices"){
+    const it = invTotals(owner);
+    extra = '<div class="r paid"><span>Paid to date</span><span>' + money(it.paid) + '</span></div>' +
+            '<div class="r due"><span>Balance due</span><span>' + money(it.due) + '</span></div>';
+  }
+  return '<div class="totals">' +
+    '<div class="r"><span class="muted">Subtotal</span><span>' + money(t.sub) + '</span></div>' +
+    (t.disc > 0 ? '<div class="r"><span class="muted">Discount</span><span>-' + money(t.disc) + '</span></div>' : "") +
+    (t.tax > 0 ? '<div class="r"><span class="muted">Tax</span><span>' + money(t.tax) + '</span></div>' : "") +
+    '<div class="r grand"><span>Total</span><span>' + money(t.total) + '</span></div>' + extra + '</div>';
+}
+
+/* ==========================================================================
+   Dashboard
+   ========================================================================== */
+function revenueByMonth(months){
+  const buckets = [];
+  const now = new Date();
+  for(let i = months - 1; i >= 0; i--){
+    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    buckets.push({key: localISO(d).slice(0,7), label: d.toLocaleDateString("en-US",{month:"short"}), v:0});
+  }
+  const idx = {};
+  buckets.forEach(function(b,i){ idx[b.key] = i; });
+  list("invoices").forEach(function(inv){
+    (inv.payments || []).forEach(function(p){
+      const k = String(p.date || "").slice(0,7);
+      if(idx[k] != null) buckets[idx[k]].v += num(p.amount);
+    });
+  });
+  return buckets;
+}
+function revenueChart(){
+  const data = revenueByMonth(6);
+  const max = Math.max.apply(null, data.map(function(d){ return d.v; }).concat([1]));
+  const W = 640, PAD = 10, BASE = 126, TOP = 30, MAXH = BASE - TOP;
+  const slot = (W - PAD * 2) / data.length;
+  const bw = Math.min(70, slot - 14);           // 2px+ of surface between bars
+  const peak = data.reduce(function(a,b){ return b.v > a.v ? b : a; }, data[0]);
+  const cx = function(i){ return PAD + i * slot + slot / 2; };
+  const hOf = function(v){ return v > 0 ? Math.max(3, (v / max) * MAXH) : 0; };
+
+  const bars = data.map(function(d, i){
+    const h = hOf(d.v), x = cx(i) - bw / 2;
+    const title = d.label + ": " + money(d.v);
+    if(h === 0){
+      return '<rect class="zero" x="' + x + '" y="' + (BASE - 2) + '" width="' + bw + '" height="2">' +
+             '<title>' + esc(title) + '</title></rect>';
+    }
+    return '<rect class="bar" x="' + x + '" y="' + (BASE - h) + '" width="' + bw + '" height="' + h + '" rx="4">' +
+           '<title>' + esc(title) + '</title></rect>';
+  }).join("");
+  const labels = data.map(function(d, i){
+    return '<text class="glab" x="' + cx(i) + '" y="146" text-anchor="middle">' + d.label + '</text>';
+  }).join("");
+  const peakLab = peak.v > 0
+    ? '<text class="vlab" x="' + cx(data.indexOf(peak)) + '" y="' + (BASE - hOf(peak.v) - 8) +
+      '" text-anchor="middle">' + money0(peak.v) + '</text>'
+    : "";
+
+  return '<svg class="chart" viewBox="0 0 ' + W + ' 156" role="img" ' +
+    'aria-label="Payments collected over the last six months, peaking at ' + money0(peak.v) + '">' +
+    bars + '<line class="base" x1="' + PAD + '" y1="' + BASE + '" x2="' + (W - PAD) + '" y2="' + BASE + '"/>' +
+    peakLab + labels + '</svg>';
+}
+
+function viewDashboard(){
+  const today = todayISO();
+  const jobs = list("jobs"), invs = list("invoices"), ests = list("estimates");
+  const weekEnd = addDays(today, 7);
+
+  const upcoming = jobs.filter(function(j){
+    return j.date && j.date >= today && j.date <= weekEnd && j.status !== "completed";
+  }).sort(function(a,b){ return (a.date + (a.start||"")).localeCompare(b.date + (b.start||"")); });
+
+  let outstanding = 0, overdue = 0, overdueCount = 0;
+  invs.forEach(function(inv){
+    const t = invTotals(inv), s = invStatus(inv);
+    if(s.k === "paid" || s.k === "draft") return;
+    outstanding += t.due;
+    if(s.k === "overdue"){ overdue += t.due; overdueCount++; }
+  });
+  const thisMonth = today.slice(0,7);
+  let collected = 0;
+  invs.forEach(function(inv){
+    (inv.payments || []).forEach(function(p){
+      if(String(p.date||"").slice(0,7) === thisMonth) collected += num(p.amount);
+    });
+  });
+  const pendingEsts = ests.filter(function(e){ return e.status === "sent"; });
+  const pendingValue = pendingEsts.reduce(function(s,e){
+    return s + totalsFor(e.items, e.taxRate != null ? e.taxRate : settings().taxRate, e.discount).total;
+  }, 0);
+  const uninvoiced = jobs.filter(function(j){
+    return j.status === "completed" && invoicesForJob(j.id).length === 0;
+  });
+
+  if(!jobs.length && !list("customers").length && !ests.length){
+    return firstRunPage();
+  }
+
+  const tiles =
+    '<div class="tiles">' +
+    tile("Scheduled next 7 days", upcoming.length, upcoming.length === 1 ? "job on the calendar" : "jobs on the calendar", "") +
+    tile("Collected this month", money0(collected), "payments received", "good") +
+    tile("Outstanding", money0(outstanding), "across unpaid invoices", outstanding > 0 ? "warn" : "") +
+    tile("Overdue", money0(overdue), overdueCount + (overdueCount === 1 ? " invoice past due" : " invoices past due"), overdue > 0 ? "crit" : "") +
+    tile("Estimates out", money0(pendingValue), pendingEsts.length + " awaiting a reply", "") +
+    '</div>';
+
+  const attention = [];
+  invs.forEach(function(inv){
+    if(invStatus(inv).k === "overdue"){
+      const days = Math.round((parseISO(today) - parseISO(inv.dueDate)) / 86400000);
+      attention.push({
+        when: days + "d", tone:"crit",
+        title: "Invoice #" + inv.number + " · " + customerName(inv.customerId),
+        sub: money(invTotals(inv).due) + " past due " + days + " day" + (days === 1 ? "" : "s"),
+        act:["invoice", inv.id]
+      });
+    }
+  });
+  uninvoiced.forEach(function(j){
+    attention.push({
+      when:"Bill", tone:"warn",
+      title: jobLabel(j), sub: "Completed " + fmtDate(j.completedAt || j.date) + " · not invoiced yet",
+      act:["job", j.id]
+    });
+  });
+  pendingEsts.forEach(function(e){
+    const days = e.sentAt ? Math.round((new Date() - new Date(e.sentAt)) / 86400000) : 0;
+    if(days >= 3) attention.push({
+      when: days + "d", tone:"info",
+      title:"Estimate #" + e.number + " · " + customerName(e.customerId),
+      sub:"Sent " + days + " days ago with no reply", act:["estimate", e.id]
+    });
+  });
+  jobs.forEach(function(j){
+    if(j.status === "scheduled" && j.date && j.date < today) attention.push({
+      when:"Late", tone:"warn", title: jobLabel(j),
+      sub:"Was scheduled for " + fmtDate(j.date) + " and is still open", act:["job", j.id]
+    });
+  });
+
+  const attentionHtml = attention.length
+    ? '<div class="rowlist">' + attention.slice(0,8).map(function(a){
+        return '<div class="rowitem" data-act="open" data-kind="' + a.act[0] + '" data-id="' + a.act[1] + '">' +
+          '<span class="when" style="color:var(--' + (a.tone === "crit" ? "crit" : a.tone === "warn" ? "warn" : "brand-2") + ')">' + esc(a.when) + '</span>' +
+          '<span class="who"><b>' + esc(a.title) + '</b><span>' + esc(a.sub) + '</span></span></div>';
+      }).join("") + '</div>'
+    : emptyState("Nothing needs chasing", "No overdue invoices, no uninvoiced work, no stale estimates.");
+
+  const upcomingHtml = upcoming.length
+    ? '<div class="rowlist">' + upcoming.slice(0,8).map(function(j){
+        const when = j.date === today ? "Today" : fmtDate(j.date, {month:"short", day:"numeric"});
+        return '<div class="rowitem" data-act="open" data-kind="job" data-id="' + j.id + '">' +
+          '<span class="when">' + esc(when) + (j.start ? '<br>' + esc(fmtTime(j.start)) : "") + '</span>' +
+          '<span class="who"><b>' + esc(customerName(j.customerId)) + '</b><span>' + esc(j.title || "Untitled job") + '</span></span>' +
+          typeTag(j.type) + '</div>';
+      }).join("") + '</div>'
+    : emptyState("Nothing booked this week", "Add a job to put it on the schedule.",
+        '<button class="btn primary" data-act="job-new">' + ico("plus") + 'New job</button>');
+
+  return tiles +
+    '<div class="cols wide">' +
+      '<div class="card"><header><h2>Next up</h2><span class="hint">Through ' + fmtDate(weekEnd) + '</span></header>' + upcomingHtml + '</div>' +
+      '<div class="card"><header><h2>Needs attention</h2>' + (attention.length ? '<span class="hint">' + attention.length + ' item' + (attention.length===1?"":"s") + '</span>' : "") + '</header>' + attentionHtml + '</div>' +
+    '</div>' +
+    '<div class="card"><header><h2>Payments collected</h2><span class="hint">Last 6 months</span></header>' +
+      '<div class="body">' + revenueChart() + '</div></div>';
+}
+function tile(k, v, n, cls){
+  return '<div class="tile"><span class="k">' + esc(k) + '</span><span class="v ' + (cls||"") + '">' + esc(String(v)) + '</span><span class="n">' + esc(n) + '</span></div>';
+}
+function firstRunPage(){
+  return '<div class="card"><div class="body" style="padding:34px; display:flex; flex-direction:column; gap:18px; align-items:flex-start; max-width:640px">' +
+    '<div><div class="eyebrow">Getting started</div>' +
+    '<h2 style="font-size:22px; margin-top:6px">Set up your book of business</h2>' +
+    '<p style="color:var(--ink-2); line-height:1.6; margin:10px 0 0">Track renovation and moving work end to end: quote it, book it on the calendar, ' +
+    'invoice it, and record the payment. Start with a customer, or load a filled-in sample company to see how it all connects.</p></div>' +
+    '<div style="display:flex; gap:9px; flex-wrap:wrap">' +
+      '<button class="btn primary" data-act="cust-new">' + ico("plus") + 'Add your first customer</button>' +
+      '<button class="btn" data-act="seed-book">Load the starter price book</button>' +
+      '<button class="btn" data-act="seed-demo">Load sample data</button>' +
+    '</div>' +
+    '<p style="color:var(--ink-3); font-size:12.5px; margin:0">Sample data is easy to remove later — Settings has a one-click reset.</p>' +
+    '</div></div>';
+}
+
+/* ==========================================================================
+   Schedule
+   ========================================================================== */
+function viewSchedule(){
+  const ws = startOfWeek(weekAnchor);
+  const today = todayISO();
+  const days = [];
+  for(let i = 0; i < 7; i++){
+    const d = new Date(ws); d.setDate(ws.getDate() + i);
+    days.push(localISO(d));
+  }
+  const jobs = list("jobs");
+  const cells = days.map(function(iso){
+    const dd = parseISO(iso);
+    const mine = jobs.filter(function(j){ return j.date === iso; })
+      .sort(function(a,b){ return (a.start || "99").localeCompare(b.start || "99"); });
+    const evs = mine.map(function(j){
+      return '<button class="ev ' + (j.type === "moving" ? "moving" : "") + (j.status === "completed" ? " done" : "") +
+        '" data-act="open" data-kind="job" data-id="' + j.id + '">' +
+        (j.start ? '<span class="t">' + esc(fmtTime(j.start)) + (j.end ? "–" + esc(fmtTime(j.end)) : "") + '</span>' : "") +
+        '<span class="c">' + esc(customerName(j.customerId)) + '</span>' +
+        '<span class="j">' + esc(j.title || "Untitled job") + '</span></button>';
+    }).join("");
+    return '<div class="day ' + (iso === today ? "today" : "") + (iso < today ? " past" : "") + '">' +
+      '<div class="dh"><span class="dw">' + dd.toLocaleDateString("en-US",{weekday:"short"}) + '</span>' +
+      '<span class="dn">' + dd.getDate() + '</span></div>' +
+      '<div class="dbody">' + evs + '</div>' +
+      '<div class="dayfoot"><button class="addday" data-act="job-new" data-date="' + iso + '" aria-label="Add a job on ' + esc(fmtDate(iso)) + '">+</button></div>' +
+      '</div>';
+  }).join("");
+
+  const wk = jobs.filter(function(j){ return j.date >= days[0] && j.date <= days[6]; });
+  const wkValue = wk.reduce(function(s,j){ return s + jobTotals(j).total; }, 0);
+  const range = parseISO(days[0]).toLocaleDateString("en-US",{month:"short", day:"numeric"}) + " – " +
+                parseISO(days[6]).toLocaleDateString("en-US",{month:"short", day:"numeric", year:"numeric"});
+
+  return '<div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap">' +
+      '<div class="seg"><button data-act="week" data-dir="-1" aria-label="Previous week">‹</button>' +
+      '<button data-act="week" data-dir="0">Today</button>' +
+      '<button data-act="week" data-dir="1" aria-label="Next week">›</button></div>' +
+      '<strong style="font-family:var(--f-display); font-size:15px">' + esc(range) + '</strong>' +
+      '<span class="muted" style="margin-left:auto; font-size:12.5px">' + wk.length + ' job' + (wk.length===1?"":"s") +
+      ' · ' + money0(wkValue) + ' booked</span>' +
+    '</div>' + '<div class="week">' + cells + '</div>';
+}
+
+/* ==========================================================================
+   Jobs
+   ========================================================================== */
+function viewJobs(){
+  const f = filters.jobs;
+  const q = f.q.toLowerCase();
+  let rows = list("jobs").filter(function(j){
+    if(f.type !== "all" && j.type !== f.type) return false;
+    if(f.status === "open" && j.status === "completed") return false;
+    if(f.status !== "all" && f.status !== "open" && j.status !== f.status) return false;
+    if(!q) return true;
+    return (j.title + " " + customerName(j.customerId) + " #" + j.number + " " + (j.address||"")).toLowerCase().indexOf(q) >= 0;
+  });
+  rows.sort(function(a,b){ return (b.date || "0000").localeCompare(a.date || "0000") || b.number - a.number; });
+
+  const controls = '<div style="display:flex; gap:9px; flex-wrap:wrap; align-items:center">' +
+    searchBox("jobs","Search jobs, customers, addresses") +
+    segment("jobs","status",[{v:"all",n:"All"},{v:"open",n:"Open"},{v:"scheduled",n:"Scheduled"},{v:"in_progress",n:"In progress"},{v:"completed",n:"Completed"}]) +
+    segment("jobs","type",[{v:"all",n:"Both"},{v:"renovation",n:"Renovation"},{v:"moving",n:"Moving"}]) +
+    '</div>';
+
+  if(!rows.length){
+    return controls + '<div class="card">' + emptyState(
+      list("jobs").length ? "No jobs match those filters" : "No jobs yet",
+      list("jobs").length ? "Try clearing the search or switching the status filter." : "A job is one visit or one project: the work, the schedule, and what it bills for.",
+      '<button class="btn primary" data-act="job-new">' + ico("plus") + 'New job</button>') + '</div>';
+  }
+
+  const body = rows.map(function(j){
+    const t = jobTotals(j), s = jobStatusMeta(j.status);
+    const inv = invoicesForJob(j.id);
+    return '<tr class="click" data-act="open" data-kind="job" data-id="' + j.id + '">' +
+      '<td class="tid">#' + j.number + '</td>' +
+      '<td class="wrap"><span class="strong">' + esc(customerName(j.customerId)) + '</span>' +
+        '<div class="muted" style="font-size:12px">' + esc(j.title || "Untitled job") + '</div></td>' +
+      '<td>' + typeTag(j.type) + '</td>' +
+      '<td class="mono" style="font-size:12px; white-space:nowrap">' + (j.date ? esc(fmtDate(j.date)) : '<span class="muted">Unscheduled</span>') + '</td>' +
+      '<td>' + st(s.c, s.n) + '</td>' +
+      '<td>' + (inv.length ? st(invStatus(inv[0]).c, "Inv #" + inv[0].number) : '<span class="muted" style="font-size:12px">—</span>') + '</td>' +
+      '<td class="num strong">' + money(t.total) + '</td></tr>';
+  }).join("");
+
+  return controls + '<div class="card"><div class="tw"><table><thead><tr>' +
+    '<th>Job</th><th>Customer</th><th>Type</th><th>Date</th><th>Status</th><th>Invoice</th><th class="num">Value</th>' +
+    '</tr></thead><tbody>' + body + '</tbody></table></div></div>';
+}
+
+function viewJob(id){
+  const j = byId("jobs", id);
+  if(!j) return '<div class="card">' + emptyState("Job not found", "It may have been deleted.",
+    '<button class="btn" data-act="go" data-view="jobs">Back to jobs</button>') + '</div>';
+  const c = byId("customers", j.customerId);
+  const t = jobTotals(j);
+  const invs = invoicesForJob(j.id);
+  const moving = j.type === "moving";
+
+  const stepper = '<div class="steps">' + JOB_STATUS.map(function(s, i){
+    const cur = JOB_STATUS.findIndex(function(x){ return x.k === j.status; });
+    const cls = i === cur ? "now" : (i < cur ? "done" : "");
+    return '<button class="' + cls + '" data-act="job-status" data-id="' + j.id + '" data-status="' + s.k + '">' +
+      '<span class="idx">' + (i+1) + '</span>' + esc(s.n) + '</button>';
+  }).join("") + '</div>';
+
+  const details = '<div class="card"><header><h2>' + (moving ? "Move details" : "Project details") + '</h2>' +
+    '<button class="btn ghost sm" style="margin-left:auto" data-act="job-edit" data-id="' + j.id + '">' + ico("edit") + 'Edit</button></header>' +
+    '<div class="body"><dl class="kv">' +
+      '<dt>Date</dt><dd>' + (j.date ? esc(fmtDateLong(j.date)) : '<span class="muted">Not scheduled</span>') +
+        (j.start ? ' · ' + esc(fmtTime(j.start)) + (j.end ? "–" + esc(fmtTime(j.end)) : "") : "") + '</dd>' +
+      (moving
+        ? '<dt>Move from</dt><dd>' + (j.address ? esc(j.address) : '<span class="muted">—</span>') + '</dd>' +
+          '<dt>Move to</dt><dd>' + (j.address2 ? esc(j.address2) : '<span class="muted">—</span>') + '</dd>' +
+          '<dt>Crew</dt><dd>' + (j.crew ? esc(j.crew) + " movers" : '<span class="muted">—</span>') +
+            (j.trucks ? " · " + esc(j.trucks) + " truck" + (num(j.trucks) === 1 ? "" : "s") : "") + '</dd>' +
+          '<dt>Access</dt><dd>' + (accessLine(j) || '<span class="muted">—</span>') + '</dd>'
+        : '<dt>Site</dt><dd>' + (j.address ? esc(j.address) : '<span class="muted">—</span>') + '</dd>' +
+          '<dt>Crew</dt><dd>' + (j.crew ? esc(j.crew) + " on site" : '<span class="muted">—</span>') + '</dd>' +
+          '<dt>Permit</dt><dd>' + (j.permit ? "Required" : '<span class="muted">Not required</span>') + '</dd>' +
+          '<dt>Duration</dt><dd>' + (j.endDate && j.date ? esc(fmtDate(j.date)) + " → " + esc(fmtDate(j.endDate)) : '<span class="muted">Single day</span>') + '</dd>') +
+      (j.notes ? '<dt>Notes</dt><dd style="white-space:pre-wrap">' + esc(j.notes) + '</dd>' : "") +
+    '</dl></div></div>';
+
+  const custCard = '<div class="card"><header><h2>Customer</h2>' +
+    (c ? '<button class="btn ghost sm" style="margin-left:auto" data-act="open" data-kind="customer" data-id="' + c.id + '">View</button>' : "") +
+    '</header><div class="body">' +
+    (c ? '<div class="strong" style="font-size:15px; font-family:var(--f-display)">' + esc(c.name) + '</div>' +
+         '<dl class="kv" style="margin-top:11px">' +
+         (c.phone ? '<dt>Phone</dt><dd class="mono">' + esc(c.phone) + '</dd>' : "") +
+         (c.email ? '<dt>Email</dt><dd>' + esc(c.email) + '</dd>' : "") +
+         (c.address ? '<dt>Address</dt><dd>' + esc(c.address) + '</dd>' : "") + '</dl>'
+       : '<span class="muted">No customer attached to this job.</span>') + '</div></div>';
+
+  const phases = !moving ? phasesCard(j) : movingListCard(j);
+
+  const invCard = '<div class="card"><header><h2>Billing</h2></header>' +
+    (invs.length
+      ? '<div class="rowlist">' + invs.map(function(inv){
+          const s = invStatus(inv), it = invTotals(inv);
+          return '<div class="rowitem" data-act="open" data-kind="invoice" data-id="' + inv.id + '">' +
+            '<span class="when">#' + inv.number + '</span>' +
+            '<span class="who"><b>' + money(it.total) + (it.due > 0 ? " · " + money(it.due) + " due" : "") + '</b>' +
+            '<span>' + (inv.dueDate ? "Due " + esc(fmtDate(inv.dueDate)) : "No due date") + '</span></span>' +
+            st(s.c, s.n) + '</div>';
+        }).join("") + '</div>'
+      : '<div class="body"><p class="muted" style="margin:0 0 12px">Nothing billed for this job yet.</p></div>') +
+    '<div class="body" style="border-top:1px solid var(--line-2); display:flex; gap:8px; flex-wrap:wrap">' +
+      '<button class="btn primary sm" data-act="inv-from-job" data-id="' + j.id + '" data-mode="full">Invoice full amount</button>' +
+      '<button class="btn sm" data-act="inv-from-job" data-id="' + j.id + '" data-mode="deposit">Deposit invoice</button>' +
+    '</div></div>';
+
+  return '<div class="cols wide" style="align-items:start">' +
+      '<div style="display:flex; flex-direction:column; gap:20px">' + stepper + itemsTable(j, "jobs", true) + phases + '</div>' +
+      '<div style="display:flex; flex-direction:column; gap:20px">' + details + custCard + invCard + '</div>' +
+    '</div>';
+}
+function accessLine(j){
+  const bits = [];
+  if(j.stairsFrom) bits.push("Stairs at origin");
+  if(j.stairsTo) bits.push("Stairs at destination");
+  if(j.elevator) bits.push("Elevator");
+  if(j.longCarry) bits.push("Long carry");
+  if(j.packing) bits.push("Packing service");
+  return bits.map(esc).join(" · ");
+}
+function phasesCard(j){
+  const ph = j.phases || [];
+  const done = ph.filter(function(p){ return p.done; }).length;
+  const body = ph.length
+    ? '<div class="rowlist">' + ph.map(function(p, ix){
+        return '<div class="rowitem" data-act="phase-toggle" data-id="' + j.id + '" data-ix="' + ix + '">' +
+          '<span class="when">' + (p.done ? st("good","Done") : st("idle","Open")) + '</span>' +
+          '<span class="who"><b style="' + (p.done ? "text-decoration:line-through; opacity:.6" : "") + '">' + esc(p.name) + '</b></span>' +
+          '<button class="btn ghost sm" data-act="phase-del" data-id="' + j.id + '" data-ix="' + ix + '" aria-label="Remove phase">' + ico("trash") + '</button></div>';
+      }).join("") + '</div>'
+    : '<div class="body"><p class="muted" style="margin:0">Break the project into phases — demo, rough-in, drywall, paint, punch list — and tick them off as you go.</p></div>';
+  return '<div class="card"><header><h2>Phases</h2>' +
+    (ph.length ? '<span class="hint">' + done + " of " + ph.length + ' complete</span>' : "") +
+    '<button class="btn sm" style="margin-left:' + (ph.length ? "12px" : "auto") + '" data-act="phase-new" data-id="' + j.id + '">' + ico("plus") + 'Add phase</button>' +
+    '</header>' + body + '</div>';
+}
+function movingListCard(j){
+  const inv = j.inventory || [];
+  const body = inv.length
+    ? '<div class="rowlist">' + inv.map(function(p, ix){
+        return '<div class="rowitem" data-act="phase-toggle" data-id="' + j.id + '" data-ix="' + ix + '" data-kind="inventory">' +
+          '<span class="when">' + (p.done ? st("good","Loaded") : st("idle","To go")) + '</span>' +
+          '<span class="who"><b style="' + (p.done ? "text-decoration:line-through; opacity:.6" : "") + '">' + esc(p.name) + '</b></span>' +
+          '<button class="btn ghost sm" data-act="phase-del" data-id="' + j.id + '" data-ix="' + ix + '" data-kind="inventory" aria-label="Remove item">' + ico("trash") + '</button></div>';
+      }).join("") + '</div>'
+    : '<div class="body"><p class="muted" style="margin:0">List the rooms and the big awkward items — piano, gun safe, treadmill — so nothing is a surprise on the day.</p></div>';
+  return '<div class="card"><header><h2>Inventory</h2>' +
+    '<button class="btn sm" style="margin-left:auto" data-act="phase-new" data-id="' + j.id + '" data-kind="inventory">' + ico("plus") + 'Add item</button>' +
+    '</header>' + body + '</div>';
+}
+
+/* ==========================================================================
+   Estimates
+   ========================================================================== */
+function viewEstimates(){
+  const f = filters.estimates, q = f.q.toLowerCase();
+  let rows = list("estimates").filter(function(e){
+    if(f.status !== "all" && e.status !== f.status) return false;
+    if(!q) return true;
+    return ((e.title||"") + " " + customerName(e.customerId) + " #" + e.number).toLowerCase().indexOf(q) >= 0;
+  });
+  rows.sort(function(a,b){ return b.number - a.number; });
+
+  const controls = '<div style="display:flex; gap:9px; flex-wrap:wrap; align-items:center">' +
+    searchBox("estimates","Search estimates") +
+    segment("estimates","status",[{v:"all",n:"All"},{v:"draft",n:"Draft"},{v:"sent",n:"Sent"},{v:"approved",n:"Approved"},{v:"declined",n:"Declined"}]) +
+    '</div>';
+
+  if(!rows.length){
+    return controls + '<div class="card">' + emptyState(
+      list("estimates").length ? "No estimates match those filters" : "No estimates yet",
+      list("estimates").length ? "Try a different status." : "Price the work, send it over, and turn it into a scheduled job the moment it is approved.",
+      '<button class="btn primary" data-act="est-new">' + ico("plus") + 'New estimate</button>') + '</div>';
+  }
+
+  const body = rows.map(function(e){
+    const t = totalsFor(e.items, e.taxRate != null ? e.taxRate : settings().taxRate, e.discount);
+    const s = EST_STATUS[e.status] || EST_STATUS.draft;
+    const expired = e.validUntil && e.validUntil < todayISO() && e.status === "sent";
+    return '<tr class="click" data-act="open" data-kind="estimate" data-id="' + e.id + '">' +
+      '<td class="tid">#' + e.number + '</td>' +
+      '<td class="wrap"><span class="strong">' + esc(customerName(e.customerId)) + '</span>' +
+        '<div class="muted" style="font-size:12px">' + esc(e.title || "Untitled estimate") + '</div></td>' +
+      '<td>' + typeTag(e.type) + '</td>' +
+      '<td class="mono" style="font-size:12px">' + (e.validUntil ? esc(fmtDate(e.validUntil)) : "—") +
+        (expired ? ' <span class="muted">expired</span>' : "") + '</td>' +
+      '<td>' + st(s.c, s.n) + '</td>' +
+      '<td class="num strong">' + money(t.total) + '</td></tr>';
+  }).join("");
+
+  return controls + '<div class="card"><div class="tw"><table><thead><tr>' +
+    '<th>Estimate</th><th>Customer</th><th>Type</th><th>Valid until</th><th>Status</th><th class="num">Total</th>' +
+    '</tr></thead><tbody>' + body + '</tbody></table></div></div>';
+}
+
+function viewEstimate(id){
+  const e = byId("estimates", id);
+  if(!e) return '<div class="card">' + emptyState("Estimate not found", "It may have been deleted.",
+    '<button class="btn" data-act="go" data-view="estimates">Back to estimates</button>') + '</div>';
+  const s = EST_STATUS[e.status] || EST_STATUS.draft;
+  const t = totalsFor(e.items, e.taxRate != null ? e.taxRate : settings().taxRate, e.discount);
+  const dep = t.total * (num(e.depositPct) / 100);
+
+  const meta = '<div class="card"><header><h2>Estimate</h2>' +
+    '<button class="btn ghost sm" style="margin-left:auto" data-act="est-edit" data-id="' + e.id + '">' + ico("edit") + 'Edit</button></header>' +
+    '<div class="body"><dl class="kv">' +
+      '<dt>Status</dt><dd>' + st(s.c, s.n) + '</dd>' +
+      '<dt>Customer</dt><dd>' + esc(customerName(e.customerId)) + '</dd>' +
+      '<dt>Work</dt><dd>' + typeTag(e.type) + '</dd>' +
+      '<dt>Valid until</dt><dd>' + (e.validUntil ? esc(fmtDateLong(e.validUntil)) : '<span class="muted">No expiry</span>') + '</dd>' +
+      (e.sentAt ? '<dt>Sent</dt><dd>' + esc(new Date(e.sentAt).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})) + '</dd>' : "") +
+      (num(e.depositPct) > 0 ? '<dt>Deposit</dt><dd>' + e.depositPct + '% · ' + money(dep) + '</dd>' : "") +
+      (e.notes ? '<dt>Notes</dt><dd style="white-space:pre-wrap">' + esc(e.notes) + '</dd>' : "") +
+    '</dl></div>' +
+    '<div class="body" style="border-top:1px solid var(--line-2); display:flex; gap:8px; flex-wrap:wrap">' +
+      (e.status === "draft" ? '<button class="btn primary sm" data-act="est-send" data-id="' + e.id + '">Mark as sent</button>' : "") +
+      (e.status === "sent" ? '<button class="btn primary sm" data-act="est-approve" data-id="' + e.id + '">Approve &amp; book job</button>' +
+                             '<button class="btn sm" data-act="est-decline" data-id="' + e.id + '">Declined</button>' : "") +
+      (e.status === "approved" && !e.jobId ? '<button class="btn primary sm" data-act="est-book" data-id="' + e.id + '">Create the job</button>' : "") +
+      (e.jobId && byId("jobs", e.jobId) ? '<button class="btn sm" data-act="open" data-kind="job" data-id="' + e.jobId + '">Go to job #' + byId("jobs", e.jobId).number + '</button>' : "") +
+      '<button class="btn sm" data-act="est-dup" data-id="' + e.id + '">Duplicate</button>' +
+      '<button class="btn danger sm" data-act="est-del" data-id="' + e.id + '">' + ico("trash") + 'Delete</button>' +
+    '</div></div>';
+
+  return '<div class="cols wide" style="align-items:start">' +
+    '<div>' + itemsTable(e, "estimates", true) + '</div><div>' + meta + '</div></div>';
+}
+
+/* ==========================================================================
+   Invoices
+   ========================================================================== */
+function viewInvoices(){
+  const f = filters.invoices, q = f.q.toLowerCase();
+  let rows = list("invoices").filter(function(inv){
+    const s = invStatus(inv);
+    if(f.status === "open" && (s.k === "paid" || s.k === "draft")) return false;
+    if(f.status !== "all" && f.status !== "open" && s.k !== f.status) return false;
+    if(!q) return true;
+    return (customerName(inv.customerId) + " #" + inv.number).toLowerCase().indexOf(q) >= 0;
+  });
+  rows.sort(function(a,b){ return b.number - a.number; });
+
+  const all = list("invoices");
+  const outstanding = all.reduce(function(s,i){
+    const k = invStatus(i).k;
+    return s + (k === "paid" || k === "draft" ? 0 : invTotals(i).due);
+  }, 0);
+
+  const controls = '<div style="display:flex; gap:9px; flex-wrap:wrap; align-items:center">' +
+    searchBox("invoices","Search invoices") +
+    segment("invoices","status",[{v:"all",n:"All"},{v:"open",n:"Unpaid"},{v:"draft",n:"Draft"},{v:"overdue",n:"Overdue"},{v:"paid",n:"Paid"}]) +
+    (outstanding > 0 ? '<span class="muted" style="margin-left:auto; font-size:12.5px">' + money(outstanding) + ' outstanding</span>' : "") +
+    '</div>';
+
+  if(!rows.length){
+    return controls + '<div class="card">' + emptyState(
+      all.length ? "No invoices match those filters" : "No invoices yet",
+      all.length ? "Try a different status." : "Invoice a job in one click from the job page, or start a standalone invoice here.",
+      '<button class="btn primary" data-act="inv-new">' + ico("plus") + 'New invoice</button>') + '</div>';
+  }
+
+  const body = rows.map(function(inv){
+    const t = invTotals(inv), s = invStatus(inv);
+    const j = byId("jobs", inv.jobId);
+    return '<tr class="click" data-act="open" data-kind="invoice" data-id="' + inv.id + '">' +
+      '<td class="tid">#' + inv.number + '</td>' +
+      '<td class="wrap"><span class="strong">' + esc(customerName(inv.customerId)) + '</span>' +
+        (j ? '<div class="muted" style="font-size:12px">Job #' + j.number + ' · ' + esc(j.title || "Untitled") + '</div>' : "") + '</td>' +
+      '<td class="mono" style="font-size:12px">' + (inv.issuedAt ? esc(fmtDate(inv.issuedAt)) : "—") + '</td>' +
+      '<td class="mono" style="font-size:12px">' + (inv.dueDate ? esc(fmtDate(inv.dueDate)) : "—") + '</td>' +
+      '<td>' + st(s.c, s.n) + '</td>' +
+      '<td class="num">' + money(t.total) + '</td>' +
+      '<td class="num strong" style="' + (t.due > 0 ? "color:var(--crit)" : "") + '">' + money(t.due) + '</td></tr>';
+  }).join("");
+
+  return controls + '<div class="card"><div class="tw"><table><thead><tr>' +
+    '<th>Invoice</th><th>Customer</th><th>Issued</th><th>Due</th><th>Status</th><th class="num">Total</th><th class="num">Balance</th>' +
+    '</tr></thead><tbody>' + body + '</tbody></table></div></div>';
+}
+
+function viewInvoice(id){
+  const inv = byId("invoices", id);
+  if(!inv) return '<div class="card">' + emptyState("Invoice not found", "It may have been deleted.",
+    '<button class="btn" data-act="go" data-view="invoices">Back to invoices</button>') + '</div>';
+  const s = invStatus(inv), t = invTotals(inv);
+  const j = byId("jobs", inv.jobId);
+  const pays = (inv.payments || []).slice().sort(function(a,b){ return String(b.date).localeCompare(String(a.date)); });
+
+  const meta = '<div class="card"><header><h2>Invoice</h2>' +
+    '<button class="btn ghost sm" style="margin-left:auto" data-act="inv-edit" data-id="' + inv.id + '">' + ico("edit") + 'Edit</button></header>' +
+    '<div class="body"><dl class="kv">' +
+      '<dt>Status</dt><dd>' + st(s.c, s.n) + '</dd>' +
+      '<dt>Customer</dt><dd>' + esc(customerName(inv.customerId)) + '</dd>' +
+      (j ? '<dt>Job</dt><dd><a href="#" data-act="open" data-kind="job" data-id="' + j.id + '">' + esc(jobLabel(j)) + '</a></dd>' : "") +
+      '<dt>Issued</dt><dd>' + (inv.issuedAt ? esc(fmtDateLong(inv.issuedAt)) : '<span class="muted">Not issued</span>') + '</dd>' +
+      '<dt>Due</dt><dd>' + (inv.dueDate ? esc(fmtDateLong(inv.dueDate)) : '<span class="muted">No due date</span>') + '</dd>' +
+      (inv.notes ? '<dt>Notes</dt><dd style="white-space:pre-wrap">' + esc(inv.notes) + '</dd>' : "") +
+    '</dl></div>' +
+    '<div class="body" style="border-top:1px solid var(--line-2); display:flex; gap:8px; flex-wrap:wrap">' +
+      (!inv.sent ? '<button class="btn primary sm" data-act="inv-send" data-id="' + inv.id + '">Mark as sent</button>' : "") +
+      (t.due > 0 ? '<button class="btn ' + (inv.sent ? "primary " : "") + 'sm" data-act="pay-new" data-id="' + inv.id + '">Record payment</button>' : "") +
+      (canDownload ? '<button class="btn sm" data-act="inv-download" data-id="' + inv.id + '">' + ico("down") + 'Download</button>' : "") +
+      '<button class="btn danger sm" data-act="inv-del" data-id="' + inv.id + '">' + ico("trash") + 'Delete</button>' +
+    '</div></div>';
+
+  const payCard = '<div class="card"><header><h2>Payments</h2>' +
+    '<span class="hint">' + money(t.paid) + ' of ' + money(t.total) + '</span></header>' +
+    (pays.length
+      ? '<div class="rowlist">' + pays.map(function(p, ix){
+          return '<div class="rowitem" style="cursor:default">' +
+            '<span class="when">' + esc(fmtDate(p.date, {month:"short", day:"numeric"})) + '</span>' +
+            '<span class="who"><b>' + money(p.amount) + '</b><span>' + esc(p.method || "Payment") + (p.note ? " · " + esc(p.note) : "") + '</span></span>' +
+            '<button class="btn ghost sm" data-act="pay-del" data-id="' + inv.id + '" data-ix="' + ix + '" aria-label="Remove payment">' + ico("trash") + '</button></div>';
+        }).join("") + '</div>'
+      : '<div class="body"><p class="muted" style="margin:0">No payments recorded.</p></div>') + '</div>';
+
+  return '<div class="cols wide" style="align-items:start">' +
+    '<div>' + itemsTable(inv, "invoices", true) + '</div>' +
+    '<div style="display:flex; flex-direction:column; gap:20px">' + meta + payCard + '</div></div>';
+}
+
+/* ==========================================================================
+   Customers
+   ========================================================================== */
+function viewCustomers(){
+  const q = filters.customers.q.toLowerCase();
+  let rows = list("customers").filter(function(c){
+    if(!q) return true;
+    return (c.name + " " + (c.phone||"") + " " + (c.email||"") + " " + (c.address||"")).toLowerCase().indexOf(q) >= 0;
+  });
+  rows.sort(function(a,b){ return a.name.localeCompare(b.name); });
+
+  const controls = '<div style="display:flex; gap:9px; flex-wrap:wrap; align-items:center">' +
+    searchBox("customers","Search by name, phone, email or address") + '</div>';
+
+  if(!rows.length){
+    return controls + '<div class="card">' + emptyState(
+      list("customers").length ? "No customers match that search" : "No customers yet",
+      list("customers").length ? "Try a different spelling." : "Every job, estimate and invoice hangs off a customer record.",
+      '<button class="btn primary" data-act="cust-new">' + ico("plus") + 'Add customer</button>') + '</div>';
+  }
+
+  const body = rows.map(function(c){
+    const cj = list("jobs").filter(function(j){ return j.customerId === c.id; });
+    const billed = list("invoices").filter(function(i){ return i.customerId === c.id; })
+      .reduce(function(s,i){ return s + invTotals(i).paid; }, 0);
+    const openBal = list("invoices").filter(function(i){ return i.customerId === c.id; })
+      .reduce(function(s,i){ const k = invStatus(i).k; return s + (k==="paid"||k==="draft" ? 0 : invTotals(i).due); }, 0);
+    return '<tr class="click" data-act="open" data-kind="customer" data-id="' + c.id + '">' +
+      '<td class="wrap"><span class="strong">' + esc(c.name) + '</span>' +
+        (c.address ? '<div class="muted" style="font-size:12px">' + esc(c.address) + '</div>' : "") + '</td>' +
+      '<td class="mono" style="font-size:12px">' + esc(c.phone || "—") + '</td>' +
+      '<td style="font-size:12.5px">' + esc(c.email || "—") + '</td>' +
+      '<td class="num">' + cj.length + '</td>' +
+      '<td class="num">' + money(billed) + '</td>' +
+      '<td class="num strong" style="' + (openBal > 0 ? "color:var(--crit)" : "") + '">' + (openBal > 0 ? money(openBal) : '<span class="muted">—</span>') + '</td></tr>';
+  }).join("");
+
+  return controls + '<div class="card"><div class="tw"><table><thead><tr>' +
+    '<th>Customer</th><th>Phone</th><th>Email</th><th class="num">Jobs</th><th class="num">Paid</th><th class="num">Open</th>' +
+    '</tr></thead><tbody>' + body + '</tbody></table></div></div>';
+}
+
+function viewCustomer(id){
+  const c = byId("customers", id);
+  if(!c) return '<div class="card">' + emptyState("Customer not found", "They may have been deleted.",
+    '<button class="btn" data-act="go" data-view="customers">Back to customers</button>') + '</div>';
+  const cj = list("jobs").filter(function(j){ return j.customerId === id; })
+    .sort(function(a,b){ return (b.date||"").localeCompare(a.date||""); });
+  const ci = list("invoices").filter(function(i){ return i.customerId === id; })
+    .sort(function(a,b){ return b.number - a.number; });
+  const ce = list("estimates").filter(function(e){ return e.customerId === id; })
+    .sort(function(a,b){ return b.number - a.number; });
+  const paid = ci.reduce(function(s,i){ return s + invTotals(i).paid; }, 0);
+  const open = ci.reduce(function(s,i){ const k = invStatus(i).k; return s + (k==="paid"||k==="draft"?0:invTotals(i).due); }, 0);
+
+  const info = '<div class="card"><header><h2>Contact</h2>' +
+    '<button class="btn ghost sm" style="margin-left:auto" data-act="cust-edit" data-id="' + c.id + '">' + ico("edit") + 'Edit</button></header>' +
+    '<div class="body"><dl class="kv">' +
+      (c.phone ? '<dt>Phone</dt><dd class="mono">' + esc(c.phone) + '</dd>' : "") +
+      (c.email ? '<dt>Email</dt><dd>' + esc(c.email) + '</dd>' : "") +
+      (c.address ? '<dt>Address</dt><dd style="white-space:pre-wrap">' + esc(c.address) + '</dd>' : "") +
+      (c.source ? '<dt>Found us via</dt><dd>' + esc(c.source) + '</dd>' : "") +
+      (c.notes ? '<dt>Notes</dt><dd style="white-space:pre-wrap">' + esc(c.notes) + '</dd>' : "") +
+    '</dl></div>' +
+    '<div class="body" style="border-top:1px solid var(--line-2); display:flex; gap:8px; flex-wrap:wrap">' +
+      '<button class="btn sm" data-act="job-new" data-cust="' + c.id + '">' + ico("plus") + 'New job</button>' +
+      '<button class="btn sm" data-act="est-new" data-cust="' + c.id + '">' + ico("plus") + 'New estimate</button>' +
+      '<button class="btn danger sm" data-act="cust-del" data-id="' + c.id + '">' + ico("trash") + 'Delete</button>' +
+    '</div></div>';
+
+  const tiles = '<div class="tiles">' +
+    tile("Jobs", cj.length, cj.filter(function(j){ return j.status !== "completed"; }).length + " still open", "") +
+    tile("Lifetime paid", money0(paid), "across " + ci.length + " invoice" + (ci.length===1?"":"s"), "good") +
+    tile("Open balance", money0(open), open > 0 ? "awaiting payment" : "all settled", open > 0 ? "crit" : "") +
+    '</div>';
+
+  function histCard(title, arr, kind, fmt){
+    return '<div class="card"><header><h2>' + title + '</h2><span class="hint">' + arr.length + '</span></header>' +
+      (arr.length ? '<div class="rowlist">' + arr.map(fmt).join("") + '</div>'
+                  : '<div class="body"><p class="muted" style="margin:0">None yet.</p></div>') + '</div>';
+  }
+  const jobsCard = histCard("Job history", cj, "job", function(j){
+    const s = jobStatusMeta(j.status);
+    return '<div class="rowitem" data-act="open" data-kind="job" data-id="' + j.id + '">' +
+      '<span class="when">#' + j.number + '</span>' +
+      '<span class="who"><b>' + esc(j.title || "Untitled job") + '</b><span>' + (j.date ? esc(fmtDate(j.date)) : "Unscheduled") + '</span></span>' +
+      st(s.c, s.n) + '<span class="num strong" style="font-size:12.5px">' + money(jobTotals(j).total) + '</span></div>';
+  });
+  const invCard = histCard("Invoices", ci, "invoice", function(i){
+    const s = invStatus(i), t = invTotals(i);
+    return '<div class="rowitem" data-act="open" data-kind="invoice" data-id="' + i.id + '">' +
+      '<span class="when">#' + i.number + '</span>' +
+      '<span class="who"><b>' + money(t.total) + '</b><span>' + (i.dueDate ? "Due " + esc(fmtDate(i.dueDate)) : "No due date") + '</span></span>' +
+      st(s.c, s.n) + '</div>';
+  });
+  const estCard = ce.length ? histCard("Estimates", ce, "estimate", function(e){
+    const s = EST_STATUS[e.status] || EST_STATUS.draft;
+    return '<div class="rowitem" data-act="open" data-kind="estimate" data-id="' + e.id + '">' +
+      '<span class="when">#' + e.number + '</span>' +
+      '<span class="who"><b>' + esc(e.title || "Untitled") + '</b><span>' +
+      money(totalsFor(e.items, e.taxRate != null ? e.taxRate : settings().taxRate, e.discount).total) + '</span></span>' +
+      st(s.c, s.n) + '</div>';
+  }) : "";
+
+  return tiles + '<div class="cols wide" style="align-items:start">' +
+    '<div style="display:flex; flex-direction:column; gap:20px">' + jobsCard + invCard + estCard + '</div>' +
+    '<div>' + info + '</div></div>';
+}
+
+/* ==========================================================================
+   Price book
+   ========================================================================== */
+function viewPricebook(){
+  const f = filters.pricebook, q = f.q.toLowerCase();
+  let rows = list("pricebook").filter(function(p){
+    if(f.type !== "all" && p.type !== f.type && p.type !== "both") return false;
+    if(!q) return true;
+    return ((p.name||"") + " " + (p.category||"")).toLowerCase().indexOf(q) >= 0;
+  });
+  rows.sort(function(a,b){
+    return (a.category||"").localeCompare(b.category||"") || (a.name||"").localeCompare(b.name||"");
+  });
+
+  const controls = '<div style="display:flex; gap:9px; flex-wrap:wrap; align-items:center">' +
+    searchBox("pricebook","Search services and materials") +
+    segment("pricebook","type",[{v:"all",n:"All"},{v:"renovation",n:"Renovation"},{v:"moving",n:"Moving"}]) +
+    '</div>';
+
+  if(!rows.length){
+    return controls + '<div class="card">' + emptyState(
+      list("pricebook").length ? "Nothing matches that search" : "Your price book is empty",
+      list("pricebook").length ? "Try a different term." : "Save the services you quote most often, then drop them into any estimate or invoice at the right rate.",
+      '<div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center">' +
+      '<button class="btn primary" data-act="pb-new">' + ico("plus") + 'Add a service</button>' +
+      '<button class="btn" data-act="seed-book">Load the starter price book</button></div>') + '</div>';
+  }
+
+  let lastCat = null;
+  const body = rows.map(function(p){
+    let head = "";
+    if(p.category !== lastCat){
+      lastCat = p.category;
+      head = '<tr><td colspan="5" style="background:var(--surface-2); padding:7px 12px"><span class="eyebrow">' + esc(p.category || "Other") + '</span></td></tr>';
+    }
+    return head + '<tr class="click" data-act="pb-edit" data-id="' + p.id + '">' +
+      '<td class="wrap"><span class="strong">' + esc(p.name) + '</span>' +
+        (p.desc ? '<div class="muted" style="font-size:12px">' + esc(p.desc) + '</div>' : "") + '</td>' +
+      '<td>' + (p.type === "both" ? '<span class="tag">Both</span>' : typeTag(p.type)) + '</td>' +
+      '<td class="muted">per ' + esc(p.unit || "each") + '</td>' +
+      '<td>' + (p.taxable ? '<span class="muted" style="font-size:12px">Taxable</span>' : "") + '</td>' +
+      '<td class="num strong">' + money(p.rate) + '</td></tr>';
+  }).join("");
+
+  return controls + '<div class="card"><div class="tw"><table><thead><tr>' +
+    '<th>Service or material</th><th>Used for</th><th>Unit</th><th></th><th class="num">Rate</th>' +
+    '</tr></thead><tbody>' + body + '</tbody></table></div></div>';
+}
+
+/* ==========================================================================
+   Settings
+   ========================================================================== */
+function viewSettings(){
+  const s = settings();
+  const counts = COLLS.filter(function(c){ return c !== "meta"; })
+    .map(function(c){ return list(c).length + " " + c; }).join(" · ");
+
+  return '<div class="cols wide" style="align-items:start">' +
+    '<div class="card"><header><h2>Business details</h2><span class="hint">Shown on invoices you download</span></header>' +
+      '<div class="body" style="display:flex; flex-direction:column; gap:13px">' +
+        '<div class="grid2">' +
+          fld("Business name","text","set-businessName", s.businessName, "KJC Contracting") +
+          fld("Tagline","text","set-tagline", s.tagline, "Renovations & Moving") +
+        '</div>' +
+        '<div class="grid2">' +
+          fld("Owner name","text","set-ownerName", s.ownerName, "Your name") +
+          fld("License number","text","set-license", s.license, "Optional") +
+        '</div>' +
+        '<div class="grid2">' +
+          fld("Phone","tel","set-phone", s.phone, "(555) 123-4567") +
+          fld("Email","email","set-email", s.email, "you@example.com") +
+        '</div>' +
+        '<label class="fld"><span>Business address</span><textarea id="set-address" style="min-height:56px" placeholder="Street, city, state, ZIP">' + esc(s.address) + '</textarea></label>' +
+      '</div>' +
+      '<div class="body" style="border-top:1px solid var(--line-2)"><button class="btn primary" data-act="settings-save">Save details</button></div>' +
+    '</div>' +
+    '<div style="display:flex; flex-direction:column; gap:20px">' +
+      '<div class="card"><header><h2>Billing defaults</h2></header>' +
+        '<div class="body" style="display:flex; flex-direction:column; gap:13px">' +
+          '<div class="grid3">' +
+            fld("Tax rate %","number","set-taxRate", s.taxRate, "0") +
+            fld("Deposit %","number","set-depositPct", s.depositPct, "30") +
+            fld("Payment terms (days)","number","set-netDays", s.netDays, "14") +
+          '</div>' +
+          '<label class="fld"><span>Invoice footer</span><textarea id="set-terms" style="min-height:70px">' + esc(s.terms) + '</textarea></label>' +
+          '<p class="muted" style="margin:0; font-size:12.5px">Tax applies only to line items you mark taxable. Materials usually are; labor often is not — check your state.</p>' +
+        '</div>' +
+        '<div class="body" style="border-top:1px solid var(--line-2)"><button class="btn primary" data-act="settings-save">Save defaults</button></div>' +
+      '</div>' +
+      '<div class="card"><header><h2>Your data</h2></header>' +
+        '<div class="body" style="display:flex; flex-direction:column; gap:12px">' +
+          '<p class="muted" style="margin:0; font-size:13px">' +
+          (backend === "db"
+            ? "Saved to your private cloud database — it follows you to any device that opens this page."
+            : "Saved in this browser only. Other devices will not see it, and clearing your browser data erases it.") +
+          '</p>' +
+          '<p class="muted" style="margin:0; font-size:12.5px">Currently holding ' + esc(counts) + '.</p>' +
+          (canDownload
+            ? '<div style="display:flex; gap:8px; flex-wrap:wrap">' +
+              '<button class="btn sm" data-act="export" data-what="jobs">' + ico("down") + 'Jobs CSV</button>' +
+              '<button class="btn sm" data-act="export" data-what="invoices">' + ico("down") + 'Invoices CSV</button>' +
+              '<button class="btn sm" data-act="export" data-what="customers">' + ico("down") + 'Customers CSV</button>' +
+            '</div>'
+            : "") +
+          '<div style="display:flex; gap:8px; flex-wrap:wrap; border-top:1px solid var(--line-2); padding-top:12px">' +
+            '<button class="btn sm" data-act="seed-book">Load starter price book</button>' +
+            '<button class="btn sm" data-act="seed-demo">Load sample data</button>' +
+            '<button class="btn danger sm" data-act="wipe">' + ico("trash") + 'Erase everything</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div></div>';
+}
+function fld(label, type, id, val, ph){
+  return '<label class="fld"><span>' + esc(label) + '</span><input type="' + type + '" id="' + id +
+    '" value="' + esc(val) + '" placeholder="' + esc(ph||"") + '"></label>';
+}
+
+/* ==========================================================================
+   Render loop
+   ========================================================================== */
+let canDownload = false;
+let downloadMode = "none";   // "capability" (claude.ai viewer) | "blob" (plain web host) | "none"
+
+const TITLES = {
+  dashboard:["Today", "Dashboard"], schedule:["Calendar", "Schedule"], jobs:["Work", "Jobs"],
+  estimates:["Pipeline", "Estimates"], invoices:["Money", "Invoices"], customers:["People", "Customers"],
+  pricebook:["Rates", "Price book"], settings:["Setup", "Settings"]
+};
+
+function renderTop(){
+  let crumb = "", title = "", acts = "";
+  if(view.name === "job"){
+    const j = byId("jobs", view.id);
+    crumb = "Jobs"; title = j ? ("#" + j.number + " · " + (j.title || "Untitled job")) : "Job";
+    acts = backBtn("jobs","All jobs") + (j ? '<button class="btn danger sm" data-act="job-del" data-id="' + j.id + '">' + ico("trash") + 'Delete</button>' : "");
+  } else if(view.name === "estimate"){
+    const e = byId("estimates", view.id);
+    crumb = "Estimates"; title = e ? ("Estimate #" + e.number) : "Estimate";
+    acts = backBtn("estimates","All estimates");
+  } else if(view.name === "invoice"){
+    const i = byId("invoices", view.id);
+    crumb = "Invoices"; title = i ? ("Invoice #" + i.number) : "Invoice";
+    acts = backBtn("invoices","All invoices");
+  } else if(view.name === "customer"){
+    const c = byId("customers", view.id);
+    crumb = "Customers"; title = c ? c.name : "Customer";
+    acts = backBtn("customers","All customers");
+  } else {
+    const t = TITLES[view.name] || ["", ""];
+    crumb = t[0]; title = t[1];
+    if(view.name === "dashboard") acts = '<button class="btn" data-act="est-new">New estimate</button><button class="btn primary" data-act="job-new">' + ico("plus") + 'New job</button>';
+    if(view.name === "schedule") acts = '<button class="btn primary" data-act="job-new">' + ico("plus") + 'New job</button>';
+    if(view.name === "jobs") acts = '<button class="btn primary" data-act="job-new">' + ico("plus") + 'New job</button>';
+    if(view.name === "estimates") acts = '<button class="btn primary" data-act="est-new">' + ico("plus") + 'New estimate</button>';
+    if(view.name === "invoices") acts = '<button class="btn primary" data-act="inv-new">' + ico("plus") + 'New invoice</button>';
+    if(view.name === "customers") acts = '<button class="btn primary" data-act="cust-new">' + ico("plus") + 'Add customer</button>';
+    if(view.name === "pricebook") acts = '<button class="btn primary" data-act="pb-new">' + ico("plus") + 'Add service</button>';
+  }
+  $("#topbar").innerHTML = '<div><div class="crumb">' + esc(crumb) + '</div><h1>' + esc(title) + '</h1></div>' +
+    '<div class="acts">' + acts + '</div>';
+}
+
+function pageHtml(){
+  switch(view.name){
+    case "dashboard": return viewDashboard();
+    case "schedule":  return viewSchedule();
+    case "jobs":      return viewJobs();
+    case "job":       return viewJob(view.id);
+    case "estimates": return viewEstimates();
+    case "estimate":  return viewEstimate(view.id);
+    case "invoices":  return viewInvoices();
+    case "invoice":   return viewInvoice(view.id);
+    case "customers": return viewCustomers();
+    case "customer":  return viewCustomer(view.id);
+    case "pricebook": return viewPricebook();
+    case "settings":  return viewSettings();
+    default:          return viewDashboard();
+  }
+}
+
+function render(refocus){
+  if(!loaded){
+    $("#page").innerHTML = '<div class="card">' + emptyState("Loading your book of business…", "One moment.") + '</div>';
+    return;
+  }
+  const ae = document.activeElement;
+  if(!refocus && ae && ae.closest && ae.closest("#page") &&
+     ["INPUT","TEXTAREA","SELECT"].indexOf(ae.tagName) >= 0){
+    renderNav(); return; // don't yank a field out from under the user
+  }
+  renderNav(); renderTop();
+  $("#page").innerHTML = pageHtml();
+  if(refocus){
+    const el = document.querySelector(refocus);
+    if(el){ el.focus(); const v = el.value; el.value = ""; el.value = v; }
+  }
+}
+
+/* ==========================================================================
+   Modal plumbing
+   ========================================================================== */
+let confirmFn = null;
+function openModal(title, body, footer, wide){
+  $("#sheet").className = "sheet" + (wide ? " wide" : "");
+  $("#sheet").innerHTML =
+    '<header><h2>' + esc(title) + '</h2><button class="x" data-act="close-modal" aria-label="Close">×</button></header>' +
+    '<div class="mbody">' + body + '</div>' +
+    (footer ? '<footer>' + footer + '</footer>' : "");
+  $("#modal").classList.add("open");
+  const first = $("#sheet").querySelector("input,select,textarea");
+  if(first) setTimeout(function(){ first.focus(); }, 30);
+}
+function closeModal(){ $("#modal").classList.remove("open"); $("#sheet").innerHTML = ""; confirmFn = null; }
+function val(id){ const el = document.getElementById(id); return el ? el.value.trim() : ""; }
+function chk(id){ const el = document.getElementById(id); return el ? el.checked : false; }
+function saveBar(label, act, extra){
+  return (extra || "") + '<button class="btn" data-act="close-modal">Cancel</button>' +
+    '<button class="btn primary" data-act="' + act + '">' + esc(label) + '</button>';
+}
+function askConfirm(title, body, label, fn){
+  confirmFn = fn;
+  openModal(title, '<p style="margin:0; line-height:1.6">' + esc(body) + '</p>',
+    '<button class="btn" data-act="close-modal">Cancel</button>' +
+    '<button class="btn danger" data-act="confirm-yes">' + esc(label) + '</button>');
+}
+
+/* ---------- forms ---------- */
+function custForm(id){
+  const c = id ? byId("customers", id) : {};
+  openModal(id ? "Edit customer" : "New customer",
+    '<label class="fld"><span>Name</span><input type="text" id="c-name" value="' + esc(c.name||"") + '" placeholder="Dana Whitfield or Whitfield Property LLC"></label>' +
+    '<div class="grid2">' +
+      '<label class="fld"><span>Phone</span><input type="tel" id="c-phone" value="' + esc(c.phone||"") + '" placeholder="(555) 123-4567"></label>' +
+      '<label class="fld"><span>Email</span><input type="email" id="c-email" value="' + esc(c.email||"") + '" placeholder="name@example.com"></label>' +
+    '</div>' +
+    '<label class="fld"><span>Address</span><textarea id="c-address" style="min-height:56px" placeholder="Street, city, state, ZIP">' + esc(c.address||"") + '</textarea></label>' +
+    '<div class="grid2">' +
+      '<label class="fld"><span>Found us via</span><input type="text" id="c-source" value="' + esc(c.source||"") + '" placeholder="Referral, Google, repeat"></label>' +
+    '</div>' +
+    '<label class="fld"><span>Notes</span><textarea id="c-notes" placeholder="Gate code, dogs on site, parking, anything worth remembering">' + esc(c.notes||"") + '</textarea></label>',
+    saveBar(id ? "Save customer" : "Add customer", "cust-save"));
+  $("#sheet").dataset.id = id || "";
+}
+function jobForm(id, preset){
+  const j = id ? byId("jobs", id) : Object.assign({type:"renovation", status:"unscheduled", items:[]}, preset || {});
+  const moving = j.type === "moving";
+  openModal(id ? "Edit job" : "New job",
+    '<div class="seg" style="align-self:flex-start">' +
+      '<button data-act="job-type" data-val="renovation" aria-pressed="' + (!moving) + '">Renovation</button>' +
+      '<button data-act="job-type" data-val="moving" aria-pressed="' + moving + '">Moving</button>' +
+    '</div>' +
+    '<div class="grid2">' +
+      '<label class="fld"><span>Customer</span><select id="j-cust">' + customerOptions(j.customerId) + '</select></label>' +
+      '<label class="fld"><span>Job title</span><input type="text" id="j-title" value="' + esc(j.title||"") + '" placeholder="' + (moving ? "3-bed move, Elmwood to Ridgeway" : "Kitchen gut and rebuild") + '"></label>' +
+    '</div>' +
+    '<div class="grid3">' +
+      '<label class="fld"><span>Date</span><input type="date" id="j-date" value="' + esc(j.date||"") + '"></label>' +
+      '<label class="fld"><span>Start</span><input type="time" id="j-start" value="' + esc(j.start||"") + '"></label>' +
+      '<label class="fld"><span>End</span><input type="time" id="j-end" value="' + esc(j.end||"") + '"></label>' +
+    '</div>' +
+    (moving
+      ? '<label class="fld"><span>Move from</span><input type="text" id="j-address" value="' + esc(j.address||"") + '" placeholder="Origin address"></label>' +
+        '<label class="fld"><span>Move to</span><input type="text" id="j-address2" value="' + esc(j.address2||"") + '" placeholder="Destination address"></label>' +
+        '<div class="grid3">' +
+          '<label class="fld"><span>Movers</span><input type="number" id="j-crew" value="' + esc(j.crew||"") + '" min="0" placeholder="3"></label>' +
+          '<label class="fld"><span>Trucks</span><input type="number" id="j-trucks" value="' + esc(j.trucks||"") + '" min="0" placeholder="1"></label>' +
+          '<label class="fld"><span>Discount $</span><input type="number" id="j-discount" value="' + esc(j.discount||"") + '" min="0" placeholder="0"></label>' +
+        '</div>' +
+        '<div style="display:flex; gap:16px; flex-wrap:wrap">' +
+          '<label class="chk"><input type="checkbox" id="j-stairsFrom"' + (j.stairsFrom?" checked":"") + '>Stairs at origin</label>' +
+          '<label class="chk"><input type="checkbox" id="j-stairsTo"' + (j.stairsTo?" checked":"") + '>Stairs at destination</label>' +
+          '<label class="chk"><input type="checkbox" id="j-elevator"' + (j.elevator?" checked":"") + '>Elevator</label>' +
+          '<label class="chk"><input type="checkbox" id="j-longCarry"' + (j.longCarry?" checked":"") + '>Long carry</label>' +
+          '<label class="chk"><input type="checkbox" id="j-packing"' + (j.packing?" checked":"") + '>Packing service</label>' +
+        '</div>'
+      : '<label class="fld"><span>Job site</span><input type="text" id="j-address" value="' + esc(j.address||"") + '" placeholder="Street, city, state"></label>' +
+        '<div class="grid3">' +
+          '<label class="fld"><span>Expected finish</span><input type="date" id="j-endDate" value="' + esc(j.endDate||"") + '"></label>' +
+          '<label class="fld"><span>Crew on site</span><input type="number" id="j-crew" value="' + esc(j.crew||"") + '" min="0" placeholder="2"></label>' +
+          '<label class="fld"><span>Discount $</span><input type="number" id="j-discount" value="' + esc(j.discount||"") + '" min="0" placeholder="0"></label>' +
+        '</div>' +
+        '<label class="chk"><input type="checkbox" id="j-permit"' + (j.permit?" checked":"") + '>Permit required</label>') +
+    '<label class="fld"><span>Notes</span><textarea id="j-notes" placeholder="Scope, access, materials the customer supplies, anything the crew needs">' + esc(j.notes||"") + '</textarea></label>',
+    saveBar(id ? "Save job" : "Create job", "job-save"));
+  const sh = $("#sheet");
+  sh.dataset.id = id || "";
+  sh.dataset.type = j.type;
+  sh.dataset.preset = JSON.stringify(preset || {});
+}
+function estForm(id, preset){
+  const e = id ? byId("estimates", id) : Object.assign({type:"renovation", status:"draft", items:[]}, preset || {});
+  const s = settings();
+  openModal(id ? "Edit estimate" : "New estimate",
+    '<div class="seg" style="align-self:flex-start">' +
+      '<button data-act="est-type" data-val="renovation" aria-pressed="' + (e.type !== "moving") + '">Renovation</button>' +
+      '<button data-act="est-type" data-val="moving" aria-pressed="' + (e.type === "moving") + '">Moving</button>' +
+    '</div>' +
+    '<div class="grid2">' +
+      '<label class="fld"><span>Customer</span><select id="e-cust">' + customerOptions(e.customerId) + '</select></label>' +
+      '<label class="fld"><span>Title</span><input type="text" id="e-title" value="' + esc(e.title||"") + '" placeholder="Master bath remodel"></label>' +
+    '</div>' +
+    '<div class="grid3">' +
+      '<label class="fld"><span>Valid until</span><input type="date" id="e-valid" value="' + esc(e.validUntil || addDays(todayISO(), 30)) + '"></label>' +
+      '<label class="fld"><span>Deposit %</span><input type="number" id="e-deposit" value="' + esc(e.depositPct != null ? e.depositPct : s.depositPct) + '" min="0" max="100"></label>' +
+      '<label class="fld"><span>Discount $</span><input type="number" id="e-discount" value="' + esc(e.discount||"") + '" min="0" placeholder="0"></label>' +
+    '</div>' +
+    '<label class="fld"><span>Scope notes</span><textarea id="e-notes" placeholder="What is included, what is not, who supplies materials">' + esc(e.notes||"") + '</textarea></label>',
+    saveBar(id ? "Save estimate" : "Create estimate", "est-save"));
+  $("#sheet").dataset.id = id || "";
+  $("#sheet").dataset.type = e.type || "renovation";
+}
+function invForm(id){
+  const inv = id ? byId("invoices", id) : {items:[], payments:[], issuedAt: todayISO(), dueDate: addDays(todayISO(), settings().netDays)};
+  const jobs = list("jobs").sort(function(a,b){ return b.number - a.number; });
+  openModal(id ? "Edit invoice" : "New invoice",
+    '<div class="grid2">' +
+      '<label class="fld"><span>Customer</span><select id="i-cust">' + customerOptions(inv.customerId) + '</select></label>' +
+      '<label class="fld"><span>Linked job</span><select id="i-job"><option value="">— None —</option>' +
+        jobs.map(function(j){ return '<option value="' + j.id + '"' + (j.id === inv.jobId ? " selected" : "") + '>' + esc(jobLabel(j)) + '</option>'; }).join("") +
+      '</select></label>' +
+    '</div>' +
+    '<div class="grid3">' +
+      '<label class="fld"><span>Issue date</span><input type="date" id="i-issued" value="' + esc(inv.issuedAt||"") + '"></label>' +
+      '<label class="fld"><span>Due date</span><input type="date" id="i-due" value="' + esc(inv.dueDate||"") + '"></label>' +
+      '<label class="fld"><span>Discount $</span><input type="number" id="i-discount" value="' + esc(inv.discount||"") + '" min="0" placeholder="0"></label>' +
+    '</div>' +
+    '<label class="fld"><span>Notes for the customer</span><textarea id="i-notes">' + esc(inv.notes||"") + '</textarea></label>',
+    saveBar(id ? "Save invoice" : "Create invoice", "inv-save"));
+  $("#sheet").dataset.id = id || "";
+}
+function itemForm(coll, ownerId, ix){
+  const owner = byId(coll, ownerId);
+  const it = (ix != null && owner.items) ? owner.items[ix] : {qty:1, unit:"each", taxable:false};
+  openModal(ix != null ? "Edit line item" : "Add line item",
+    '<label class="fld"><span>Description</span><input type="text" id="li-desc" value="' + esc(it.desc||"") + '" placeholder="Drywall hang and finish"></label>' +
+    '<div class="grid3">' +
+      '<label class="fld"><span>Quantity</span><input type="number" id="li-qty" value="' + esc(it.qty != null ? it.qty : 1) + '" step="any"></label>' +
+      '<label class="fld"><span>Unit</span><select id="li-unit">' + unitOptions(it.unit || "each") + '</select></label>' +
+      '<label class="fld"><span>Rate</span><input type="number" id="li-rate" value="' + esc(it.rate != null ? it.rate : "") + '" step="any" placeholder="0.00"></label>' +
+    '</div>' +
+    '<label class="fld"><span>Line note</span><input type="text" id="li-note" value="' + esc(it.note||"") + '" placeholder="Optional detail shown under the description"></label>' +
+    '<div style="display:flex; gap:18px; flex-wrap:wrap">' +
+      '<label class="chk"><input type="checkbox" id="li-taxable"' + (it.taxable?" checked":"") + '>Taxable</label>' +
+      (coll === "jobs" ? '<label class="chk"><input type="checkbox" id="li-co"' + (it.co?" checked":"") + '>Change order</label>' : "") +
+    '</div>',
+    saveBar(ix != null ? "Save item" : "Add item", "item-save"));
+  const sh = $("#sheet");
+  sh.dataset.coll = coll; sh.dataset.id = ownerId; sh.dataset.ix = (ix != null ? ix : "");
+}
+function bookPicker(coll, ownerId){
+  const items = list("pricebook").sort(function(a,b){
+    return (a.category||"").localeCompare(b.category||"") || (a.name||"").localeCompare(b.name||"");
+  });
+  if(!items.length){
+    openModal("Price book", '<p style="margin:0; line-height:1.6">Your price book is empty. Load the starter list of renovation and moving services, then pick from it here.</p>',
+      '<button class="btn" data-act="close-modal">Cancel</button><button class="btn primary" data-act="seed-book">Load starter price book</button>');
+    return;
+  }
+  const rows = items.map(function(p){
+    return '<div class="rowitem pbrow" data-name="' + esc((p.name + " " + (p.category||"")).toLowerCase()) + '" style="cursor:default">' +
+      '<span class="who"><b>' + esc(p.name) + '</b><span>' + esc(p.category||"") + ' · per ' + esc(p.unit||"each") + '</span></span>' +
+      '<span class="num strong" style="font-size:13px">' + money(p.rate) + '</span>' +
+      '<input type="number" class="pbqty" value="1" step="any" style="width:74px" aria-label="Quantity for ' + esc(p.name) + '">' +
+      '<button class="btn primary sm" data-act="book-add" data-pb="' + p.id + '">Add</button></div>';
+  }).join("");
+  openModal("Add from price book",
+    '<div class="search" style="min-width:0">' + ico("search") +
+      '<input type="text" id="pb-filter" placeholder="Filter services" aria-label="Filter services"></div>' +
+    '<div style="max-height:46vh; overflow-y:auto; border:1px solid var(--line); border-radius:var(--r)" id="pb-list">' + rows + '</div>',
+    '<button class="btn primary" data-act="close-modal">Done</button>', true);
+  const sh = $("#sheet");
+  sh.dataset.coll = coll; sh.dataset.id = ownerId;
+  const f = document.getElementById("pb-filter");
+  f.addEventListener("input", function(){
+    const q = f.value.toLowerCase();
+    Array.prototype.forEach.call(document.querySelectorAll(".pbrow"), function(r){
+      r.style.display = r.dataset.name.indexOf(q) >= 0 ? "" : "none";
+    });
+  });
+}
+function payForm(invId){
+  const inv = byId("invoices", invId), t = invTotals(inv);
+  openModal("Record payment",
+    '<div class="grid3">' +
+      '<label class="fld"><span>Amount</span><input type="number" id="p-amt" value="' + (Math.round(t.due*100)/100) + '" step="any"></label>' +
+      '<label class="fld"><span>Date</span><input type="date" id="p-date" value="' + todayISO() + '"></label>' +
+      '<label class="fld"><span>Method</span><select id="p-method">' +
+        ["Check","Cash","Card","Bank transfer","Zelle","Venmo","Other"].map(function(m){ return '<option>' + m + '</option>'; }).join("") +
+      '</select></label>' +
+    '</div>' +
+    '<label class="fld"><span>Reference</span><input type="text" id="p-note" placeholder="Check number, confirmation code"></label>' +
+    '<p class="muted" style="margin:0; font-size:12.5px">Balance before this payment: ' + money(t.due) + '</p>',
+    saveBar("Record payment", "pay-save"));
+  $("#sheet").dataset.id = invId;
+}
+function pbForm(id){
+  const p = id ? byId("pricebook", id) : {type:"renovation", unit:"hour", taxable:false};
+  openModal(id ? "Edit service" : "New service",
+    '<label class="fld"><span>Name</span><input type="text" id="pb-name" value="' + esc(p.name||"") + '" placeholder="Drywall hang and finish"></label>' +
+    '<div class="grid2">' +
+      '<label class="fld"><span>Category</span><input type="text" id="pb-cat" value="' + esc(p.category||"") + '" placeholder="Walls & ceilings"></label>' +
+      '<label class="fld"><span>Used for</span><select id="pb-type">' +
+        ["renovation","moving","both"].map(function(t){
+          return '<option value="' + t + '"' + (p.type === t ? " selected" : "") + '>' + (t === "both" ? "Both" : t.charAt(0).toUpperCase() + t.slice(1)) + '</option>';
+        }).join("") + '</select></label>' +
+    '</div>' +
+    '<div class="grid2">' +
+      '<label class="fld"><span>Unit</span><select id="pb-unit">' + unitOptions(p.unit || "hour") + '</select></label>' +
+      '<label class="fld"><span>Rate</span><input type="number" id="pb-rate" value="' + esc(p.rate != null ? p.rate : "") + '" step="any" placeholder="0.00"></label>' +
+    '</div>' +
+    '<label class="fld"><span>Description</span><input type="text" id="pb-desc" value="' + esc(p.desc||"") + '" placeholder="Optional detail"></label>' +
+    '<label class="chk"><input type="checkbox" id="pb-taxable"' + (p.taxable?" checked":"") + '>Taxable by default</label>',
+    saveBar(id ? "Save service" : "Add service", "pb-save",
+      id ? '<button class="btn danger" data-act="pb-del" data-id="' + id + '" style="margin-right:auto">' + ico("trash") + 'Delete</button>' : ""));
+  $("#sheet").dataset.id = id || "";
+}
+function phaseForm(jobId, kind){
+  const isInv = kind === "inventory";
+  openModal(isInv ? "Add inventory item" : "Add phase",
+    '<label class="fld"><span>' + (isInv ? "Item or room" : "Phase name") + '</span><input type="text" id="ph-name" placeholder="' +
+      (isInv ? "Upright piano, garage, master bedroom" : "Demo, rough-in, drywall, paint, punch list") + '"></label>' +
+    '<p class="muted" style="margin:0; font-size:12.5px">Add them one at a time, or separate several with commas.</p>',
+    saveBar("Add", "phase-save"));
+  const sh = $("#sheet");
+  sh.dataset.id = jobId; sh.dataset.kind = kind || "phases";
+}
+
+/* ==========================================================================
+   Actions
+   ========================================================================== */
+async function bulkPut(coll, arr){
+  for(let i = 0; i < arr.length; i++){
+    const o = arr[i];
+    state[coll][o.id] = o;
+    if(backend === "db"){
+      try{ await dbh.collection(coll).doc(o.id).set(o); }
+      catch(err){ handleDbError(err, "save"); return false; }
+    }
+  }
+  if(backend !== "db") saveLocal();
+  return true;
+}
+
+document.addEventListener("input", function(e){
+  const el = e.target.closest("[data-filter]");
+  if(!el || el.tagName !== "INPUT") return;
+  filters[el.dataset.filter][el.dataset.key] = el.value;
+  render('[data-filter="' + el.dataset.filter + '"][data-key="' + el.dataset.key + '"]');
+});
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape" && $("#modal").classList.contains("open")) closeModal();
+});
+
+document.addEventListener("click", function(e){
+  const seg = e.target.closest("[data-filter][data-val]");
+  if(seg){
+    filters[seg.dataset.filter][seg.dataset.key] = seg.dataset.val;
+    render(); return;
+  }
+  const el = e.target.closest("[data-act]");
+  if(!el) return;
+  const a = el.dataset.act, id = el.dataset.id, sh = $("#sheet");
+  const stop = function(){ e.preventDefault(); };
+
+  switch(a){
+    case "close-modal": closeModal(); break;
+    case "confirm-yes": { const f = confirmFn; closeModal(); if(f) f(); break; }
+    case "go": go(el.dataset.view); break;
+    case "open": stop(); go(el.dataset.kind, id); break;
+    case "week": {
+      const d = el.dataset.dir;
+      if(d === "0") weekAnchor = new Date();
+      else weekAnchor = new Date(weekAnchor.getTime() + Number(d) * 7 * 86400000);
+      render(); break;
+    }
+
+    /* ---- customers ---- */
+    case "cust-new": custForm(null); break;
+    case "cust-edit": custForm(id); break;
+    case "cust-save": {
+      const name = val("c-name");
+      if(!name){ toast("Give the customer a name first.", true); return; }
+      const eid = sh.dataset.id || uid();
+      const prev = byId("customers", eid) || {};
+      put("customers", eid, Object.assign({}, prev, {
+        name: name, phone: val("c-phone"), email: val("c-email"), address: val("c-address"),
+        source: val("c-source"), notes: val("c-notes"),
+        createdAt: prev.createdAt || new Date().toISOString()
+      }));
+      closeModal(); toast(sh.dataset.id ? "Customer updated." : "Customer added."); break;
+    }
+    case "cust-del": {
+      const c = byId("customers", id);
+      const n = list("jobs").filter(function(j){ return j.customerId === id; }).length;
+      askConfirm("Delete " + (c ? c.name : "customer") + "?",
+        n ? "Their " + n + " job" + (n===1?"":"s") + " will stay, but will no longer show a customer." : "This cannot be undone.",
+        "Delete customer", function(){ remove("customers", id); go("customers"); toast("Customer deleted."); });
+      break;
+    }
+
+    /* ---- jobs ---- */
+    case "job-new": jobForm(null, {date: el.dataset.date || "", customerId: el.dataset.cust || "", status: el.dataset.date ? "scheduled" : "unscheduled"}); break;
+    case "job-edit": jobForm(id); break;
+    case "job-type": {
+      // Redraw the form with the other type's fields, keeping what was typed.
+      const typed = {
+        customerId: val("j-cust"), title: val("j-title"), date: val("j-date"),
+        start: val("j-start"), end: val("j-end"), address: val("j-address"),
+        crew: val("j-crew"), discount: val("j-discount"), notes: val("j-notes"),
+        type: el.dataset.val
+      };
+      const eid = sh.dataset.id;
+      if(eid){
+        const j = byId("jobs", eid);
+        state.jobs[eid] = Object.assign({}, j, typed);   // local only until saved
+        jobForm(eid, null);
+      } else {
+        jobForm(null, Object.assign({}, JSON.parse(sh.dataset.preset || "{}"), typed));
+      }
+      break;
+    }
+    case "job-save": {
+      const eid = sh.dataset.id || uid();
+      const prev = byId("jobs", eid) || {};
+      const type = sh.dataset.type || prev.type || "renovation";
+      const date = val("j-date");
+      const body = Object.assign({}, prev, {
+        number: prev.number || nextNumber("jobs", 1000),
+        type: type, customerId: val("j-cust"), title: val("j-title"),
+        date: date, start: val("j-start"), end: val("j-end"),
+        address: val("j-address"), notes: val("j-notes"),
+        crew: val("j-crew"), discount: num(val("j-discount")),
+        items: prev.items || [],
+        status: prev.status || (date ? "scheduled" : "unscheduled"),
+        createdAt: prev.createdAt || new Date().toISOString()
+      });
+      if(type === "moving"){
+        body.address2 = val("j-address2"); body.trucks = val("j-trucks");
+        body.stairsFrom = chk("j-stairsFrom"); body.stairsTo = chk("j-stairsTo");
+        body.elevator = chk("j-elevator"); body.longCarry = chk("j-longCarry"); body.packing = chk("j-packing");
+      } else {
+        body.endDate = val("j-endDate"); body.permit = chk("j-permit");
+      }
+      if(!prev.id && date && body.status === "unscheduled") body.status = "scheduled";
+      put("jobs", eid, body);
+      closeModal();
+      if(!sh.dataset.id){ go("job", eid); toast("Job #" + body.number + " created."); }
+      else toast("Job updated.");
+      break;
+    }
+    case "job-status": {
+      const j = byId("jobs", id);
+      const s = el.dataset.status;
+      const body = Object.assign({}, j, {status: s});
+      if(s === "completed") body.completedAt = todayISO();
+      put("jobs", id, body);
+      toast("Job marked " + jobStatusMeta(s).n.toLowerCase() + ".");
+      break;
+    }
+    case "job-del": {
+      const j = byId("jobs", id);
+      askConfirm("Delete job #" + (j ? j.number : "") + "?", "The job and its line items are removed. Invoices already raised for it stay.",
+        "Delete job", function(){ remove("jobs", id); go("jobs"); toast("Job deleted."); });
+      break;
+    }
+
+    /* ---- phases / inventory ---- */
+    case "phase-new": phaseForm(id, el.dataset.kind); break;
+    case "phase-save": {
+      const jid = sh.dataset.id, key = sh.dataset.kind === "inventory" ? "inventory" : "phases";
+      const raw = val("ph-name");
+      if(!raw){ toast("Type a name first.", true); return; }
+      const j = byId("jobs", jid);
+      const arr = (j[key] || []).slice();
+      raw.split(",").map(function(s){ return s.trim(); }).filter(Boolean).forEach(function(n){ arr.push({name:n, done:false}); });
+      const b = {}; b[key] = arr;
+      put("jobs", jid, Object.assign({}, j, b));
+      closeModal(); break;
+    }
+    case "phase-toggle": {
+      const key = el.dataset.kind === "inventory" ? "inventory" : "phases";
+      const j = byId("jobs", id), ix = Number(el.dataset.ix);
+      const arr = (j[key] || []).slice();
+      if(!arr[ix]) break;
+      arr[ix] = Object.assign({}, arr[ix], {done: !arr[ix].done});
+      const b = {}; b[key] = arr;
+      put("jobs", id, Object.assign({}, j, b));
+      break;
+    }
+    case "phase-del": {
+      stop();
+      const key = el.dataset.kind === "inventory" ? "inventory" : "phases";
+      const j = byId("jobs", id), ix = Number(el.dataset.ix);
+      const arr = (j[key] || []).slice(); arr.splice(ix, 1);
+      const b = {}; b[key] = arr;
+      put("jobs", id, Object.assign({}, j, b));
+      break;
+    }
+
+    /* ---- line items ---- */
+    case "item-new": itemForm(el.dataset.coll, id, null); break;
+    case "item-edit": stop(); itemForm(el.dataset.coll, id, Number(el.dataset.ix)); break;
+    case "item-del": {
+      stop();
+      const coll = el.dataset.coll, o = byId(coll, id), ix = Number(el.dataset.ix);
+      const arr = (o.items || []).slice(); arr.splice(ix, 1);
+      put(coll, id, Object.assign({}, o, {items: arr}));
+      break;
+    }
+    case "item-save": {
+      const coll = sh.dataset.coll, oid = sh.dataset.id, ixs = sh.dataset.ix;
+      const desc = val("li-desc");
+      if(!desc){ toast("Describe the line item first.", true); return; }
+      const it = {
+        desc: desc, qty: num(val("li-qty")), unit: val("li-unit"), rate: num(val("li-rate")),
+        note: val("li-note"), taxable: chk("li-taxable")
+      };
+      if(coll === "jobs") it.co = chk("li-co");
+      const o = byId(coll, oid);
+      const arr = (o.items || []).slice();
+      if(ixs === "") arr.push(it); else arr[Number(ixs)] = it;
+      put(coll, oid, Object.assign({}, o, {items: arr}));
+      closeModal(); break;
+    }
+    case "item-book": bookPicker(el.dataset.coll, id); break;
+    case "book-add": {
+      const p = byId("pricebook", el.dataset.pb);
+      const row = el.closest(".rowitem");
+      const qty = num(row.querySelector(".pbqty").value) || 1;
+      const coll = sh.dataset.coll, oid = sh.dataset.id;
+      const o = byId(coll, oid);
+      const arr = (o.items || []).slice();
+      arr.push({desc: p.name, qty: qty, unit: p.unit, rate: num(p.rate), taxable: !!p.taxable, note: p.desc || ""});
+      put(coll, oid, Object.assign({}, o, {items: arr}));
+      toast(p.name + " added.");
+      break;
+    }
+
+    /* ---- estimates ---- */
+    case "est-new": estForm(null, {customerId: el.dataset.cust || ""}); break;
+    case "est-edit": estForm(id); break;
+    case "est-type": {
+      const cur = {
+        customerId: val("e-cust"), title: val("e-title"), validUntil: val("e-valid"),
+        depositPct: num(val("e-deposit")), discount: num(val("e-discount")),
+        notes: val("e-notes"), type: el.dataset.val
+      };
+      if(sh.dataset.id){
+        const ex = byId("estimates", sh.dataset.id);
+        state.estimates[sh.dataset.id] = Object.assign({}, ex, cur);
+        estForm(sh.dataset.id);
+      } else estForm(null, cur);
+      break;
+    }
+    case "est-save": {
+      const eid = sh.dataset.id || uid();
+      const prev = byId("estimates", eid) || {};
+      put("estimates", eid, Object.assign({}, prev, {
+        number: prev.number || nextNumber("estimates", 3000),
+        type: sh.dataset.type || prev.type || "renovation",
+        customerId: val("e-cust"), title: val("e-title"),
+        validUntil: val("e-valid"), depositPct: num(val("e-deposit")),
+        discount: num(val("e-discount")), notes: val("e-notes"),
+        status: prev.status || "draft", items: prev.items || [],
+        createdAt: prev.createdAt || new Date().toISOString()
+      }));
+      closeModal();
+      if(!sh.dataset.id) go("estimate", eid);
+      toast("Estimate saved."); break;
+    }
+    case "est-send": {
+      const es = byId("estimates", id);
+      put("estimates", id, Object.assign({}, es, {status:"sent", sentAt: new Date().toISOString()}));
+      toast("Marked as sent. It now shows in your pipeline."); break;
+    }
+    case "est-decline": {
+      const es = byId("estimates", id);
+      put("estimates", id, Object.assign({}, es, {status:"declined"}));
+      toast("Estimate marked declined."); break;
+    }
+    case "est-approve":
+    case "est-book": {
+      const es = byId("estimates", id);
+      const jid = uid();
+      const jnum = nextNumber("jobs", 1000);
+      const job = {
+        id: jid, number: jnum, type: es.type, customerId: es.customerId,
+        title: es.title || "Approved estimate #" + es.number,
+        status: "unscheduled", date: "", start: "", end: "", address: "",
+        items: (es.items || []).slice(), discount: es.discount || 0,
+        notes: es.notes || "", estimateId: es.id,
+        createdAt: new Date().toISOString()
+      };
+      put("jobs", jid, job);
+      put("estimates", id, Object.assign({}, es, {status:"approved", jobId: jid, approvedAt: new Date().toISOString()}));
+      go("job", jid);
+      toast("Job #" + jnum + " created from the estimate. Add a date to book it.");
+      break;
+    }
+    case "est-dup": {
+      const es = byId("estimates", id), nid = uid();
+      put("estimates", nid, Object.assign({}, es, {
+        id: nid, number: nextNumber("estimates", 3000), status:"draft",
+        sentAt: null, approvedAt: null, jobId: null,
+        validUntil: addDays(todayISO(), 30), createdAt: new Date().toISOString()
+      }));
+      go("estimate", nid); toast("Copied to a new draft."); break;
+    }
+    case "est-del": {
+      const es = byId("estimates", id);
+      askConfirm("Delete estimate #" + es.number + "?", "This cannot be undone.", "Delete estimate",
+        function(){ remove("estimates", id); go("estimates"); toast("Estimate deleted."); });
+      break;
+    }
+
+    /* ---- invoices ---- */
+    case "inv-new": invForm(null); break;
+    case "inv-edit": invForm(id); break;
+    case "inv-save": {
+      const eid = sh.dataset.id || uid();
+      const prev = byId("invoices", eid) || {};
+      put("invoices", eid, Object.assign({}, prev, {
+        number: prev.number || nextNumber("invoices", 2000),
+        customerId: val("i-cust"), jobId: val("i-job"),
+        issuedAt: val("i-issued"), dueDate: val("i-due"),
+        discount: num(val("i-discount")), notes: val("i-notes"),
+        items: prev.items || [], payments: prev.payments || [],
+        sent: prev.sent || false, createdAt: prev.createdAt || new Date().toISOString()
+      }));
+      closeModal();
+      if(!sh.dataset.id) go("invoice", eid);
+      toast("Invoice saved."); break;
+    }
+    case "inv-from-job": {
+      const j = byId("jobs", id);
+      if(!(j.items || []).length){ toast("Add line items to the job before invoicing it.", true); return; }
+      const s = settings(), t = jobTotals(j), nid = uid();
+      const nnum = nextNumber("invoices", 2000);
+      const deposit = el.dataset.mode === "deposit";
+      const items = deposit
+        ? [{desc: "Deposit — " + s.depositPct + "% of job #" + j.number + (j.title ? " (" + j.title + ")" : ""),
+            qty: 1, unit: "flat", rate: Math.round(t.total * (num(s.depositPct)/100) * 100) / 100, taxable: false}]
+        : (j.items || []).slice();
+      put("invoices", nid, {
+        id: nid, number: nnum, customerId: j.customerId, jobId: j.id,
+        items: items, discount: deposit ? 0 : (j.discount || 0),
+        issuedAt: todayISO(), dueDate: addDays(todayISO(), num(s.netDays) || 14),
+        payments: [], sent: false, notes: "", createdAt: new Date().toISOString()
+      });
+      go("invoice", nid);
+      toast("Invoice #" + nnum + " drafted" + (deposit ? " for the deposit." : " from the job."));
+      break;
+    }
+    case "inv-send": {
+      const inv = byId("invoices", id);
+      put("invoices", id, Object.assign({}, inv, {sent:true, issuedAt: inv.issuedAt || todayISO()}));
+      toast("Marked as sent. The clock on the due date starts now."); break;
+    }
+    case "inv-del": {
+      const inv = byId("invoices", id);
+      askConfirm("Delete invoice #" + inv.number + "?", "Payments recorded against it are deleted too.", "Delete invoice",
+        function(){ remove("invoices", id); go("invoices"); toast("Invoice deleted."); });
+      break;
+    }
+    case "inv-download": downloadInvoice(id); break;
+
+    /* ---- payments ---- */
+    case "pay-new": payForm(id); break;
+    case "pay-save": {
+      const iid = sh.dataset.id, inv = byId("invoices", iid);
+      const amt = num(val("p-amt"));
+      if(amt <= 0){ toast("Enter an amount greater than zero.", true); return; }
+      const arr = (inv.payments || []).slice();
+      arr.push({amount: amt, date: val("p-date") || todayISO(), method: val("p-method"), note: val("p-note")});
+      put("invoices", iid, Object.assign({}, inv, {payments: arr, sent: true}));
+      closeModal();
+      const nt = invTotals(byId("invoices", iid));
+      toast(nt.due <= 0.005 ? "Paid in full." : money(nt.due) + " still outstanding.");
+      break;
+    }
+    case "pay-del": {
+      const inv = byId("invoices", id), ix = Number(el.dataset.ix);
+      const sorted = (inv.payments || []).slice().sort(function(a,b){ return String(b.date).localeCompare(String(a.date)); });
+      const target = sorted[ix];
+      const arr = (inv.payments || []).filter(function(p){ return p !== target; });
+      put("invoices", id, Object.assign({}, inv, {payments: arr}));
+      break;
+    }
+
+    /* ---- price book ---- */
+    case "pb-new": pbForm(null); break;
+    case "pb-edit": pbForm(id); break;
+    case "pb-save": {
+      const name = val("pb-name");
+      if(!name){ toast("Give the service a name first.", true); return; }
+      const eid = sh.dataset.id || uid();
+      const prev = byId("pricebook", eid) || {};
+      put("pricebook", eid, Object.assign({}, prev, {
+        name: name, category: val("pb-cat") || "Other", type: val("pb-type"),
+        unit: val("pb-unit"), rate: num(val("pb-rate")), desc: val("pb-desc"), taxable: chk("pb-taxable")
+      }));
+      closeModal(); toast("Price book updated."); break;
+    }
+    case "pb-del": {
+      const p = byId("pricebook", id);
+      closeModal();
+      askConfirm("Remove " + (p ? p.name : "service") + "?", "Estimates and jobs already using it keep their line items.",
+        "Remove", function(){ remove("pricebook", id); toast("Removed."); });
+      break;
+    }
+
+    /* ---- settings & data ---- */
+    case "settings-save": {
+      const s = settings();
+      put("meta", "settings", Object.assign({}, s, {
+        businessName: val("set-businessName") || "KJC Contracting",
+        tagline: val("set-tagline"), ownerName: val("set-ownerName"), license: val("set-license"),
+        phone: val("set-phone"), email: val("set-email"), address: val("set-address"),
+        taxRate: num(val("set-taxRate")), depositPct: num(val("set-depositPct")),
+        netDays: num(val("set-netDays")) || 14, terms: val("set-terms")
+      }));
+      toast("Settings saved."); break;
+    }
+    case "seed-book": closeModal(); seedPricebook(); break;
+    case "seed-demo": seedDemo(); break;
+    case "export": exportCsv(el.dataset.what); break;
+    case "wipe":
+      askConfirm("Erase everything?", "Every customer, job, estimate, invoice and price book entry is deleted. This cannot be undone.",
+        "Erase everything", wipeAll);
+      break;
+  }
+});
+
+/* ==========================================================================
+   Seed data
+   ========================================================================== */
+const PB_SEED = [
+  ["Demolition and haul-out","Site work","renovation","day",850,false],
+  ["Dumpster rental and disposal","Site work","renovation","each",575,true],
+  ["Permit filing and inspection","Site work","renovation","each",350,false],
+  ["Framing labor","Structure","renovation","hour",75,false],
+  ["Drywall hang and finish","Walls & ceilings","renovation","sq ft",3.25,false],
+  ["Interior painting, two coats","Walls & ceilings","renovation","sq ft",2.1,false],
+  ["Trim and baseboard","Walls & ceilings","renovation","lin ft",6.5,false],
+  ["Tile installation","Flooring","renovation","sq ft",12.5,false],
+  ["Luxury vinyl plank install","Flooring","renovation","sq ft",4.75,false],
+  ["Hardwood refinishing","Flooring","renovation","sq ft",5.25,false],
+  ["Kitchen cabinet installation","Kitchen & bath","renovation","lin ft",95,false],
+  ["Countertop installation","Kitchen & bath","renovation","sq ft",45,true],
+  ["Full bathroom gut and rebuild","Kitchen & bath","renovation","job",11500,false],
+  ["Electrical rough-in","Mechanical","renovation","hour",95,false],
+  ["Plumbing rough-in","Mechanical","renovation","hour",110,false],
+  ["Materials allowance","Materials","both","flat",1,true],
+  ["Two movers and a truck","Crew & truck","moving","hour",145,false],
+  ["Three movers and a truck","Crew & truck","moving","hour",195,false],
+  ["Four movers and a truck","Crew & truck","moving","hour",245,false],
+  ["Travel and fuel fee","Crew & truck","moving","flat",95,false],
+  ["Packing service","Packing","moving","hour",65,false],
+  ["Packing materials kit","Packing","moving","each",145,true],
+  ["Wardrobe box","Packing","moving","each",18,true],
+  ["Piano or safe handling","Specialty","moving","each",425,false],
+  ["Appliance disconnect and reconnect","Specialty","moving","each",85,false],
+  ["Long carry over 75 ft","Access","moving","each",75,false],
+  ["Stair carry","Access","moving","flight",50,false],
+  ["Storage, climate controlled","Storage","moving","month",225,true],
+  ["Junk removal","Storage","moving","load",275,true]
+];
+async function seedPricebook(){
+  const have = {};
+  list("pricebook").forEach(function(p){ have[p.name] = true; });
+  const add = PB_SEED.filter(function(r){ return !have[r[0]]; }).map(function(r){
+    return {id: uid(), name:r[0], category:r[1], type:r[2], unit:r[3], rate:r[4], taxable:r[5], desc:""};
+  });
+  if(!add.length){ toast("Your price book already has these."); return; }
+  await bulkPut("pricebook", add);
+  render(); toast(add.length + " services added to your price book.");
+}
+
+async function seedDemo(){
+  if(list("jobs").length || list("customers").length){
+    askConfirm("Add sample data on top of your records?",
+      "Five sample customers and their jobs, estimates and invoices will be added alongside what you already have.",
+      "Add sample data", doSeedDemo);
+  } else doSeedDemo();
+}
+async function doSeedDemo(){
+  closeModal();
+  const T = todayISO();
+  const cs = [
+    {n:"Dana Whitfield", p:"(555) 214-8890", e:"dana.whitfield@example.com", a:"418 Elmwood Ave, Springfield", s:"Referral"},
+    {n:"Marcus Reyes", p:"(555) 663-2071", e:"m.reyes@example.com", a:"27 Ridgeway Ct, Springfield", s:"Google"},
+    {n:"Priya Raman", p:"(555) 908-4412", e:"praman@example.com", a:"1150 Oak Terrace, Unit 6B, Springfield", s:"Repeat customer"},
+    {n:"Holloway Property Group", p:"(555) 337-6600", e:"ops@hollowaypg.example.com", a:"900 Commerce Dr, Suite 210, Springfield", s:"Referral"},
+    {n:"Tessa Nguyen", p:"(555) 771-3355", e:"tessa.n@example.com", a:"63 Birch Hollow Rd, Springfield", s:"Neighbor"}
+  ].map(function(c){
+    return {id: uid(), name:c.n, phone:c.p, email:c.e, address:c.a, source:c.s, notes:"", createdAt:new Date().toISOString()};
+  });
+  await bulkPut("customers", cs);
+
+  let jn = nextNumber("jobs", 1000);
+  const jobs = [
+    {c:0, type:"renovation", title:"Kitchen gut and rebuild", date: addDays(T,-24), endDate: addDays(T,-6), status:"completed", completedAt: addDays(T,-6),
+     address:"418 Elmwood Ave, Springfield", crew:"3", permit:true,
+     phases:[{name:"Demo and haul-out",done:true},{name:"Electrical and plumbing rough-in",done:true},{name:"Drywall and paint",done:true},{name:"Cabinets and countertop",done:true},{name:"Punch list",done:true}],
+     items:[["Demolition and haul-out",2,"day",850,false],["Electrical rough-in",14,"hour",95,false],["Plumbing rough-in",10,"hour",110,false],
+            ["Drywall hang and finish",640,"sq ft",3.25,false],["Kitchen cabinet installation",22,"lin ft",95,false],
+            ["Countertop installation",48,"sq ft",45,true],["Interior painting, two coats",640,"sq ft",2.1,false],["Dumpster rental and disposal",2,"each",575,true]]},
+    {c:1, type:"moving", title:"4-bed move, Ridgeway to Birch Hollow", date: addDays(T,-9), start:"08:00", end:"16:00", status:"completed", completedAt: addDays(T,-9),
+     address:"27 Ridgeway Ct, Springfield", address2:"63 Birch Hollow Rd, Springfield", crew:"4", trucks:"2", stairsFrom:true, packing:true,
+     inventory:[{name:"Master bedroom",done:true},{name:"Garage and tools",done:true},{name:"Upright piano",done:true},{name:"Home office",done:true}],
+     items:[["Four movers and a truck",8,"hour",245,false],["Packing service",6,"hour",65,false],["Packing materials kit",3,"each",145,true],
+            ["Piano or safe handling",1,"each",425,false],["Stair carry",2,"flight",50,false],["Travel and fuel fee",1,"flat",95,false]]},
+    {c:2, type:"renovation", title:"Master bath remodel", date: addDays(T,-2), endDate: addDays(T,9), status:"in_progress",
+     address:"1150 Oak Terrace, Unit 6B, Springfield", crew:"2", permit:true,
+     phases:[{name:"Demo",done:true},{name:"Plumbing rough-in",done:true},{name:"Tile and waterproofing",done:false},{name:"Fixtures and glass",done:false},{name:"Punch list",done:false}],
+     items:[["Full bathroom gut and rebuild",1,"job",11500,false],["Tile installation",95,"sq ft",12.5,false],["Permit filing and inspection",1,"each",350,false]]},
+    {c:3, type:"renovation", title:"Unit 4C turnover — paint and flooring", date: addDays(T,1), endDate: addDays(T,5), status:"scheduled",
+     address:"900 Commerce Dr, Unit 4C, Springfield", crew:"2",
+     phases:[{name:"Patch and prep",done:false},{name:"Paint throughout",done:false},{name:"LVP install",done:false}],
+     items:[["Interior painting, two coats",980,"sq ft",2.1,false],["Luxury vinyl plank install",720,"sq ft",4.75,false],["Trim and baseboard",210,"lin ft",6.5,false]]},
+    {c:4, type:"moving", title:"Studio move plus 30-day storage", date: addDays(T,4), start:"09:00", end:"13:00", status:"scheduled",
+     address:"63 Birch Hollow Rd, Springfield", address2:"Storage — Unit B12", crew:"2", trucks:"1", elevator:true,
+     inventory:[{name:"Living room",done:false},{name:"Kitchen boxes",done:false}],
+     items:[["Two movers and a truck",4,"hour",145,false],["Storage, climate controlled",1,"month",225,true],["Travel and fuel fee",1,"flat",95,false]]},
+    {c:0, type:"renovation", title:"Deck rebuild and railing", date:"", status:"unscheduled",
+     address:"418 Elmwood Ave, Springfield", crew:"2",
+     items:[["Framing labor",26,"hour",75,false],["Materials allowance",3400,"flat",1,true]]}
+  ].map(function(j){
+    const o = {
+      id: uid(), number: jn++, type:j.type, customerId: cs[j.c].id, title:j.title,
+      date:j.date || "", start:j.start || "", end:j.end || "", endDate:j.endDate || "",
+      status:j.status, completedAt:j.completedAt || "", address:j.address || "", address2:j.address2 || "",
+      crew:j.crew || "", trucks:j.trucks || "", permit:!!j.permit,
+      stairsFrom:!!j.stairsFrom, stairsTo:!!j.stairsTo, elevator:!!j.elevator, longCarry:!!j.longCarry, packing:!!j.packing,
+      phases:j.phases || [], inventory:j.inventory || [], discount:0, notes:"",
+      items: j.items.map(function(i){ return {desc:i[0], qty:i[1], unit:i[2], rate:i[3], taxable:i[4], note:""}; }),
+      createdAt:new Date().toISOString()
+    };
+    return o;
+  });
+  await bulkPut("jobs", jobs);
+
+  let vn = nextNumber("invoices", 2000);
+  function totalOf(j){ return totalsFor(j.items, settings().taxRate, 0).total; }
+  const invs = [
+    {j:0, issued: addDays(T,-5), due: addDays(T,9), sent:true, pays:[{amount: totalOf(jobs[0]), date: addDays(T,-3), method:"Bank transfer", note:"Wire 8841"}]},
+    {j:1, issued: addDays(T,-9), due: addDays(T,-2), sent:true, pays:[{amount: 1200, date: addDays(T,-8), method:"Card", note:"Deposit"}]},
+    {j:2, issued: addDays(T,-2), due: addDays(T,12), sent:true, pays:[{amount: totalOf(jobs[2]) * 0.3, date: addDays(T,-2), method:"Check", note:"Check 1042 — 30% deposit"}]},
+    {j:3, issued: T, due: addDays(T,14), sent:false, pays:[]}
+  ].map(function(v){
+    const j = jobs[v.j];
+    return {
+      id: uid(), number: vn++, customerId: j.customerId, jobId: j.id,
+      items: j.items.slice(), discount:0, issuedAt:v.issued, dueDate:v.due,
+      sent:v.sent, payments:v.pays, notes:"", createdAt:new Date().toISOString()
+    };
+  });
+  await bulkPut("invoices", invs);
+
+  let en = nextNumber("estimates", 3000);
+  const ests = [
+    {c:3, type:"renovation", title:"Lobby refresh — 900 Commerce", status:"sent", sentAt: addDays(T,-6),
+     items:[["Interior painting, two coats",1450,"sq ft",2.1,false],["Luxury vinyl plank install",900,"sq ft",4.75,false],["Trim and baseboard",320,"lin ft",6.5,false]]},
+    {c:4, type:"moving", title:"Cross-town move, 2-bed", status:"sent", sentAt: addDays(T,-1),
+     items:[["Three movers and a truck",6,"hour",195,false],["Packing materials kit",2,"each",145,true],["Travel and fuel fee",1,"flat",95,false]]},
+    {c:2, type:"renovation", title:"Guest bath tile only", status:"draft",
+     items:[["Tile installation",60,"sq ft",12.5,false],["Materials allowance",900,"flat",1,true]]}
+  ].map(function(e){
+    return {
+      id: uid(), number: en++, type:e.type, customerId: cs[e.c].id, title:e.title,
+      status:e.status, sentAt:e.sentAt ? new Date(e.sentAt + "T12:00:00").toISOString() : null,
+      validUntil: addDays(T,24), depositPct:30, discount:0, notes:"",
+      items: e.items.map(function(i){ return {desc:i[0], qty:i[1], unit:i[2], rate:i[3], taxable:i[4], note:""}; }),
+      createdAt:new Date().toISOString()
+    };
+  });
+  await bulkPut("estimates", ests);
+
+  if(!list("pricebook").length) await seedPricebook();
+  if(!state.meta.settings) await put("meta","settings", Object.assign({}, DEFAULTS));
+  render();
+  go("dashboard");
+  toast("Sample company loaded. Settings has a one-click reset when you are done.");
+}
+
+async function wipeAll(){
+  for(let i = 0; i < COLLS.length; i++){
+    const c = COLLS[i];
+    const ids = Object.keys(state[c]);
+    for(let k = 0; k < ids.length; k++){
+      if(backend === "db"){
+        try{ await dbh.collection(c).doc(ids[k]).delete(); }catch(err){ handleDbError(err,"delete"); }
+      }
+      delete state[c][ids[k]];
+    }
+  }
+  if(backend !== "db"){ try{ localStorage.removeItem(LS_KEY); }catch(e){} }
+  go("dashboard");
+  toast("Everything erased.");
+}
+
+/* ==========================================================================
+   Export
+   ========================================================================== */
+function csvCell(v){
+  const s = String(v == null ? "" : v);
+  return /[",\n]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s;
+}
+function csvOf(rows){ return rows.map(function(r){ return r.map(csvCell).join(","); }).join("\r\n"); }
+
+async function offerFile(filename, data){
+  // Inside the claude.ai viewer only the host can hand a file to the viewer;
+  // a plain web host uses an ordinary browser download.
+  if(downloadMode === "capability"){
+    try{
+      const dl = await window.claude.use("downloads");
+      if(!dl){ toast("Downloads are not available in this view.", true); return; }
+      await dl.save({filename: filename, data: data});
+      toast("Saved " + filename + ".");
+    }catch(err){
+      const c = err && err.code;
+      if(c === "declined") return;
+      if(c === "too_large") toast("That file is too big to save.", true);
+      else if(c === "rate_limited") toast("A save is already in progress. Try again in a moment.", true);
+      else toast("Couldn't save the file.", true);
+    }
+    return;
+  }
+  if(downloadMode === "blob"){
+    let url = null;
+    try{
+      const type = /\.csv$/i.test(filename) ? "text/csv;charset=utf-8" : "text/html;charset=utf-8";
+      url = URL.createObjectURL(new Blob([data], {type: type}));
+      const a = document.createElement("a");
+      a.href = url; a.download = filename; a.style.display = "none";
+      document.body.appendChild(a); a.click(); a.remove();
+      toast("Downloaded " + filename + ".");
+    }catch(e){
+      toast("Couldn't save the file.", true);
+    }finally{
+      if(url) setTimeout(function(){ URL.revokeObjectURL(url); }, 10000);
+    }
+    return;
+  }
+  toast("Downloads are not available in this view.", true);
+}
+function exportCsv(what){
+  let rows = [];
+  if(what === "jobs"){
+    rows.push(["Job","Customer","Type","Title","Date","Status","Site","Subtotal","Tax","Total"]);
+    list("jobs").sort(function(a,b){ return a.number - b.number; }).forEach(function(j){
+      const t = jobTotals(j);
+      rows.push([j.number, customerName(j.customerId), j.type, j.title, j.date, jobStatusMeta(j.status).n,
+                 j.address, t.sub.toFixed(2), t.tax.toFixed(2), t.total.toFixed(2)]);
+    });
+  } else if(what === "invoices"){
+    rows.push(["Invoice","Customer","Job","Issued","Due","Status","Total","Paid","Balance"]);
+    list("invoices").sort(function(a,b){ return a.number - b.number; }).forEach(function(i){
+      const t = invTotals(i), j = byId("jobs", i.jobId);
+      rows.push([i.number, customerName(i.customerId), j ? j.number : "", i.issuedAt, i.dueDate,
+                 invStatus(i).n, t.total.toFixed(2), t.paid.toFixed(2), t.due.toFixed(2)]);
+    });
+  } else {
+    rows.push(["Name","Phone","Email","Address","Source","Jobs","Lifetime paid","Open balance"]);
+    list("customers").sort(function(a,b){ return a.name.localeCompare(b.name); }).forEach(function(c){
+      const ci = list("invoices").filter(function(i){ return i.customerId === c.id; });
+      const paid = ci.reduce(function(s,i){ return s + invTotals(i).paid; }, 0);
+      const open = ci.reduce(function(s,i){ const k = invStatus(i).k; return s + (k==="paid"||k==="draft"?0:invTotals(i).due); }, 0);
+      rows.push([c.name, c.phone, c.email, c.address, c.source,
+                 list("jobs").filter(function(j){ return j.customerId === c.id; }).length,
+                 paid.toFixed(2), open.toFixed(2)]);
+    });
+  }
+  offerFile(what + "-" + todayISO() + ".csv", csvOf(rows));
+}
+
+function downloadInvoice(id){
+  const inv = byId("invoices", id), s = settings(), c = byId("customers", inv.customerId);
+  const t = invTotals(inv), j = byId("jobs", inv.jobId);
+  const rows = (inv.items || []).map(function(i){
+    return '<tr><td>' + esc(i.desc) + (i.note ? '<div class="n">' + esc(i.note) + '</div>' : "") + '</td>' +
+      '<td class="r">' + (Math.round(num(i.qty)*100)/100) + '</td><td>' + esc(i.unit||"") + '</td>' +
+      '<td class="r">' + money(i.rate) + '</td><td class="r">' + money(lineTotal(i)) + '</td></tr>';
+  }).join("");
+  const pays = (inv.payments || []).map(function(p){
+    return '<tr><td>' + esc(fmtDateLong(p.date)) + '</td><td>' + esc(p.method||"Payment") + (p.note ? " · " + esc(p.note) : "") +
+      '</td><td class="r">' + money(p.amount) + '</td></tr>';
+  }).join("");
+
+  const html = '<!doctype html><html><head><meta charset="utf-8">' +
+    '<title>Invoice ' + inv.number + ' — ' + esc(s.businessName) + '</title><style>' +
+    'body{font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#12171B;max-width:760px;margin:36px auto;padding:0 24px;line-height:1.5}' +
+    'h1{font-size:26px;margin:0 0 2px;letter-spacing:-.02em}.sub{color:#57626A;font-size:13px}' +
+    '.head{display:flex;justify-content:space-between;gap:24px;border-bottom:2px solid #12171B;padding-bottom:16px;margin-bottom:22px;flex-wrap:wrap}' +
+    '.who{font-size:13px;color:#57626A;white-space:pre-line}.meta{text-align:right;font-size:13px}' +
+    '.meta b{display:inline-block;min-width:92px;color:#57626A;font-weight:500}' +
+    'table{width:100%;border-collapse:collapse;margin:18px 0;font-size:13px}' +
+    'th{text-align:left;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#87929A;border-bottom:1px solid #D5DCE1;padding:8px 6px}' +
+    'td{padding:9px 6px;border-bottom:1px solid #E6EBEE;vertical-align:top}.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}' +
+    '.n{color:#87929A;font-size:12px}.tot{margin-left:auto;width:290px;font-size:13px}' +
+    '.tot div{display:flex;justify-content:space-between;padding:5px 0}' +
+    '.tot .g{border-top:1px solid #12171B;margin-top:6px;padding-top:9px;font-size:17px;font-weight:700}' +
+    '.tot .d{color:#C0392B;font-weight:700}.foot{margin-top:30px;border-top:1px solid #E6EBEE;padding-top:14px;color:#57626A;font-size:12px;white-space:pre-line}' +
+    'h2{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#87929A;margin:26px 0 0}' +
+    '@media print{body{margin:0}}</style></head><body>' +
+    '<div class="head"><div><h1>' + esc(s.businessName) + '</h1><div class="sub">' + esc(s.tagline) + '</div>' +
+      '<div class="who" style="margin-top:10px">' + esc([s.address, s.phone, s.email, s.license ? "License " + s.license : ""].filter(Boolean).join("\n")) + '</div></div>' +
+      '<div class="meta"><div style="font-size:19px;font-weight:700;letter-spacing:-.01em">Invoice #' + inv.number + '</div>' +
+      '<div style="margin-top:8px"><b>Issued</b> ' + esc(fmtDateLong(inv.issuedAt)) + '</div>' +
+      '<div><b>Due</b> ' + esc(fmtDateLong(inv.dueDate)) + '</div>' +
+      (j ? '<div><b>Job</b> #' + j.number + '</div>' : "") + '</div></div>' +
+    '<h2>Bill to</h2><div style="font-size:15px;font-weight:600;margin-top:5px">' + esc(c ? c.name : "—") + '</div>' +
+    '<div class="who">' + esc(c ? [c.address, c.phone, c.email].filter(Boolean).join("\n") : "") + '</div>' +
+    (j && j.title ? '<h2>Work performed</h2><div style="margin-top:5px">' + esc(j.title) + (j.address ? ' — ' + esc(j.address) : "") + '</div>' : "") +
+    '<table><thead><tr><th>Description</th><th class="r">Qty</th><th>Unit</th><th class="r">Rate</th><th class="r">Amount</th></tr></thead>' +
+    '<tbody>' + rows + '</tbody></table>' +
+    '<div class="tot"><div><span>Subtotal</span><span>' + money(t.sub) + '</span></div>' +
+    (t.disc > 0 ? '<div><span>Discount</span><span>-' + money(t.disc) + '</span></div>' : "") +
+    (t.tax > 0 ? '<div><span>Tax</span><span>' + money(t.tax) + '</span></div>' : "") +
+    '<div class="g"><span>Total</span><span>' + money(t.total) + '</span></div>' +
+    (t.paid > 0 ? '<div><span>Paid to date</span><span>-' + money(t.paid) + '</span></div>' : "") +
+    '<div class="' + (t.due > 0 ? "d" : "") + '"><span>' + (t.due > 0 ? "Balance due" : "Paid in full") + '</span><span>' + money(t.due) + '</span></div></div>' +
+    (pays ? '<h2>Payments received</h2><table><tbody>' + pays + '</tbody></table>' : "") +
+    (inv.notes ? '<h2>Notes</h2><div style="margin-top:5px;white-space:pre-line">' + esc(inv.notes) + '</div>' : "") +
+    '<div class="foot">' + esc(s.terms) + '</div></body></html>';
+
+  offerFile("invoice-" + inv.number + ".html", html);
+}
+
+/* ==========================================================================
+   Boot
+   ========================================================================== */
+render();
+initStore();
+(async function(){
+  const inViewer = !!(window.claude && typeof window.claude.use === "function");
+  const blobOk = typeof Blob === "function" && typeof URL !== "undefined" && !!URL.createObjectURL;
+  if(inViewer){
+    // The viewer sandbox makes page-initiated downloads inert, so it is the
+    // capability or nothing — never fall back to a link that silently fails.
+    let dl = null;
+    try{ dl = await window.claude.use("downloads"); }catch(e){ dl = null; }
+    downloadMode = dl ? "capability" : "none";
+  } else {
+    downloadMode = blobOk ? "blob" : "none";
+  }
+  canDownload = downloadMode !== "none";
+  if(canDownload && loaded) render();
+})();
+</script>
+</body>
+</html>
