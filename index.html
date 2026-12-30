@@ -12,40 +12,55 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
 :root{
-  --ground:#EDF0F2; --surface:#FFFFFF; --surface-2:#F6F8F9; --surface-3:#EAEEF1;
-  --ink:#12171B; --ink-2:#57626A; --ink-3:#87929A;
-  --line:#D5DCE1; --line-2:#E6EBEE;
-  --brand:#12467E; --brand-2:#2E6DB4; --brand-soft:#E3ECF7; --brand-ink:#FFFFFF;
+  --ground:#F2F5F8; --surface:#FFFFFF; --surface-2:#F6F9FB; --surface-3:#EAF0F5;
+  --ink:#0F1419; --ink-2:#53606B; --ink-3:#85919C;
+  --line:#DCE3EA; --line-2:#EBF0F4;
+  --brand:#12467E; --brand-2:#2E6DB4; --brand-soft:#E6EFFA; --brand-ink:#FFFFFF;
+  --brand-grad:linear-gradient(135deg,#17528F 0%,#2E6DB4 100%);
+  --hero-grad:linear-gradient(145deg,#0C2D52 0%,#12467E 45%,#2E6DB4 100%);
   --good:#157F5B; --good-soft:#E0F1EA;
   --warn:#A8730B; --warn-soft:#F8EEDA;
   --crit:#C0392B; --crit-soft:#FAE5E2;
-  --shadow:0 1px 2px rgba(18,23,27,.06), 0 8px 24px rgba(18,23,27,.08);
-  --r:3px;
+  --shadow:0 1px 2px rgba(15,20,25,.05), 0 10px 30px rgba(15,20,25,.09);
+  --shadow-1:0 1px 2px rgba(15,20,25,.05);
+  --shadow-2:0 2px 4px rgba(15,20,25,.05), 0 10px 22px rgba(15,20,25,.07);
+  --ring:0 0 0 4px rgba(46,109,180,.16);
+  --r:8px; --r-lg:14px; --r-sm:6px;
   --f-display:'Archivo','Helvetica Neue',Arial,sans-serif;
   --f-body:'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif;
   --f-mono:'IBM Plex Mono','SFMono-Regular',Consolas,monospace;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --ground:#0D1115; --surface:#161B20; --surface-2:#1B2228; --surface-3:#222B33;
-    --ink:#E6EBEE; --ink-2:#98A4AC; --ink-3:#6C7982;
-    --line:#28313A; --line-2:#1F272E;
-    --brand:#6BA6E8; --brand-2:#6BA6E8; --brand-soft:#16283C; --brand-ink:#0D1115;
+    --ground:#0C1116; --surface:#151B21; --surface-2:#1A2229; --surface-3:#222C35;
+    --ink:#E8EDF1; --ink-2:#9BA7B0; --ink-3:#6E7B85;
+    --line:#2A333C; --line-2:#202931;
+    --brand:#6BA6E8; --brand-2:#6BA6E8; --brand-soft:#17293D; --brand-ink:#0C1116;
+    --brand-grad:linear-gradient(135deg,#4F8FD6 0%,#6BA6E8 100%);
+    --hero-grad:linear-gradient(145deg,#0A1A2B 0%,#12314F 45%,#1E4E80 100%);
     --good:#43B98B; --good-soft:#122E25;
     --warn:#E0A32E; --warn-soft:#332810;
     --crit:#E8736A; --crit-soft:#3A1E1C;
-    --shadow:0 1px 2px rgba(0,0,0,.4), 0 12px 32px rgba(0,0,0,.5);
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 14px 34px rgba(0,0,0,.5);
+    --shadow-1:0 1px 2px rgba(0,0,0,.35);
+    --shadow-2:0 2px 6px rgba(0,0,0,.4), 0 12px 26px rgba(0,0,0,.42);
+    --ring:0 0 0 4px rgba(107,166,232,.22);
   }
 }
 :root[data-theme="dark"]{
-  --ground:#0D1115; --surface:#161B20; --surface-2:#1B2228; --surface-3:#222B33;
-  --ink:#E6EBEE; --ink-2:#98A4AC; --ink-3:#6C7982;
-  --line:#28313A; --line-2:#1F272E;
-  --brand:#6BA6E8; --brand-2:#6BA6E8; --brand-soft:#16283C; --brand-ink:#0D1115;
+  --ground:#0C1116; --surface:#151B21; --surface-2:#1A2229; --surface-3:#222C35;
+  --ink:#E8EDF1; --ink-2:#9BA7B0; --ink-3:#6E7B85;
+  --line:#2A333C; --line-2:#202931;
+  --brand:#6BA6E8; --brand-2:#6BA6E8; --brand-soft:#17293D; --brand-ink:#0C1116;
+  --brand-grad:linear-gradient(135deg,#4F8FD6 0%,#6BA6E8 100%);
+  --hero-grad:linear-gradient(145deg,#0A1A2B 0%,#12314F 45%,#1E4E80 100%);
   --good:#43B98B; --good-soft:#122E25;
   --warn:#E0A32E; --warn-soft:#332810;
   --crit:#E8736A; --crit-soft:#3A1E1C;
-  --shadow:0 1px 2px rgba(0,0,0,.4), 0 12px 32px rgba(0,0,0,.5);
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 14px 34px rgba(0,0,0,.5);
+  --shadow-1:0 1px 2px rgba(0,0,0,.35);
+  --shadow-2:0 2px 6px rgba(0,0,0,.4), 0 12px 26px rgba(0,0,0,.42);
+  --ring:0 0 0 4px rgba(107,166,232,.22);
 }
 *{box-sizing:border-box}
 body{
@@ -60,89 +75,98 @@ a{color:var(--brand-2)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001ms !important; transition-duration:.001ms !important}}
 
 /* ---------- shell ---------- */
-#app{display:grid; grid-template-columns:236px 1fr; height:100dvh; min-height:560px}
+#app{display:grid; grid-template-columns:244px 1fr; height:100dvh; min-height:560px}
+#app[hidden]{display:none}
 #rail{
   background:var(--surface); border-right:1px solid var(--line);
   display:flex; flex-direction:column; overflow:hidden;
 }
-.brand{padding:18px 18px 16px; border-bottom:1px solid var(--line-2)}
+.brand{padding:18px 16px 15px; border-bottom:1px solid var(--line-2)}
 .brand .mark{
-  display:inline-flex; align-items:center; gap:8px; font-family:var(--f-display);
+  display:flex; align-items:center; gap:10px; font-family:var(--f-display);
   font-weight:700; font-size:16px; letter-spacing:-.02em; line-height:1.15;
 }
 .brand .chip{
-  width:22px; height:22px; flex:0 0 22px; border-radius:2px; background:var(--brand);
-  color:var(--brand-ink); font-size:10px; font-family:var(--f-mono); font-weight:600;
-  display:grid; place-items:center; letter-spacing:0;
+  width:30px; height:30px; flex:0 0 30px; border-radius:9px; background:var(--brand-grad);
+  color:#fff; font-size:11px; font-family:var(--f-display); font-weight:700;
+  display:grid; place-items:center; letter-spacing:.02em;
+  box-shadow:0 2px 6px rgba(18,70,126,.28);
 }
 .brand .sub{
-  margin-top:5px; font-size:10.5px; text-transform:uppercase; letter-spacing:.12em;
-  color:var(--ink-3); font-weight:500;
+  margin-top:6px; margin-left:40px; font-size:10.5px; text-transform:uppercase;
+  letter-spacing:.12em; color:var(--ink-3); font-weight:600;
 }
-nav{padding:10px 10px; display:flex; flex-direction:column; gap:1px; overflow-y:auto; flex:1}
+nav{padding:12px 10px; display:flex; flex-direction:column; gap:2px; overflow-y:auto; flex:1}
 .navbtn{
-  display:flex; align-items:center; gap:10px; width:100%; text-align:left;
-  padding:8px 10px; border:0; background:transparent; border-radius:var(--r);
+  display:flex; align-items:center; gap:11px; width:100%; text-align:left;
+  padding:9px 11px; border:0; background:transparent; border-radius:var(--r);
   color:var(--ink-2); cursor:pointer; font-size:13.5px; font-weight:500;
+  transition:background .14s, color .14s;
 }
-.navbtn svg{width:16px; height:16px; flex:0 0 16px; opacity:.75}
+.navbtn svg{width:17px; height:17px; flex:0 0 17px; opacity:.7}
 .navbtn:hover{background:var(--surface-2); color:var(--ink)}
-.navbtn[aria-current="true"]{background:var(--brand-soft); color:var(--brand); font-weight:600}
+.navbtn[aria-current="true"]{background:var(--brand-grad); color:#fff; font-weight:600; box-shadow:0 2px 8px rgba(18,70,126,.26)}
 .navbtn[aria-current="true"] svg{opacity:1}
 .navbtn .count{
   margin-left:auto; font-family:var(--f-mono); font-size:11px; color:var(--ink-3);
-  font-variant-numeric:tabular-nums;
+  font-variant-numeric:tabular-nums; background:var(--surface-3); padding:1px 6px; border-radius:999px;
 }
-.navbtn[aria-current="true"] .count{color:var(--brand)}
-.railfoot{padding:12px 14px; border-top:1px solid var(--line-2); font-size:11px; color:var(--ink-3)}
-.sync{display:flex; align-items:center; gap:7px}
-.sync .dot{width:6px; height:6px; border-radius:50%; background:var(--good); flex:0 0 6px}
-.sync.local .dot{background:var(--warn)}
-.sync.off .dot{background:var(--ink-3)}
+.navbtn[aria-current="true"] .count{color:#fff; background:rgba(255,255,255,.22)}
+.railfoot{padding:11px 12px; border-top:1px solid var(--line-2); font-size:11px; color:var(--ink-3); display:flex; flex-direction:column; gap:9px}
+.sync{display:flex; align-items:center; gap:7px; padding:0 2px}
+.sync .dot{width:7px; height:7px; border-radius:50%; background:var(--good); flex:0 0 7px; box-shadow:0 0 0 3px var(--good-soft)}
+.sync.local .dot{background:var(--warn); box-shadow:0 0 0 3px var(--warn-soft)}
+.sync.off .dot{background:var(--ink-3); box-shadow:none}
 
 #main{overflow-y:auto; display:flex; flex-direction:column; min-width:0}
 #main > *{flex-shrink:0; min-width:0}
 .topbar{
   position:sticky; top:0; z-index:20; background:var(--ground);
-  border-bottom:1px solid var(--line); padding:16px 26px 14px;
+  background:color-mix(in srgb, var(--ground) 86%, transparent);
+  backdrop-filter:saturate(1.6) blur(10px); -webkit-backdrop-filter:saturate(1.6) blur(10px);
+  border-bottom:1px solid var(--line); padding:17px 28px 15px;
   display:flex; align-items:flex-end; gap:16px; flex-wrap:wrap;
 }
-.topbar h1{font-size:21px; font-weight:600}
+.topbar h1{font-size:23px; font-weight:700; letter-spacing:-.025em}
 .topbar .crumb{
-  font-size:10.5px; text-transform:uppercase; letter-spacing:.12em;
-  color:var(--ink-3); font-weight:600; margin-bottom:3px;
+  font-size:10.5px; text-transform:uppercase; letter-spacing:.13em;
+  color:var(--brand-2); font-weight:700; margin-bottom:4px;
 }
 .topbar .acts{margin-left:auto; display:flex; gap:8px; align-items:center; flex-wrap:wrap}
-.page{padding:22px 26px 60px; display:flex; flex-direction:column; gap:20px}
+.page{padding:24px 28px 72px; display:flex; flex-direction:column; gap:20px}
 
 /* ---------- controls ---------- */
 .btn{
-  display:inline-flex; align-items:center; gap:7px; padding:7px 13px;
+  display:inline-flex; align-items:center; gap:7px; padding:8px 14px;
   border:1px solid var(--line); background:var(--surface); color:var(--ink);
-  border-radius:var(--r); cursor:pointer; font-size:13px; font-weight:500; white-space:nowrap;
+  border-radius:var(--r); cursor:pointer; font-size:13px; font-weight:600; white-space:nowrap;
+  box-shadow:var(--shadow-1); transition:background .14s, border-color .14s, box-shadow .14s, transform .1s;
 }
-.btn:hover{background:var(--surface-2); border-color:var(--ink-3)}
+.btn:hover{background:var(--surface-2); border-color:var(--ink-3); box-shadow:var(--shadow-2)}
+.btn:active{transform:translateY(1px)}
 .btn svg{width:14px; height:14px}
-.btn.primary{background:var(--brand); border-color:var(--brand); color:var(--brand-ink); font-weight:600}
-.btn.primary:hover{background:var(--brand-2); border-color:var(--brand-2)}
+.btn.primary{background:var(--brand-grad); border-color:transparent; color:#fff; font-weight:600; box-shadow:0 2px 8px rgba(18,70,126,.3)}
+.btn.primary:hover{filter:brightness(1.08); box-shadow:0 4px 14px rgba(18,70,126,.36)}
 .btn.danger{color:var(--crit); border-color:var(--line)}
 .btn.danger:hover{background:var(--crit-soft); border-color:var(--crit)}
-.btn.sm{padding:4px 9px; font-size:12px}
-.btn.ghost{border-color:transparent; background:transparent; color:var(--ink-2)}
-.btn.ghost:hover{background:var(--surface-2); color:var(--ink)}
+.btn.sm{padding:5px 10px; font-size:12px}
+.btn.ghost{border-color:transparent; background:transparent; color:var(--ink-2); box-shadow:none}
+.btn.ghost:hover{background:var(--surface-2); color:var(--ink); box-shadow:none}
 .btn:disabled{opacity:.45; cursor:not-allowed}
-.seg{display:inline-flex; border:1px solid var(--line); border-radius:var(--r); overflow:hidden; background:var(--surface)}
+.btn.big{padding:12px 22px; font-size:15px; border-radius:10px}
+.seg{display:inline-flex; border:1px solid var(--line); border-radius:var(--r); overflow:hidden; background:var(--surface); box-shadow:var(--shadow-1)}
 .seg button{
-  border:0; background:transparent; padding:6px 11px; font-size:12.5px; cursor:pointer;
-  color:var(--ink-2); border-right:1px solid var(--line-2); font-weight:500;
+  border:0; background:transparent; padding:7px 12px; font-size:12.5px; cursor:pointer;
+  color:var(--ink-2); border-right:1px solid var(--line-2); font-weight:600;
 }
 .seg button:last-child{border-right:0}
-.seg button[aria-pressed="true"]{background:var(--brand-soft); color:var(--brand); font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--brand-grad); color:#fff; font-weight:600}
 .seg button:hover:not([aria-pressed="true"]){background:var(--surface-2)}
 input[type=text],input[type=number],input[type=date],input[type=time],input[type=email],input[type=tel],select,textarea{
-  width:100%; padding:7px 10px; border:1px solid var(--line); border-radius:var(--r);
-  background:var(--surface); font-size:13.5px;
+  width:100%; padding:8px 11px; border:1px solid var(--line); border-radius:var(--r);
+  background:var(--surface); font-size:13.5px; transition:border-color .14s, box-shadow .14s;
 }
+input:focus,select:focus,textarea:focus{outline:0; border-color:var(--brand-2); box-shadow:var(--ring)}
 textarea{resize:vertical; min-height:70px; line-height:1.55}
 input::placeholder,textarea::placeholder{color:var(--ink-3)}
 .search{position:relative; min-width:200px}
@@ -159,17 +183,17 @@ label.fld > span{
 .chk input{width:15px; height:15px; accent-color:var(--brand-2)}
 
 /* ---------- surfaces ---------- */
-.card{background:var(--surface); border:1px solid var(--line); border-radius:var(--r)}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); box-shadow:var(--shadow-1); overflow:hidden}
 .card > header{
-  padding:12px 15px; border-bottom:1px solid var(--line-2);
-  display:flex; align-items:center; gap:10px;
+  padding:13px 16px; border-bottom:1px solid var(--line-2);
+  display:flex; align-items:center; gap:10px; background:var(--surface-2);
 }
-.card > header h2{font-size:13px; font-weight:600; letter-spacing:.01em}
+.card > header h2{font-size:13px; font-weight:700; letter-spacing:.01em}
 .card > header .hint{font-size:11.5px; color:var(--ink-3); margin-left:auto; font-weight:500}
-.card .body{padding:15px}
+.card .body{padding:16px}
 .eyebrow{
   font-size:10.5px; text-transform:uppercase; letter-spacing:.12em;
-  color:var(--ink-3); font-weight:600;
+  color:var(--brand-2); font-weight:700;
 }
 .cols{display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start}
 .cols.wide{grid-template-columns:1.55fr 1fr}
@@ -178,13 +202,25 @@ label.fld > span{
 .cols > *,.tiles > *,.card{min-width:0}
 
 /* ---------- stat tiles ---------- */
-.tiles{display:grid; grid-template-columns:repeat(auto-fit,minmax(148px,1fr)); gap:10px}
+.tiles{display:grid; grid-template-columns:repeat(auto-fit,minmax(176px,1fr)); gap:12px}
 .tile{
-  background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
-  padding:14px 15px 15px; display:flex; flex-direction:column; gap:5px;
+  position:relative; background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg);
+  padding:15px 16px 16px; display:flex; flex-direction:column; gap:6px; overflow:hidden;
+  box-shadow:var(--shadow-1); transition:box-shadow .16s, transform .16s;
 }
-.tile .k{font-size:10.5px; text-transform:uppercase; letter-spacing:.1em; color:var(--ink-2); font-weight:600}
-.tile .v{font-family:var(--f-display); font-size:25px; font-weight:600; letter-spacing:-.02em; font-variant-numeric:tabular-nums; line-height:1.1}
+.tile::before{content:""; position:absolute; inset:0 0 auto 0; height:3px; background:var(--brand-2); opacity:.9}
+.tile.good::before{background:var(--good)} .tile.warn::before{background:var(--warn)} .tile.crit::before{background:var(--crit)}
+.tile:hover{box-shadow:var(--shadow-2); transform:translateY(-2px)}
+.tile .ic{
+  position:absolute; right:13px; top:14px; width:28px; height:28px; border-radius:9px;
+  display:grid; place-items:center; background:var(--brand-soft); color:var(--brand-2);
+}
+.tile.good .ic{background:var(--good-soft); color:var(--good)}
+.tile.warn .ic{background:var(--warn-soft); color:var(--warn)}
+.tile.crit .ic{background:var(--crit-soft); color:var(--crit)}
+.tile .ic svg{width:15px; height:15px}
+.tile .k{font-size:10.5px; text-transform:uppercase; letter-spacing:.1em; color:var(--ink-2); font-weight:700; padding-right:34px}
+.tile .v{font-family:var(--f-display); font-size:28px; font-weight:700; letter-spacing:-.03em; font-variant-numeric:tabular-nums; line-height:1.1}
 .tile .n{font-size:11.5px; color:var(--ink-3)}
 .tile .v.crit{color:var(--crit)} .tile .v.good{color:var(--good)} .tile .v.warn{color:var(--warn)}
 
@@ -193,8 +229,8 @@ label.fld > span{
 table{width:100%; border-collapse:collapse; font-size:13px}
 th{
   text-align:left; font-size:10.5px; text-transform:uppercase; letter-spacing:.1em;
-  color:var(--ink-3); font-weight:600; padding:9px 12px; border-bottom:1px solid var(--line);
-  white-space:nowrap; background:var(--surface);
+  color:var(--ink-3); font-weight:700; padding:10px 13px; border-bottom:1px solid var(--line);
+  white-space:nowrap; background:var(--surface-2);
 }
 td{padding:10px 12px; border-bottom:1px solid var(--line-2); vertical-align:middle}
 tbody tr:last-child td{border-bottom:0}
@@ -208,35 +244,40 @@ tr.click:hover td{background:var(--surface-2)}
 .wrap{min-width:150px}
 
 /* ---------- status ---------- */
-.st{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:500; white-space:nowrap}
-.st i{width:8px; height:8px; border-radius:1px; flex:0 0 8px; background:var(--ink-3); display:block}
-.st.good i{background:var(--good)} .st.good{color:var(--good)}
-.st.warn i{background:var(--warn)} .st.warn{color:var(--warn)}
-.st.crit i{background:var(--crit)} .st.crit{color:var(--crit)}
-.st.info i{background:var(--brand-2)} .st.info{color:var(--brand-2)}
-.st.idle i{background:transparent; border:1.5px solid var(--ink-3)} .st.idle{color:var(--ink-2)}
+.st{
+  display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:600;
+  white-space:nowrap; padding:3px 9px 3px 7px; border-radius:999px;
+  background:var(--surface-3); border:1px solid transparent;
+}
+.st i{width:7px; height:7px; border-radius:50%; flex:0 0 7px; background:var(--ink-3); display:block}
+.st.good i{background:var(--good)} .st.good{color:var(--good); background:var(--good-soft)}
+.st.warn i{background:var(--warn)} .st.warn{color:var(--warn); background:var(--warn-soft)}
+.st.crit i{background:var(--crit)} .st.crit{color:var(--crit); background:var(--crit-soft)}
+.st.info i{background:var(--brand-2)} .st.info{color:var(--brand); background:var(--brand-soft)}
+.st.idle i{background:transparent; border:1.5px solid var(--ink-3)} .st.idle{color:var(--ink-2); background:var(--surface-3)}
 .tag{
-  display:inline-flex; align-items:center; gap:5px; padding:2px 7px; border-radius:2px;
-  font-size:10.5px; font-weight:600; text-transform:uppercase; letter-spacing:.08em;
+  display:inline-flex; align-items:center; gap:5px; padding:3px 9px; border-radius:999px;
+  font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.08em;
   border:1px solid var(--line); color:var(--ink-2); background:var(--surface-2);
 }
 .tag.reno{color:var(--brand); background:var(--brand-soft); border-color:transparent}
 .tag.moving{color:var(--ink); background:var(--surface-3); border-color:transparent}
 
 /* ---------- misc blocks ---------- */
-.empty{padding:38px 24px; text-align:center; color:var(--ink-2); display:flex; flex-direction:column; align-items:center; gap:11px}
-.empty h3{font-size:15px; font-weight:600; color:var(--ink)}
+.empty{padding:42px 24px; text-align:center; color:var(--ink-2); display:flex; flex-direction:column; align-items:center; gap:11px}
+.empty h3{font-size:15.5px; font-weight:700; color:var(--ink)}
 .empty p{margin:0; font-size:13px; max-width:44ch; line-height:1.55}
 .rowlist{display:flex; flex-direction:column}
 .rowitem{
-  display:flex; gap:12px; align-items:center; padding:11px 15px;
+  display:flex; gap:12px; align-items:center; padding:12px 16px;
   border-bottom:1px solid var(--line-2); cursor:pointer;
+  border-left:3px solid transparent; transition:background .13s, border-color .13s;
 }
 .rowitem:last-child{border-bottom:0}
-.rowitem:hover{background:var(--surface-2)}
+.rowitem:hover{background:var(--surface-2); border-left-color:var(--brand-2)}
 .rowitem .when{
   font-family:var(--f-mono); font-size:11px; color:var(--ink-2); width:58px; flex:0 0 58px;
-  line-height:1.35; text-transform:uppercase;
+  line-height:1.35; text-transform:uppercase; font-weight:600;
 }
 .rowitem .who{flex:1; min-width:0}
 .rowitem .who b{display:block; font-weight:600; font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
@@ -255,19 +296,19 @@ tr.click:hover td{background:var(--surface-2)}
 .totals .r.paid{color:var(--good)}
 
 /* ---------- pipeline stepper ---------- */
-.steps{display:flex; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--r); overflow:hidden}
+.steps{display:flex; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--r); overflow:hidden; box-shadow:var(--shadow-1)}
 .steps button{
-  flex:1; border:0; background:var(--surface); padding:9px 6px; cursor:pointer;
+  flex:1; border:0; background:var(--surface); padding:10px 6px; cursor:pointer;
   font-size:11.5px; font-weight:600; color:var(--ink-3); display:flex;
-  flex-direction:column; align-items:center; gap:3px; min-width:0;
+  flex-direction:column; align-items:center; gap:3px; min-width:0; transition:background .14s, color .14s;
 }
 .steps button .idx{font-family:var(--f-mono); font-size:9.5px; opacity:.7}
 .steps button:hover{background:var(--surface-2); color:var(--ink)}
 .steps button.done{background:var(--brand-soft); color:var(--brand)}
-.steps button.now{background:var(--brand); color:var(--brand-ink)}
+.steps button.now{background:var(--brand-grad); color:#fff}
 
 /* ---------- schedule ---------- */
-.week{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--r); overflow:hidden}
+.week{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--r-lg); overflow:hidden; box-shadow:var(--shadow-1)}
 .day{background:var(--surface); min-height:190px; display:flex; flex-direction:column}
 .day.today{background:var(--brand-soft)}
 .day.past .dh .dn{opacity:.5}
@@ -278,8 +319,10 @@ tr.click:hover td{background:var(--surface-2)}
 .dbody{padding:7px; display:flex; flex-direction:column; gap:5px; flex:1}
 .ev{
   border:1px solid var(--line); border-left:3px solid var(--brand-2); background:var(--surface);
-  border-radius:2px; padding:6px 7px; cursor:pointer; text-align:left; font-size:12px;
+  border-radius:7px; padding:6px 8px; cursor:pointer; text-align:left; font-size:12px;
+  box-shadow:var(--shadow-1); transition:transform .12s, box-shadow .12s;
 }
+.ev:hover{transform:translateY(-1px); box-shadow:var(--shadow-2)}
 .ev:hover{background:var(--surface-2)}
 .ev.moving{border-left-color:var(--ink-2)}
 .ev.done{opacity:.6}
@@ -305,12 +348,14 @@ tr.click:hover td{background:var(--surface-2)}
 /* ---------- modal ---------- */
 #modal{position:fixed; inset:0; z-index:100; display:none; align-items:flex-start; justify-content:center; padding:34px 18px}
 #modal.open{display:flex}
-#modal .scrim{position:absolute; inset:0; background:rgba(10,14,18,.5); backdrop-filter:blur(2px)}
+#modal .scrim{position:absolute; inset:0; background:rgba(10,14,18,.52); backdrop-filter:blur(3px)}
 #modal .sheet{
   position:relative; background:var(--surface); border:1px solid var(--line);
-  border-radius:var(--r); box-shadow:var(--shadow); width:min(660px,100%);
+  border-radius:var(--r-lg); box-shadow:var(--shadow); width:min(660px,100%);
   max-height:calc(100dvh - 68px); display:flex; flex-direction:column;
+  animation:pop .18s ease-out;
 }
+@keyframes pop{from{opacity:0; transform:translateY(-8px) scale(.985)} to{opacity:1; transform:none}}
 #modal .sheet.wide{width:min(860px,100%)}
 #modal header{padding:15px 18px; border-bottom:1px solid var(--line-2); display:flex; align-items:center; gap:12px}
 #modal header h2{font-size:15px; font-weight:600}
@@ -329,7 +374,193 @@ tr.click:hover td{background:var(--surface-2)}
 }
 .tst.bad{background:var(--crit); color:#fff}
 
+/* ==========================================================================
+   Landing page
+   ========================================================================== */
+#landing{display:none; min-height:100dvh; background:var(--ground); overflow-x:hidden}
+#landing.on{display:block}
+.lp-wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+.lp-nav{
+  position:sticky; top:0; z-index:40; background:var(--ground);
+  background:color-mix(in srgb, var(--ground) 88%, transparent);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.lp-nav .lp-wrap{display:flex; align-items:center; gap:18px; padding-top:13px; padding-bottom:13px}
+.lp-logo{display:flex; align-items:center; gap:10px; font-family:var(--f-display); font-weight:700; font-size:16.5px; letter-spacing:-.02em}
+.lp-logo .chip{
+  width:30px; height:30px; border-radius:9px; background:var(--brand-grad); color:#fff;
+  display:grid; place-items:center; font-size:11px; font-weight:700; box-shadow:0 2px 6px rgba(18,70,126,.3);
+}
+.lp-links{
+  display:flex; flex-direction:row; gap:4px; margin-left:12px;
+  padding:0; overflow:visible; flex:0 0 auto;
+}
+.lp-links a{
+  color:var(--ink-2); text-decoration:none; font-size:13.5px; font-weight:600;
+  padding:7px 11px; border-radius:var(--r);
+}
+.lp-links a:hover{background:var(--surface-2); color:var(--ink)}
+.lp-nav .lp-cta{margin-left:auto; display:flex; gap:8px; align-items:center}
+
+.lp-hero{position:relative; padding:66px 0 54px; overflow:hidden}
+.lp-hero::before{
+  content:""; position:absolute; left:50%; top:-340px; width:1100px; height:700px;
+  transform:translateX(-50%); pointer-events:none; z-index:0;
+  background:radial-gradient(closest-side, rgba(46,109,180,.20), rgba(46,109,180,0) 72%);
+}
+.lp-hero .lp-wrap{position:relative; z-index:1; display:grid; grid-template-columns:1.06fr .94fr; gap:46px; align-items:center}
+.lp-kicker{
+  display:inline-flex; align-items:center; gap:8px; padding:5px 13px 5px 7px; border-radius:999px;
+  background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow-1);
+  font-size:12px; font-weight:600; color:var(--ink-2); margin-bottom:20px;
+}
+.lp-kicker b{
+  background:var(--brand-grad); color:#fff; border-radius:999px; padding:2px 9px;
+  font-size:10.5px; letter-spacing:.07em; text-transform:uppercase;
+}
+.lp-hero h1{font-size:clamp(34px,4.6vw,56px); line-height:1.03; font-weight:700; letter-spacing:-.035em}
+.lp-hero h1 em{
+  font-style:normal;
+  background-image:linear-gradient(100deg,#2E6DB4,#17528F);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .lp-hero h1 em{background-image:linear-gradient(100deg,#9BCAF7,#5796DC)}
+}
+:root[data-theme="dark"] .lp-hero h1 em{background-image:linear-gradient(100deg,#9BCAF7,#5796DC)}
+.lp-sub{margin:19px 0 0; font-size:16.5px; line-height:1.6; color:var(--ink-2); max-width:50ch}
+.lp-acts{display:flex; gap:11px; flex-wrap:wrap; margin-top:27px}
+.lp-trust{display:flex; gap:18px; flex-wrap:wrap; margin-top:22px; font-size:12.5px; color:var(--ink-3); font-weight:500}
+.lp-trust span{display:inline-flex; align-items:center; gap:6px}
+.lp-trust svg{width:14px; height:14px; color:var(--good)}
+
+/* hero device mock */
+.lp-mock{
+  background:var(--surface); border:1px solid var(--line); border-radius:16px;
+  box-shadow:0 18px 50px rgba(15,32,56,.16), 0 2px 6px rgba(15,32,56,.07);
+  overflow:hidden; transform:perspective(1400px) rotateY(-7deg) rotateX(2deg);
+}
+.lp-mock .bar{
+  display:flex; align-items:center; gap:6px; padding:10px 13px; border-bottom:1px solid var(--line-2);
+  background:var(--surface-2);
+}
+.lp-mock .bar i{width:9px; height:9px; border-radius:50%; background:var(--line); display:block}
+.lp-mock .bar span{margin-left:8px; font-family:var(--f-mono); font-size:10.5px; color:var(--ink-3)}
+.lp-mock .inner{padding:15px; display:flex; flex-direction:column; gap:12px}
+.lp-mock .mrow{display:grid; grid-template-columns:repeat(3,1fr); gap:9px}
+.lp-mock .mt{background:var(--surface-2); border:1px solid var(--line-2); border-radius:9px; padding:10px}
+.lp-mock .mt b{display:block; font-family:var(--f-display); font-size:17px; font-weight:700; letter-spacing:-.02em}
+.lp-mock .mt u{display:block; text-decoration:none; font-size:9px; text-transform:uppercase; letter-spacing:.1em; color:var(--ink-3); font-weight:700; margin-bottom:3px}
+.lp-mock .mt.good b{color:var(--good)} .lp-mock .mt.crit b{color:var(--crit)}
+.lp-mock .mbar{display:flex; align-items:flex-end; gap:7px; height:74px; padding:0 2px}
+.lp-mock .mbar i{flex:1; background:var(--brand-2); border-radius:4px 4px 2px 2px; display:block; opacity:.85}
+.lp-mock .mbar i:last-child{background:var(--brand); opacity:1}
+.lp-mock .mline{display:flex; align-items:center; gap:9px; padding:8px 9px; border:1px solid var(--line-2); border-radius:9px; border-left:3px solid var(--brand-2)}
+.lp-mock .mline.mv{border-left-color:var(--ink-2)}
+.lp-mock .mline em{font-style:normal; font-family:var(--f-mono); font-size:10px; color:var(--ink-3)}
+.lp-mock .mline strong{font-size:12px; font-weight:600}
+.lp-mock .mline .tag{margin-left:auto}
+
+/* sections */
+.lp-sec{padding:62px 0}
+.lp-sec.alt{background:var(--surface); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+.lp-head{max-width:62ch; margin-bottom:34px}
+.lp-head h2{font-size:clamp(24px,3vw,34px); font-weight:700; letter-spacing:-.03em; margin-top:9px}
+.lp-head p{margin:12px 0 0; color:var(--ink-2); font-size:15.5px; line-height:1.6}
+.lp-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(272px,1fr)); gap:16px}
+.lp-feat{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:20px;
+  box-shadow:var(--shadow-1); transition:transform .16s, box-shadow .16s;
+}
+.lp-sec.alt .lp-feat{background:var(--surface-2)}
+.lp-feat:hover{transform:translateY(-3px); box-shadow:var(--shadow-2)}
+.lp-feat .ic{
+  width:38px; height:38px; border-radius:11px; display:grid; place-items:center;
+  background:var(--brand-soft); color:var(--brand-2); margin-bottom:13px;
+}
+.lp-feat .ic svg{width:19px; height:19px}
+.lp-feat h3{font-size:15.5px; font-weight:700; letter-spacing:-.01em}
+.lp-feat p{margin:7px 0 0; font-size:13.5px; line-height:1.6; color:var(--ink-2)}
+
+.lp-steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(218px,1fr)); gap:16px; counter-reset:s}
+.lp-step{position:relative; padding:20px 18px; background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); box-shadow:var(--shadow-1)}
+.lp-sec.alt .lp-step{background:var(--surface-2)}
+.lp-step .n{
+  width:30px; height:30px; border-radius:9px; background:var(--brand-grad); color:#fff;
+  display:grid; place-items:center; font-family:var(--f-display); font-weight:700; font-size:14px;
+  margin-bottom:12px; box-shadow:0 2px 7px rgba(18,70,126,.26);
+}
+.lp-step h3{font-size:14.5px; font-weight:700}
+.lp-step p{margin:6px 0 0; font-size:13px; line-height:1.6; color:var(--ink-2)}
+
+.lp-band{
+  background:var(--hero-grad); color:#fff; border-radius:18px; padding:38px 34px;
+  display:grid; grid-template-columns:1.3fr .7fr; gap:28px; align-items:center;
+  box-shadow:0 16px 44px rgba(12,45,82,.3);
+}
+.lp-band h2{font-size:clamp(22px,2.6vw,30px); font-weight:700; letter-spacing:-.03em; color:#fff}
+.lp-band p{margin:12px 0 0; color:rgba(255,255,255,.82); font-size:15px; line-height:1.62}
+.lp-band .acts{display:flex; flex-direction:column; gap:9px; align-items:stretch}
+.lp-band .btn{justify-content:center; background:#fff; color:#12467E; border-color:#fff}
+.lp-band .btn:hover{background:#EAF1FA; border-color:#EAF1FA}
+.lp-band .btn.out{background:transparent; color:#fff; border-color:rgba(255,255,255,.45)}
+.lp-band .btn.out:hover{background:rgba(255,255,255,.12); border-color:#fff}
+
+.lp-foot{padding:30px 0 44px; color:var(--ink-3); font-size:12.5px; border-top:1px solid var(--line)}
+.lp-foot .lp-wrap{display:flex; gap:16px; flex-wrap:wrap; align-items:center}
+.lp-foot .sp{margin-left:auto}
+
+/* ==========================================================================
+   Guided tour
+   ========================================================================== */
+#tourhole{
+  position:fixed; z-index:300; border-radius:12px; pointer-events:none; display:none;
+  box-shadow:0 0 0 9999px rgba(8,12,17,.55);
+  outline:2px solid #6BA6E8; outline-offset:3px;
+  transition:top .24s ease, left .24s ease, width .24s ease, height .24s ease;
+}
+#tourhole.on{display:block}
+#tourcard{
+  position:fixed; z-index:320; display:none; width:min(348px, calc(100vw - 28px));
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg);
+  box-shadow:0 20px 50px rgba(8,12,17,.42); padding:17px 18px 15px;
+}
+#tourcard.on{display:block}
+#tourcard .eyebrow{display:flex; align-items:center; gap:7px}
+#tourcard .eyebrow svg{width:13px; height:13px; flex:0 0 13px}
+#tourcard h3{font-size:16px; font-weight:700; margin-top:7px; letter-spacing:-.015em}
+#tourcard p{margin:8px 0 0; font-size:13.5px; line-height:1.6; color:var(--ink-2)}
+#tourcard .tfoot{display:flex; align-items:center; gap:8px; margin-top:16px}
+#tourcard .dots{display:flex; gap:4px; margin-right:auto}
+#tourcard .dots i{width:6px; height:6px; border-radius:50%; background:var(--line); display:block}
+#tourcard .dots i.on{background:var(--brand-2); width:16px; border-radius:999px}
+.demoflag{
+  display:inline-flex; align-items:center; gap:7px; width:100%; justify-content:center;
+  padding:6px 9px; border-radius:var(--r); background:var(--brand-soft); color:var(--brand);
+  font-size:11.5px; font-weight:700; border:1px solid transparent; cursor:pointer;
+}
+.demoflag:hover{filter:brightness(.97)}
+.demoflag svg{width:13px; height:13px}
+
 /* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .lp-hero .lp-wrap{grid-template-columns:1fr; gap:36px}
+  .lp-mock{transform:none}
+  .lp-band{grid-template-columns:1fr; padding:30px 24px}
+}
+@media (max-width:700px){
+  .lp-links{display:none}
+  .lp-hero{padding:40px 0 34px}
+  .lp-sec{padding:44px 0}
+  .lp-wrap{padding:0 16px}
+  .lp-nav .lp-wrap{gap:10px}
+  .lp-logo{font-size:14.5px; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .lp-nav .lp-cta .btn:not(.primary){display:none}
+  .lp-acts{flex-direction:column; align-items:stretch}
+  .lp-acts .btn{justify-content:center}
+  .lp-trust{gap:9px; flex-direction:column}
+}
 @media (max-width:940px){
   #app{grid-template-columns:1fr; height:auto; min-height:100dvh}
   #rail{
@@ -352,7 +583,10 @@ tr.click:hover td{background:var(--surface-2)}
 </style>
 </head>
 <body>
-<div id="app">
+
+<div id="landing"></div>
+
+<div id="app" hidden>
   <aside id="rail">
     <div class="brand">
       <div class="mark"><span class="chip" id="brandChip">KJ</span><span id="brandName">KJC Contracting</span></div>
@@ -360,6 +594,7 @@ tr.click:hover td{background:var(--surface-2)}
     </div>
     <nav id="nav"></nav>
     <div class="railfoot">
+      <button class="demoflag" data-act="tour-start" id="tourFlag">Take the 60-second tour</button>
       <div class="sync off" id="syncBox"><span class="dot"></span><span id="syncTxt">Connecting…</span></div>
     </div>
   </aside>
@@ -369,6 +604,8 @@ tr.click:hover td{background:var(--surface-2)}
   </div>
 </div>
 <div id="modal" role="dialog" aria-modal="true"><div class="scrim" data-act="close-modal"></div><div class="sheet" id="sheet"></div></div>
+<div id="tourhole" aria-hidden="true"></div>
+<div id="tourcard" role="dialog" aria-live="polite" aria-label="Guided tour"></div>
 <div id="toast" aria-live="polite"></div>
 <script>
 "use strict";
@@ -584,7 +821,19 @@ const I = {
   edit:'<path d="M4 20h4L20 8l-4-4L4 16z"/>',
   check:'<path d="M4 12l5 5L20 6"/>',
   trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>',
-  pin:'<path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/>'
+  pin:'<path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/>',
+  bell:'<path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"/><path d="M10.3 19a2 2 0 0 0 3.4 0"/>',
+  bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+  truck:'<path d="M3 16V6h11v10"/><path d="M14 9h4l3 3.5V16h-7"/><circle cx="7" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/>',
+  tool:'<path d="M14.7 6.3a4 4 0 0 1 5 5l-9 9-5-5 9-9z"/><path d="M3.5 20.5 7 17"/><path d="M12.5 8.5l3 3"/>',
+  play:'<path d="M8 5.5 19 12 8 18.5z"/>',
+  arrow:'<path d="M5 12h13M12 5.5 18.5 12 12 18.5"/>',
+  spark:'<path d="M12 3.5 13.9 9l5.6 1.9-5.6 1.9L12 18.3l-1.9-5.5L4.5 10.9 10.1 9z"/>',
+  shield:'<path d="M12 3 5 6v6c0 4.2 3 7.8 7 9 4-1.2 7-4.8 7-9V6z"/><path d="M9.2 12.2 11.3 14l3.7-4"/>',
+  phone:'<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>',
+  up:'<path d="M12 20V8M7 12l5-5 5 5"/><path d="M4 4h16"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'
 };
 function ico(k, w){
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w||1.7) +
@@ -619,6 +868,10 @@ function renderNav(){
   $("#brandName").textContent = s.businessName || "KJC Contracting";
   $("#brandChip").textContent = initials(s.businessName);
   $("#brandSub").textContent = s.tagline || "Renovations & Moving";
+  const tf = $("#tourFlag");
+  if(tf) tf.innerHTML = tourOn()
+    ? ico("check") + "End the tour"
+    : ico("play") + "Take the 60-second tour";
 }
 function go(name, id){ view = {name:name, id:id || null}; $("#main").scrollTop = 0; render(); }
 
@@ -792,12 +1045,12 @@ function viewDashboard(){
   }
 
   const tiles =
-    '<div class="tiles">' +
-    tile("Scheduled next 7 days", upcoming.length, upcoming.length === 1 ? "job on the calendar" : "jobs on the calendar", "") +
-    tile("Collected this month", money0(collected), "payments received", "good") +
-    tile("Outstanding", money0(outstanding), "across unpaid invoices", outstanding > 0 ? "warn" : "") +
-    tile("Overdue", money0(overdue), overdueCount + (overdueCount === 1 ? " invoice past due" : " invoices past due"), overdue > 0 ? "crit" : "") +
-    tile("Estimates out", money0(pendingValue), pendingEsts.length + " awaiting a reply", "") +
+    '<div class="tiles" data-tour="tiles">' +
+    tile("Scheduled next 7 days", upcoming.length, upcoming.length === 1 ? "job on the calendar" : "jobs on the calendar", "", "cal") +
+    tile("Collected this month", money0(collected), "payments received", "good", "check") +
+    tile("Outstanding", money0(outstanding), "across unpaid invoices", outstanding > 0 ? "warn" : "", "inv") +
+    tile("Overdue", money0(overdue), overdueCount + (overdueCount === 1 ? " invoice past due" : " invoices past due"), overdue > 0 ? "crit" : "", "bell") +
+    tile("Estimates out", money0(pendingValue), pendingEsts.length + " awaiting a reply", "", "est") +
     '</div>';
 
   const attention = [];
@@ -855,14 +1108,17 @@ function viewDashboard(){
 
   return tiles +
     '<div class="cols wide">' +
-      '<div class="card"><header><h2>Next up</h2><span class="hint">Through ' + fmtDate(weekEnd) + '</span></header>' + upcomingHtml + '</div>' +
-      '<div class="card"><header><h2>Needs attention</h2>' + (attention.length ? '<span class="hint">' + attention.length + ' item' + (attention.length===1?"":"s") + '</span>' : "") + '</header>' + attentionHtml + '</div>' +
+      '<div class="card" data-tour="nextup"><header><h2>Next up</h2><span class="hint">Through ' + fmtDate(weekEnd) + '</span></header>' + upcomingHtml + '</div>' +
+      '<div class="card" data-tour="attention"><header><h2>Needs attention</h2>' + (attention.length ? '<span class="hint">' + attention.length + ' item' + (attention.length===1?"":"s") + '</span>' : "") + '</header>' + attentionHtml + '</div>' +
     '</div>' +
-    '<div class="card"><header><h2>Payments collected</h2><span class="hint">Last 6 months</span></header>' +
+    '<div class="card" data-tour="chart"><header><h2>Payments collected</h2><span class="hint">Last 6 months</span></header>' +
       '<div class="body">' + revenueChart() + '</div></div>';
 }
-function tile(k, v, n, cls){
-  return '<div class="tile"><span class="k">' + esc(k) + '</span><span class="v ' + (cls||"") + '">' + esc(String(v)) + '</span><span class="n">' + esc(n) + '</span></div>';
+function tile(k, v, n, cls, icon){
+  return '<div class="tile ' + (cls||"") + '">' +
+    (icon ? '<span class="ic">' + ico(icon) + '</span>' : "") +
+    '<span class="k">' + esc(k) + '</span><span class="v ' + (cls||"") + '">' + esc(String(v)) + '</span>' +
+    '<span class="n">' + esc(n) + '</span></div>';
 }
 function firstRunPage(){
   return '<div class="card"><div class="body" style="padding:34px; display:flex; flex-direction:column; gap:18px; align-items:flex-start; max-width:640px">' +
@@ -871,10 +1127,13 @@ function firstRunPage(){
     '<p style="color:var(--ink-2); line-height:1.6; margin:10px 0 0">Track renovation and moving work end to end: quote it, book it on the calendar, ' +
     'invoice it, and record the payment. Start with a customer, or load a filled-in sample company to see how it all connects.</p></div>' +
     '<div style="display:flex; gap:9px; flex-wrap:wrap">' +
-      '<button class="btn primary" data-act="cust-new">' + ico("plus") + 'Add your first customer</button>' +
+      '<button class="btn primary" data-act="demo-start">' + ico("play") + 'See it in action</button>' +
+      '<button class="btn" data-act="imp-open">' + ico("up") + 'Import from Housecall Pro</button>' +
+      '<button class="btn" data-act="cust-new">' + ico("plus") + 'Add your first customer</button>' +
       '<button class="btn" data-act="seed-book">Load the starter price book</button>' +
-      '<button class="btn" data-act="seed-demo">Load sample data</button>' +
     '</div>' +
+    '<p style="color:var(--ink-2); font-size:13px; margin:0; line-height:1.6">Moving off Housecall Pro? ' +
+    'Export your customers, jobs, invoices and estimates as CSV and bring them all across in one go.</p>' +
     '<p style="color:var(--ink-3); font-size:12.5px; margin:0">Sample data is easy to remove later — Settings has a one-click reset.</p>' +
     '</div></div>';
 }
@@ -922,7 +1181,7 @@ function viewSchedule(){
       '<strong style="font-family:var(--f-display); font-size:15px">' + esc(range) + '</strong>' +
       '<span class="muted" style="margin-left:auto; font-size:12.5px">' + wk.length + ' job' + (wk.length===1?"":"s") +
       ' · ' + money0(wkValue) + ' booked</span>' +
-    '</div>' + '<div class="week">' + cells + '</div>';
+    '</div>' + '<div class="week" data-tour="week">' + cells + '</div>';
 }
 
 /* ==========================================================================
@@ -967,7 +1226,7 @@ function viewJobs(){
       '<td class="num strong">' + money(t.total) + '</td></tr>';
   }).join("");
 
-  return controls + '<div class="card"><div class="tw"><table><thead><tr>' +
+  return controls + '<div class="card" data-tour="table"><div class="tw"><table><thead><tr>' +
     '<th>Job</th><th>Customer</th><th>Type</th><th>Date</th><th>Status</th><th>Invoice</th><th class="num">Value</th>' +
     '</tr></thead><tbody>' + body + '</tbody></table></div></div>';
 }
@@ -1203,7 +1462,7 @@ function viewInvoices(){
       '<td class="num strong" style="' + (t.due > 0 ? "color:var(--crit)" : "") + '">' + money(t.due) + '</td></tr>';
   }).join("");
 
-  return controls + '<div class="card"><div class="tw"><table><thead><tr>' +
+  return controls + '<div class="card" data-tour="table"><div class="tw"><table><thead><tr>' +
     '<th>Invoice</th><th>Customer</th><th>Issued</th><th>Due</th><th>Status</th><th class="num">Total</th><th class="num">Balance</th>' +
     '</tr></thead><tbody>' + body + '</tbody></table></div></div>';
 }
@@ -1320,9 +1579,9 @@ function viewCustomer(id){
     '</div></div>';
 
   const tiles = '<div class="tiles">' +
-    tile("Jobs", cj.length, cj.filter(function(j){ return j.status !== "completed"; }).length + " still open", "") +
-    tile("Lifetime paid", money0(paid), "across " + ci.length + " invoice" + (ci.length===1?"":"s"), "good") +
-    tile("Open balance", money0(open), open > 0 ? "awaiting payment" : "all settled", open > 0 ? "crit" : "") +
+    tile("Jobs", cj.length, cj.filter(function(j){ return j.status !== "completed"; }).length + " still open", "", "job") +
+    tile("Lifetime paid", money0(paid), "across " + ci.length + " invoice" + (ci.length===1?"":"s"), "good", "check") +
+    tile("Open balance", money0(open), open > 0 ? "awaiting payment" : "all settled", open > 0 ? "crit" : "", "inv") +
     '</div>';
 
   function histCard(title, arr, kind, fmt){
@@ -1463,9 +1722,20 @@ function viewSettings(){
             '</div>'
             : "") +
           '<div style="display:flex; gap:8px; flex-wrap:wrap; border-top:1px solid var(--line-2); padding-top:12px">' +
+            '<button class="btn primary sm" data-act="imp-open">Import from Housecall Pro</button>' +
             '<button class="btn sm" data-act="seed-book">Load starter price book</button>' +
             '<button class="btn sm" data-act="seed-demo">Load sample data</button>' +
             '<button class="btn danger sm" data-act="wipe">' + ico("trash") + 'Erase everything</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="card"><header><h2>Show me around</h2></header>' +
+        '<div class="body" style="display:flex; flex-direction:column; gap:12px">' +
+          '<p class="muted" style="margin:0; font-size:13px">A short walkthrough points at each part of the app in turn, ' +
+          'using whatever is in here already. The welcome page explains what the whole thing is for.</p>' +
+          '<div style="display:flex; gap:8px; flex-wrap:wrap">' +
+            '<button class="btn primary sm" data-act="demo-start">' + ico("play") + 'Replay the guided tour</button>' +
+            '<button class="btn sm" data-act="show-landing">Open the welcome page</button>' +
           '</div>' +
         '</div>' +
       '</div>' +
@@ -2182,8 +2452,44 @@ document.addEventListener("click", function(e){
       }));
       toast("Settings saved."); break;
     }
+    /* ---- Housecall Pro import ---- */
+    case "imp-open": openImport(); break;
+    case "imp-paste": {
+      const txt = val("imp-paste");
+      if(!txt){ toast("Paste the CSV text first.", true); return; }
+      imp.files = [{name:"Pasted data", text: txt}]; imp.idx = 0;
+      loadImpFile(); break;
+    }
+    case "imp-run": {
+      el.disabled = true; el.textContent = "Importing…";
+      runImportFile().then(nextImpFile).catch(function(err){
+        toast("Import failed partway through. " + (err && err.message ? err.message : ""), true);
+        imp.stage = "done"; renderImport();
+      });
+      break;
+    }
+    case "imp-skipfile": nextImpFile(); break;
+    case "imp-finish": {
+      const added = imp.results.reduce(function(s,x){ return s + x.created; }, 0);
+      const kind = imp.results.length ? imp.results[imp.results.length-1].kind : "dashboard";
+      closeModal(); imp = null;
+      if(added) go(["customers","jobs","invoices","estimates"].indexOf(kind) >= 0 ? kind : "dashboard");
+      break;
+    }
+
     case "seed-book": closeModal(); seedPricebook(); break;
     case "seed-demo": seedDemo(); break;
+
+    /* landing page and guided tour */
+    case "land-open": enterApp(); break;
+    case "land-demo": enterApp(); demoStart(); break;
+    case "land-import": enterApp(); openImport(); break;
+    case "show-landing": showLanding(); break;
+    case "demo-start": demoStart(); break;
+    case "tour-start": tourOn() ? tourEnd() : demoStart(); break;
+    case "tour-next": tourStep(1); break;
+    case "tour-prev": tourStep(-1); break;
+    case "tour-end": tourEnd(); break;
     case "export": exportCsv(el.dataset.what); break;
     case "wipe":
       askConfirm("Erase everything?", "Every customer, job, estimate, invoice and price book entry is deleted. This cannot be undone.",
@@ -2488,11 +2794,796 @@ function downloadInvoice(id){
   offerFile("invoice-" + inv.number + ".html", html);
 }
 
+
+/* ==========================================================================
+   Import — Housecall Pro (and any other CSV export)
+
+   Housecall Pro's API needs a paid-tier key and a server to hold it, and a
+   browser-only app can hold neither, so migration runs off the CSV exports
+   any account can produce. Column names are matched by alias rather than
+   hard-coded, and every column stays remappable by hand, so this survives
+   Housecall Pro changing its export format.
+   ========================================================================== */
+
+function detectDelim(line){
+  const counts = {",":0, "\t":0, ";":0, "|":0};
+  let inQ = false;
+  for(let i = 0; i < line.length; i++){
+    const c = line[i];
+    if(c === '"') inQ = !inQ;
+    else if(!inQ && counts[c] !== undefined) counts[c]++;
+  }
+  let best = ",", n = 0;
+  Object.keys(counts).forEach(function(k){ if(counts[k] > n){ n = counts[k]; best = k; } });
+  return best;
+}
+
+/* RFC 4180: quoted fields, "" escapes, newlines inside quotes, BOM. */
+function parseCSV(text){
+  const src = String(text == null ? "" : text).replace(/^﻿/, "");
+  const delim = detectDelim(src.split(/\r?\n/)[0] || "");
+  const rows = [];
+  let row = [], field = "", i = 0, inQ = false;
+  while(i < src.length){
+    const c = src[i];
+    if(inQ){
+      if(c === '"'){
+        if(src[i+1] === '"'){ field += '"'; i += 2; continue; }
+        inQ = false; i++; continue;
+      }
+      field += c; i++; continue;
+    }
+    if(c === '"'){ inQ = true; i++; continue; }
+    if(c === delim){ row.push(field); field = ""; i++; continue; }
+    if(c === '\r'){ i++; continue; }
+    if(c === '\n'){ row.push(field); rows.push(row); row = []; field = ""; i++; continue; }
+    field += c; i++;
+  }
+  if(field.length || row.length){ row.push(field); rows.push(row); }
+  return rows.filter(function(r){
+    return r.some(function(v){ return String(v).trim() !== ""; });
+  });
+}
+
+function normHeader(h){
+  return String(h == null ? "" : h).toLowerCase()
+    .replace(/[_\-\/]+/g, " ").replace(/[^a-z0-9 ]/g, "")
+    .replace(/\s+/g, " ").trim();
+}
+
+const IMPORT_SPECS = {
+  customers: {
+    label: "Customers",
+    hints: ["customer name","client name","first name","last name","mobile phone"],
+    fields: {
+      name:      {label:"Name",        aliases:["customer name","customer","client name","client","name","display name","full name","company","company name","bill to","billing name"]},
+      firstName: {label:"First name",  aliases:["first name","first","firstname","given name"]},
+      lastName:  {label:"Last name",   aliases:["last name","last","lastname","surname"]},
+      phone:     {label:"Phone",       aliases:["mobile phone","primary phone","phone number","phone","mobile","cell phone","cell","home phone","work phone","telephone"]},
+      email:     {label:"Email",       aliases:["email address","customer email","email","e mail"]},
+      address:   {label:"Street",      aliases:["service address","billing address","street address","address line 1","address 1","address","street"]},
+      city:      {label:"City",        aliases:["city","town"]},
+      state:     {label:"State",       aliases:["state","province","region"]},
+      zip:       {label:"ZIP",         aliases:["zip code","zipcode","postal code","postcode","zip"]},
+      source:    {label:"Lead source", aliases:["lead source","referral source","source","how did you hear about us","channel"]},
+      notes:     {label:"Notes",       aliases:["customer notes","notes","note","description","comments"]}
+    },
+    need: ["name","firstName","lastName"]
+  },
+  jobs: {
+    label: "Jobs",
+    hints: ["job number","job id","scheduled date","job status","job type","assigned to"],
+    fields: {
+      number:   {label:"Job number",   aliases:["job number","job id","job","number","work order","work order number","id"]},
+      customer: {label:"Customer",     aliases:["customer name","customer","client name","client","bill to"]},
+      title:    {label:"Title",        aliases:["job name","job title","title","description","job description","service","summary"]},
+      type:     {label:"Job type",     aliases:["job type","type","service type","category","trade"]},
+      status:   {label:"Status",       aliases:["job status","status","state","stage"]},
+      date:     {label:"Date",         aliases:["scheduled date","schedule date","start date","job date","date","appointment date","service date"]},
+      start:    {label:"Start time",   aliases:["start time","scheduled start","arrival window start","start"]},
+      end:      {label:"End time",     aliases:["end time","scheduled end","arrival window end","finish time","end"]},
+      address:  {label:"Address",      aliases:["service address","job address","address","street address","location","origin address"]},
+      address2: {label:"Destination",  aliases:["destination address","destination","drop off address","move to","delivery address"]},
+      total:    {label:"Total",        aliases:["total","job total","amount","total amount","revenue","price","grand total","value"]},
+      notes:    {label:"Notes",        aliases:["job notes","notes","note","internal notes","comments"]}
+    },
+    need: ["customer","title","number"]
+  },
+  invoices: {
+    label: "Invoices",
+    hints: ["invoice number","invoice date","due date","balance","amount due","amount paid"],
+    fields: {
+      number:   {label:"Invoice number", aliases:["invoice number","invoice id","invoice","number","id"]},
+      customer: {label:"Customer",       aliases:["customer name","customer","client name","client","bill to"]},
+      jobNumber:{label:"Job number",     aliases:["job number","job id","job","work order"]},
+      issuedAt: {label:"Issue date",     aliases:["invoice date","issue date","issued","date","created date","sent date"]},
+      dueDate:  {label:"Due date",       aliases:["due date","payment due","due"]},
+      total:    {label:"Total",          aliases:["invoice total","total","amount","total amount","grand total"]},
+      paid:     {label:"Amount paid",    aliases:["amount paid","paid","payments","total paid","paid amount"]},
+      balance:  {label:"Balance",        aliases:["balance","amount due","balance due","outstanding"]},
+      status:   {label:"Status",         aliases:["invoice status","status","payment status","state"]},
+      notes:    {label:"Notes",          aliases:["notes","note","memo","message","comments"]}
+    },
+    need: ["customer","number","total"]
+  },
+  estimates: {
+    label: "Estimates",
+    hints: ["estimate number","estimate status","valid until","expires","proposal"],
+    fields: {
+      number:    {label:"Estimate number", aliases:["estimate number","estimate id","quote number","proposal number","estimate","number","id"]},
+      customer:  {label:"Customer",        aliases:["customer name","customer","client name","client"]},
+      title:     {label:"Title",           aliases:["estimate name","title","description","service","summary","job name"]},
+      type:      {label:"Work type",       aliases:["job type","type","service type","category"]},
+      status:    {label:"Status",          aliases:["estimate status","status","state","stage"]},
+      total:     {label:"Total",           aliases:["estimate total","total","amount","price","grand total","value"]},
+      validUntil:{label:"Valid until",     aliases:["valid until","expiration date","expires","expiry","good through"]},
+      notes:     {label:"Notes",           aliases:["notes","note","scope","description","comments"]}
+    },
+    need: ["customer","number","total"]
+  }
+};
+
+function scoreSpec(headers, spec){
+  const H = headers.map(normHeader);
+  let score = 0;
+  Object.keys(spec.fields).forEach(function(f){
+    const al = spec.fields[f].aliases;
+    if(H.some(function(h){ return al.indexOf(h) >= 0; })) score += 2;
+    else if(H.some(function(h){ return al.some(function(a){ return h.indexOf(a) >= 0; }); })) score += 1;
+  });
+  (spec.hints || []).forEach(function(hint){
+    if(H.indexOf(hint) >= 0) score += 4;
+  });
+  return score;
+}
+function detectKind(headers){
+  let best = "customers", n = -1;
+  Object.keys(IMPORT_SPECS).forEach(function(k){
+    const s = scoreSpec(headers, IMPORT_SPECS[k]);
+    if(s > n){ n = s; best = k; }
+  });
+  return best;
+}
+function autoMap(headers, spec){
+  const H = headers.map(normHeader);
+  const map = {}, used = {};
+  Object.keys(spec.fields).forEach(function(f){
+    const al = spec.fields[f].aliases;
+    let idx = -1;
+    for(let a = 0; a < al.length && idx < 0; a++){
+      for(let i = 0; i < H.length; i++){ if(!used[i] && H[i] === al[a]){ idx = i; break; } }
+    }
+    for(let a = 0; a < al.length && idx < 0; a++){
+      for(let i = 0; i < H.length; i++){ if(!used[i] && H[i].indexOf(al[a]) >= 0){ idx = i; break; } }
+    }
+    if(idx >= 0){ map[f] = idx; used[idx] = true; }
+  });
+  return map;
+}
+
+/* ---------- value coercion ---------- */
+function parseMoney(v){
+  const s = String(v == null ? "" : v).trim();
+  if(!s) return 0;
+  const neg = /^\(.*\)$/.test(s) || /^\s*-/.test(s);
+  const n = parseFloat(s.replace(/[^0-9.]/g, ""));
+  if(!isFinite(n)) return 0;
+  return neg ? -n : n;
+}
+const MONTHS = {jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+function pad2(n){ return String(n).padStart(2, "0"); }
+function parseDateLoose(v){
+  const s = String(v == null ? "" : v).trim();
+  if(!s) return "";
+  let m;
+  if((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return m[1] + "-" + pad2(m[2]) + "-" + pad2(m[3]);
+  if((m = s.match(/^(\d{1,2})[\/.](\d{1,2})[\/.](\d{2,4})/))){
+    let y = m[3]; if(y.length === 2) y = (Number(y) > 70 ? "19" : "20") + y;
+    return y + "-" + pad2(m[1]) + "-" + pad2(m[2]);           // US order, as HCP exports
+  }
+  if((m = s.match(/^([A-Za-z]{3,})\s+(\d{1,2}),?\s+(\d{4})/))){
+    const mo = MONTHS[m[1].slice(0,3).toLowerCase()];
+    if(mo) return m[3] + "-" + pad2(mo) + "-" + pad2(m[2]);
+  }
+  const d = new Date(s);
+  return isNaN(d.getTime()) ? "" : localISO(d);
+}
+function parseTimeLoose(v){
+  const s = String(v == null ? "" : v).trim();
+  if(!s) return "";
+  const m = s.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/i);
+  if(!m) return "";
+  let h = Number(m[1]); const mi = m[2] ? Number(m[2]) : 0;
+  const ap = (m[3] || "").toLowerCase();
+  if(ap === "pm" && h < 12) h += 12;
+  if(ap === "am" && h === 12) h = 0;
+  if(h > 23 || mi > 59) return "";
+  return pad2(h) + ":" + pad2(mi);
+}
+function mapJobStatus(s){
+  const t = String(s || "").toLowerCase();
+  if(/complet|finish|closed|done|invoiced|paid/.test(t)) return "completed";
+  if(/progress|started|working|en route|onsite|on site/.test(t)) return "in_progress";
+  if(/schedul|booked|confirm|upcoming|dispatch/.test(t)) return "scheduled";
+  return "unscheduled";
+}
+function mapWorkType(a, b){
+  return /mov|relocat|haul|pack|truck|storage/.test((String(a||"") + " " + String(b||"")).toLowerCase())
+    ? "moving" : "renovation";
+}
+function mapEstStatus(s){
+  const t = String(s || "").toLowerCase();
+  if(/approv|accept|won|sold|signed/.test(t)) return "approved";
+  if(/declin|reject|lost|cancel|dead/.test(t)) return "declined";
+  if(/sent|pending|open|await|review/.test(t)) return "sent";
+  return "draft";
+}
+function normName(s){ return String(s || "").toLowerCase().replace(/\s+/g, " ").trim(); }
+
+/* ---------- wizard state ---------- */
+let imp = null;
+
+function openImport(){
+  imp = {stage:"pick", files:[], idx:0, results:[], headers:[], rows:[], kind:"customers", map:{}, name:""};
+  renderImport();
+}
+
+function renderImport(){
+  if(!imp) return;
+  if(imp.stage === "pick") return renderImpPick();
+  if(imp.stage === "map")  return renderImpMap();
+  return renderImpDone();
+}
+
+function renderImpPick(){
+  openModal("Import from Housecall Pro",
+    '<div style="display:flex; flex-direction:column; gap:6px">' +
+      '<div class="eyebrow">Step 1 of 3 · Get your data out</div>' +
+      '<p style="margin:0; line-height:1.6">In Housecall Pro, open <b>Reports</b>, pick the list you want ' +
+      '(Customers, Jobs, Invoices or Estimates), then use <b>Export</b> to download a CSV. ' +
+      'Export each list separately — you can add all of the files here at once.</p>' +
+    '</div>' +
+    '<label class="fld"><span>CSV files</span>' +
+      '<input type="file" id="imp-file" accept=".csv,.tsv,.txt,text/csv" multiple></label>' +
+    '<details><summary style="cursor:pointer; font-size:13px; color:var(--ink-2)">Can’t upload a file? Paste the CSV instead</summary>' +
+      '<textarea id="imp-paste" style="margin-top:10px; min-height:120px; font-family:var(--f-mono); font-size:12px" ' +
+      'placeholder="Paste the contents of the CSV, including the header row"></textarea>' +
+      '<button class="btn sm" style="margin-top:8px" data-act="imp-paste">Use pasted text</button>' +
+    '</details>' +
+    '<p class="muted" style="margin:0; font-size:12.5px">Nothing is uploaded anywhere — the file is read in this browser and written straight into your records.</p>',
+    '<button class="btn" data-act="close-modal">Cancel</button>', true);
+
+  const fi = document.getElementById("imp-file");
+  if(fi) fi.addEventListener("change", async function(){
+    const files = Array.prototype.slice.call(fi.files || []);
+    if(!files.length) return;
+    const loaded = [];
+    for(let i = 0; i < files.length; i++){
+      try{ loaded.push({name: files[i].name, text: await files[i].text()}); }
+      catch(e){ toast("Couldn't read " + files[i].name + ".", true); }
+    }
+    if(!loaded.length) return;
+    imp.files = loaded; imp.idx = 0;
+    loadImpFile();
+  });
+}
+
+function loadImpFile(){
+  const f = imp.files[imp.idx];
+  const rows = parseCSV(f.text);
+  if(rows.length < 2){
+    toast(f.name + " has no data rows.", true);
+    return nextImpFile();
+  }
+  imp.name = f.name;
+  imp.headers = rows[0].map(function(h){ return String(h).trim(); });
+  imp.rows = rows.slice(1);
+  imp.kind = detectKind(imp.headers);
+  imp.map = autoMap(imp.headers, IMPORT_SPECS[imp.kind]);
+  imp.stage = "map";
+  renderImport();
+}
+function nextImpFile(){
+  imp.idx++;
+  if(imp.idx < imp.files.length) loadImpFile();
+  else { imp.stage = "done"; renderImport(); }
+}
+
+function renderImpMap(){
+  const spec = IMPORT_SPECS[imp.kind];
+  const opts = function(sel){
+    return '<option value="">— skip —</option>' + imp.headers.map(function(h, i){
+      return '<option value="' + i + '"' + (sel === i ? " selected" : "") + '>' + esc(h || ("Column " + (i+1))) + '</option>';
+    }).join("");
+  };
+  const sample = function(i){
+    if(i == null) return '<span class="muted">—</span>';
+    for(let r = 0; r < Math.min(6, imp.rows.length); r++){
+      const v = imp.rows[r][i];
+      if(v != null && String(v).trim() !== "") return esc(String(v).slice(0, 40));
+    }
+    return '<span class="muted">(blank)</span>';
+  };
+  const mapped = Object.keys(imp.map).length;
+  const rowsHtml = Object.keys(spec.fields).map(function(f){
+    return '<tr><td class="strong" style="white-space:nowrap">' + esc(spec.fields[f].label) + '</td>' +
+      '<td><select data-impmap="' + f + '">' + opts(imp.map[f]) + '</select></td>' +
+      '<td class="muted" style="font-size:12px">' + sample(imp.map[f]) + '</td></tr>';
+  }).join("");
+
+  const has = spec.need.some(function(f){ return imp.map[f] != null; });
+  const fileNote = imp.files.length > 1
+    ? ' · file ' + (imp.idx + 1) + ' of ' + imp.files.length : '';
+
+  openModal("Import · " + imp.name,
+    '<div style="display:flex; flex-direction:column; gap:6px">' +
+      '<div class="eyebrow">Step 2 of 3 · Check the columns' + esc(fileNote) + '</div>' +
+      '<p style="margin:0; line-height:1.6">Read <b>' + imp.rows.length + '</b> row' + (imp.rows.length===1?"":"s") +
+      ' and matched <b>' + mapped + '</b> of ' + imp.headers.length + ' columns automatically. ' +
+      'Fix anything that landed in the wrong place before importing.</p>' +
+    '</div>' +
+    '<label class="fld"><span>These rows are</span><select id="imp-kind" data-act-change="kind">' +
+      Object.keys(IMPORT_SPECS).map(function(k){
+        return '<option value="' + k + '"' + (k === imp.kind ? " selected" : "") + '>' + IMPORT_SPECS[k].label + '</option>';
+      }).join("") + '</select></label>' +
+    (has ? "" : '<p style="margin:0; color:var(--crit); font-size:13px">Nothing is mapped to a name or number yet — ' +
+      'pick the right record type above, or set the columns by hand.</p>') +
+    '<div class="tw" style="border:1px solid var(--line); border-radius:var(--r); max-height:46vh; overflow-y:auto">' +
+      '<table><thead><tr><th>Field</th><th>CSV column</th><th>First value</th></tr></thead>' +
+      '<tbody>' + rowsHtml + '</tbody></table></div>' +
+    '<label class="chk"><input type="checkbox" id="imp-skipdupes" checked>Skip records that already exist</label>',
+    '<button class="btn" data-act="close-modal">Cancel</button>' +
+      (imp.files.length > 1 ? '<button class="btn" data-act="imp-skipfile">Skip this file</button>' : "") +
+      '<button class="btn primary" data-act="imp-run"' + (has ? "" : " disabled") + '>Import ' + imp.rows.length + ' row' + (imp.rows.length===1?"":"s") + '</button>',
+    true);
+
+  Array.prototype.forEach.call($("#sheet").querySelectorAll("[data-impmap]"), function(sel){
+    sel.addEventListener("change", function(){
+      const f = sel.dataset.impmap;
+      if(sel.value === "") delete imp.map[f];
+      else imp.map[f] = Number(sel.value);
+      renderImport();
+    });
+  });
+  const kindSel = document.getElementById("imp-kind");
+  if(kindSel) kindSel.addEventListener("change", function(){
+    imp.kind = kindSel.value;
+    imp.map = autoMap(imp.headers, IMPORT_SPECS[imp.kind]);
+    renderImport();
+  });
+}
+
+function renderImpDone(){
+  const r = imp.results;
+  const total = r.reduce(function(s,x){ return s + x.created; }, 0);
+  const body = r.length
+    ? '<div class="tw"><table><thead><tr><th>File</th><th>As</th><th class="num">Imported</th>' +
+      '<th class="num">Duplicates</th><th class="num">Skipped</th></tr></thead><tbody>' +
+      r.map(function(x){
+        return '<tr><td class="wrap">' + esc(x.name) + '</td><td>' + esc(IMPORT_SPECS[x.kind].label) + '</td>' +
+          '<td class="num strong">' + x.created + '</td>' +
+          '<td class="num muted">' + x.dupes + '</td>' +
+          '<td class="num muted">' + x.skipped + '</td></tr>';
+      }).join("") + '</tbody></table></div>' +
+      (r.some(function(x){ return x.madeCustomers; })
+        ? '<p class="muted" style="margin:0; font-size:12.5px">Customers named on jobs or invoices that had no record yet were created automatically.</p>' : "") +
+      '<p class="muted" style="margin:0; font-size:12.5px">Imported jobs and invoices carry their Housecall Pro total as a single line item, ' +
+      'because the CSV exports totals rather than the individual lines. Open any record to break it back out.</p>'
+    : '<p style="margin:0">Nothing was imported.</p>';
+
+  openModal("Import complete",
+    '<div style="display:flex; flex-direction:column; gap:6px">' +
+      '<div class="eyebrow">Step 3 of 3 · Result</div>' +
+      '<p style="margin:0; font-size:15px"><b>' + total + '</b> record' + (total===1?"":"s") + ' added.</p>' +
+    '</div>' + body,
+    '<button class="btn primary" data-act="imp-finish">Done</button>', true);
+}
+
+/* ---------- the import itself ---------- */
+async function runImportFile(){
+  const spec = IMPORT_SPECS[imp.kind];
+  const skipDupes = chk("imp-skipdupes");
+  const get = function(row, f){
+    const i = imp.map[f];
+    if(i == null) return "";
+    const v = row[i];
+    return v == null ? "" : String(v).trim();
+  };
+
+  const custIndex = {};
+  list("customers").forEach(function(c){ custIndex[normName(c.name)] = c; });
+  const madeCustomers = [];
+  function ensureCustomer(name){
+    const key = normName(name);
+    if(!key) return null;
+    if(custIndex[key]) return custIndex[key];
+    const c = {id: uid(), name: name.trim(), phone:"", email:"", address:"", source:"", notes:"",
+               createdAt: new Date().toISOString(), importedFrom:"housecallpro"};
+    custIndex[key] = c; madeCustomers.push(c);
+    return c;
+  }
+  const usedNums = {};
+  list(imp.kind === "customers" ? "jobs" : imp.kind).forEach(function(d){ usedNums[d.number] = true; });
+  const existingRefs = {};
+  ["jobs","invoices","estimates"].forEach(function(coll){
+    list(coll).forEach(function(d){ if(d.srcRef) existingRefs[d.srcRef] = true; });
+  });
+
+  let created = 0, dupes = 0, skipped = 0;
+  const out = [];
+  const base = imp.kind === "jobs" ? 1000 : imp.kind === "invoices" ? 2000 : 3000;
+  let seq = nextNumber(imp.kind === "customers" ? "jobs" : imp.kind, base);
+  function takeNumber(raw){
+    const n = parseInt(String(raw).replace(/\D/g, ""), 10);
+    if(isFinite(n) && n > 0 && !usedNums[n]){ usedNums[n] = true; return n; }
+    while(usedNums[seq]) seq++;
+    usedNums[seq] = true;
+    return seq++;
+  }
+
+  imp.rows.forEach(function(row){
+    if(imp.kind === "customers"){
+      let name = get(row, "name");
+      if(!name) name = (get(row,"firstName") + " " + get(row,"lastName")).trim();
+      if(!name){ skipped++; return; }
+      if(custIndex[normName(name)]){ if(skipDupes){ dupes++; return; } }
+      let addr = get(row, "address");
+      const bits = [get(row,"city"), get(row,"state"), get(row,"zip")].filter(Boolean);
+      if(bits.length) addr = [addr, bits.join(", ")].filter(Boolean).join(", ");
+      const c = {
+        id: uid(), name: name, phone: get(row,"phone"), email: get(row,"email"),
+        address: addr, source: get(row,"source"), notes: get(row,"notes"),
+        createdAt: new Date().toISOString(), importedFrom: "housecallpro"
+      };
+      custIndex[normName(name)] = c;
+      out.push(c); created++;
+      return;
+    }
+
+    const custName = get(row, "customer");
+    const cust = custName ? ensureCustomer(custName) : null;
+    const rawNum = get(row, "number");
+    const ref = "hcp:" + imp.kind + ":" + (rawNum || "");
+    if(rawNum && existingRefs[ref] && skipDupes){ dupes++; return; }
+    const total = parseMoney(get(row, "total"));
+    const title = get(row, "title") || (imp.kind === "jobs" ? "Imported job" : "Imported " + imp.kind.replace(/s$/, ""));
+
+    if(imp.kind === "jobs"){
+      if(!cust && !title){ skipped++; return; }
+      out.push({
+        id: uid(), number: takeNumber(rawNum),
+        type: mapWorkType(get(row,"type"), title),
+        customerId: cust ? cust.id : "", title: title,
+        date: parseDateLoose(get(row,"date")),
+        start: parseTimeLoose(get(row,"start")), end: parseTimeLoose(get(row,"end")),
+        endDate: "", address: get(row,"address"), address2: get(row,"address2"),
+        crew: "", trucks: "", permit:false,
+        stairsFrom:false, stairsTo:false, elevator:false, longCarry:false, packing:false,
+        status: mapJobStatus(get(row,"status")),
+        items: total ? [{desc: title, qty:1, unit:"flat", rate: total, taxable:false,
+                         note:"Imported total from Housecall Pro"}] : [],
+        phases: [], inventory: [], discount: 0, notes: get(row,"notes"),
+        createdAt: new Date().toISOString(), srcRef: ref, importedFrom: "housecallpro"
+      });
+      created++; return;
+    }
+
+    if(imp.kind === "invoices"){
+      if(!cust && !total){ skipped++; return; }
+      let paid = parseMoney(get(row, "paid"));
+      const bal = get(row,"balance") ? parseMoney(get(row,"balance")) : null;
+      if(!paid && bal != null && total) paid = Math.max(0, total - bal);
+      const st = String(get(row,"status")).toLowerCase();
+      if(!paid && /paid|closed/.test(st) && !/unpaid|partial/.test(st)) paid = total;
+      const payments = paid > 0
+        ? [{amount: Math.min(paid, total || paid), date: parseDateLoose(get(row,"issuedAt")) || todayISO(),
+            method: "Imported", note: "Recorded in Housecall Pro"}]
+        : [];
+      const jobNum = parseInt(String(get(row,"jobNumber")).replace(/\D/g,""), 10);
+      const linked = isFinite(jobNum) ? list("jobs").filter(function(j){ return j.number === jobNum; })[0] : null;
+      out.push({
+        id: uid(), number: takeNumber(rawNum),
+        customerId: cust ? cust.id : "", jobId: linked ? linked.id : "",
+        items: total ? [{desc: title, qty:1, unit:"flat", rate: total, taxable:false,
+                         note:"Imported total from Housecall Pro"}] : [],
+        discount: 0,
+        issuedAt: parseDateLoose(get(row,"issuedAt")) || todayISO(),
+        dueDate: parseDateLoose(get(row,"dueDate")) || "",
+        payments: payments, sent: true, notes: get(row,"notes"),
+        createdAt: new Date().toISOString(), srcRef: ref, importedFrom: "housecallpro"
+      });
+      created++; return;
+    }
+
+    // estimates
+    if(!cust && !total){ skipped++; return; }
+    out.push({
+      id: uid(), number: takeNumber(rawNum),
+      type: mapWorkType(get(row,"type"), title),
+      customerId: cust ? cust.id : "", title: title,
+      status: mapEstStatus(get(row,"status")),
+      sentAt: null, validUntil: parseDateLoose(get(row,"validUntil")) || "",
+      depositPct: settings().depositPct, discount: 0, notes: get(row,"notes"),
+      items: total ? [{desc: title, qty:1, unit:"flat", rate: total, taxable:false,
+                       note:"Imported total from Housecall Pro"}] : [],
+      createdAt: new Date().toISOString(), srcRef: ref, importedFrom: "housecallpro"
+    });
+    created++;
+  });
+
+  if(madeCustomers.length) await bulkPut("customers", madeCustomers);
+  if(out.length) await bulkPut(imp.kind, out);
+
+  imp.results.push({name: imp.name, kind: imp.kind, created: created, dupes: dupes,
+                    skipped: skipped, madeCustomers: madeCustomers.length});
+  render();
+}
+
+/* ==========================================================================
+   Landing page — what this app is, for anyone opening it cold
+   ========================================================================== */
+const LAND_KEY = "kjc_jobsite_landed_v1";
+
+function landSeen(){
+  try{ return localStorage.getItem(LAND_KEY) === "1"; }catch(e){ return false; }
+}
+function markLandSeen(){
+  try{ localStorage.setItem(LAND_KEY, "1"); }catch(e){ /* private mode — just don't remember */ }
+}
+function showLanding(){
+  tourEnd();
+  closeModal();
+  renderLanding();
+  $("#landing").classList.add("on");
+  $("#app").hidden = true;
+  window.scrollTo(0, 0);
+}
+function enterApp(){
+  markLandSeen();
+  $("#landing").classList.remove("on");
+  $("#app").hidden = false;
+  window.scrollTo(0, 0);
+  render();
+}
+
+const LP_FEATURES = [
+  ["est","Estimates that become jobs",
+   "Build a quote off your price book, send it, then approve it straight into a booked job with every line item already attached."],
+  ["cal","A week you can read at a glance",
+   "Seven-day board with each booking in place: start and finish times, the customer, the job, and whether it is renovation or moving work."],
+  ["tool","Built for both trades",
+   "Renovation jobs carry permits and a phase checklist. Moving jobs carry origin, destination, trucks, stairs, elevators and a room-by-room inventory."],
+  ["inv","Invoices that keep their own score",
+   "Draft, Sent, Part paid, Overdue and Paid are worked out from the payments and the due date. You never set a status by hand, so it is never wrong."],
+  ["chart","Know what you actually collected",
+   "Deposits, part payments and balances roll up into outstanding, overdue, and a six-month record of money that really landed."],
+  ["up","Bring your old data with you",
+   "Import customers, jobs, invoices and estimates from Housecall Pro CSV exports. Columns are matched for you and repeat imports are skipped."]
+];
+const LP_STEPS = [
+  ["Quote it","Pick services off the price book, set quantities, add a deposit, and send the estimate."],
+  ["Book it","Approve the estimate and the job drops onto the week board with its pricing intact."],
+  ["Work it","Tick off phases or rooms as the crew clears them, and add change orders as they come up."],
+  ["Bill it","Invoice the job, record the deposit and the balance, and watch the status settle itself."]
+];
+
+function lpMock(){
+  return '<div class="lp-mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span>dashboard</span></div>' +
+    '<div class="inner">' +
+      '<div class="mrow">' +
+        '<div class="mt"><u>Booked</u><b>6</b></div>' +
+        '<div class="mt good"><u>Collected</u><b>$24,380</b></div>' +
+        '<div class="mt crit"><u>Overdue</u><b>$2,205</b></div>' +
+      '</div>' +
+      '<div class="mbar"><i style="height:38%"></i><i style="height:56%"></i><i style="height:31%"></i>' +
+        '<i style="height:72%"></i><i style="height:49%"></i><i style="height:92%"></i></div>' +
+      '<div class="mline"><em>TUE</em><strong>Master bath remodel</strong><span class="tag reno">Reno</span></div>' +
+      '<div class="mline mv"><em>FRI</em><strong>Studio move + storage</strong><span class="tag moving">Moving</span></div>' +
+    '</div></div>';
+}
+
+function renderLanding(){
+  const s = settings();
+  const name = s.businessName || "KJC Contracting";
+  const chip = initials(name);
+
+  const nav =
+    '<header class="lp-nav"><div class="lp-wrap">' +
+      '<div class="lp-logo"><span class="chip">' + esc(chip) + '</span>' + esc(name) + '</div>' +
+      '<nav class="lp-links"><a href="#lp-what">What it does</a><a href="#lp-how">How it works</a><a href="#lp-move">Switching over</a></nav>' +
+      '<div class="lp-cta">' +
+        '<button class="btn" data-act="land-open">Open the app</button>' +
+        '<button class="btn primary" data-act="land-demo">' + ico("play") + 'See it in action</button>' +
+      '</div>' +
+    '</div></header>';
+
+  const hero =
+    '<section class="lp-hero"><div class="lp-wrap">' +
+      '<div>' +
+        '<div class="lp-kicker"><b>Field ready</b> Renovations &amp; moving, one crew</div>' +
+        '<h1>Quote it. Book it. <em>Get paid.</em></h1>' +
+        '<p class="lp-sub">' + esc(name) + ' runs its whole back office here: estimates, the week\u2019s schedule, ' +
+          'job checklists, invoices and payments \u2014 in a single page, with nothing to install and no monthly bill.</p>' +
+        '<div class="lp-acts">' +
+          '<button class="btn primary big" data-act="land-demo">' + ico("play") + 'See it in action</button>' +
+          '<button class="btn big" data-act="land-open">Start with my own data' + ico("arrow") + '</button>' +
+        '</div>' +
+        '<div class="lp-trust">' +
+          '<span>' + ico("check") + 'No account, no signup</span>' +
+          '<span>' + ico("check") + 'Your records stay on your device</span>' +
+          '<span>' + ico("check") + 'Works on the phone, on site</span>' +
+        '</div>' +
+      '</div>' + lpMock() +
+    '</div></section>';
+
+  const what =
+    '<section class="lp-sec alt" id="lp-what"><div class="lp-wrap">' +
+      '<div class="lp-head"><div class="eyebrow">What it does</div>' +
+        '<h2>Everything a one-crew contractor has to keep straight</h2>' +
+        '<p>Not a scaled-down version of software built for a 40-truck fleet. Six things, each one doing the ' +
+        'job a renovation-and-moving outfit actually needs it to do.</p></div>' +
+      '<div class="lp-grid">' + LP_FEATURES.map(function(f){
+        return '<article class="lp-feat"><span class="ic">' + ico(f[0]) + '</span>' +
+          '<h3>' + esc(f[1]) + '</h3><p>' + esc(f[2]) + '</p></article>';
+      }).join("") + '</div>' +
+    '</div></section>';
+
+  const how =
+    '<section class="lp-sec" id="lp-how"><div class="lp-wrap">' +
+      '<div class="lp-head"><div class="eyebrow">How it works</div>' +
+        '<h2>One loop, start to finish</h2>' +
+        '<p>Every record hands off to the next one, so nothing gets typed twice and nothing falls between the quote and the cheque.</p></div>' +
+      '<div class="lp-steps">' + LP_STEPS.map(function(st2, i){
+        return '<div class="lp-step"><span class="n">' + (i+1) + '</span><h3>' + esc(st2[0]) + '</h3><p>' + esc(st2[1]) + '</p></div>';
+      }).join("") + '</div>' +
+    '</div></section>';
+
+  const band =
+    '<section class="lp-sec alt" id="lp-move"><div class="lp-wrap"><div class="lp-band">' +
+      '<div><h2>Already on Housecall Pro?</h2>' +
+      '<p>Export your customers, jobs, invoices and estimates as CSV and bring them all across in one pass. ' +
+      'The importer matches the columns itself, lets you correct anything it got wrong, and skips records you have already brought over.</p></div>' +
+      '<div class="acts">' +
+        '<button class="btn" data-act="land-import">' + ico("up") + 'Import my CSV exports</button>' +
+        '<button class="btn out" data-act="land-demo">' + ico("play") + 'See it in action first</button>' +
+      '</div>' +
+    '</div></div></section>';
+
+  const foot =
+    '<footer class="lp-foot"><div class="lp-wrap">' +
+      '<span>' + esc(name) + ' \u00b7 ' + esc(s.tagline || "Renovations & Moving") + '</span>' +
+      '<span class="sp">Runs entirely in your browser. Nothing is sent anywhere.</span>' +
+    '</div></footer>';
+
+  $("#landing").innerHTML = nav + hero + what + how + band + foot;
+}
+
+/* ==========================================================================
+   Guided tour — walks the sample company so the app explains itself
+   ========================================================================== */
+const TOUR = [
+  {view:"dashboard", sel:'[data-tour="tiles"]',
+   t:"Five numbers, every morning",
+   b:"What is booked this week, what came in, what is still owed, what is late, and how much quoting is sitting with customers unanswered."},
+  {view:"dashboard", sel:'[data-tour="attention"]',
+   t:"The chase list writes itself",
+   b:"Overdue invoices, finished jobs nobody has billed, and estimates that have gone quiet all surface here. Click any line to jump straight to it."},
+  {view:"schedule", sel:'[data-tour="week"]',
+   t:"The week, at a glance",
+   b:"Blue cards are renovation work, grey are moves. Tap the plus on any day to book something without leaving the board."},
+  {view:"jobs", sel:'[data-tour="table"]',
+   t:"Every job, with its money attached",
+   b:"Status, type, date, the invoice it produced, and the value of the work \u2014 one row per job, searchable and filterable."},
+  {view:"job", id:function(){ const j = list("jobs").filter(function(x){ return x.status === "in_progress"; })[0] || list("jobs")[0]; return j ? j.id : null; },
+   sel:'#page .steps',
+   t:"Move a job along in one tap",
+   b:"Unscheduled, Scheduled, In progress, Completed. Marking it complete stamps the date and reminds you on the dashboard to invoice it."},
+  {view:"invoices", sel:'[data-tour="table"]',
+   t:"Status you never have to set",
+   b:"Part paid, Overdue and Paid are calculated from the payments recorded against the invoice and its due date \u2014 so the list is never stale."},
+  {view:"settings", sel:'[data-act="imp-open"]',
+   t:"Bring Housecall Pro across",
+   b:"Drop in your CSV exports and the importer maps the columns, creates missing customers, and skips anything already imported."},
+  {view:"dashboard", sel:null,
+   t:"That is the whole loop",
+   b:"Everything you just saw is live sample data \u2014 edit it, delete it, or wipe it from Settings and start on your own book of business."}
+];
+
+let tourIx = -1;
+const tourOn = function(){ return tourIx >= 0; };
+
+async function demoStart(){
+  const fresh = !list("jobs").length && !list("customers").length && !list("estimates").length;
+  if(fresh) await doSeedDemo();
+  go("dashboard");
+  tourStart();
+}
+function tourStart(){
+  if(!list("jobs").length){
+    toast("Load the sample company first — the tour needs something to point at.", true);
+    return;
+  }
+  tourIx = 0;
+  tourShow();
+}
+function tourEnd(){
+  if(!tourOn()) return;
+  tourIx = -1;
+  $("#tourhole").classList.remove("on");
+  $("#tourcard").classList.remove("on");
+  document.removeEventListener("scroll", tourPlace, true);
+  window.removeEventListener("resize", tourPlace);
+  renderNav();
+}
+function tourStep(d){
+  const n = tourIx + d;
+  if(n < 0) return;
+  if(n >= TOUR.length){ tourEnd(); toast("Tour done. Settings has a one-click reset when you want a clean slate."); return; }
+  tourIx = n;
+  tourShow();
+}
+function tourCardHtml(s){
+  const dots = TOUR.map(function(_, i){ return '<i class="' + (i === tourIx ? "on" : "") + '"></i>'; }).join("");
+  return '<div class="eyebrow">' + ico("play") + 'Guided tour · ' + (tourIx + 1) + ' of ' + TOUR.length + '</div>' +
+    '<h3>' + esc(s.t) + '</h3><p>' + esc(s.b) + '</p>' +
+    '<div class="tfoot"><div class="dots">' + dots + '</div>' +
+    (tourIx > 0 ? '<button class="btn sm" data-act="tour-prev">Back</button>' : '') +
+    '<button class="btn ghost sm" data-act="tour-end">Close</button>' +
+    '<button class="btn primary sm" data-act="tour-next">' +
+      (tourIx === TOUR.length - 1 ? "Finish" : "Next") + '</button></div>';
+}
+function tourShow(){
+  const s = TOUR[tourIx];
+  const id = s.id ? s.id() : null;
+  if(s.view && (view.name !== s.view || (id && view.id !== id))) go(s.view, id);
+  renderNav();
+  $("#tourcard").innerHTML = tourCardHtml(s);
+  $("#tourcard").classList.add("on");
+  document.addEventListener("scroll", tourPlace, true);
+  window.addEventListener("resize", tourPlace);
+  const el = s.sel ? document.querySelector(s.sel) : null;
+  if(el && el.scrollIntoView) el.scrollIntoView({block:"center", behavior:"smooth"});
+  tourPlace();
+  setTimeout(tourPlace, 90);
+  setTimeout(tourPlace, 420);   // after any smooth scroll settles
+}
+function tourPlace(){
+  if(!tourOn()) return;
+  const s = TOUR[tourIx];
+  const hole = $("#tourhole"), card = $("#tourcard");
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const cw = card.offsetWidth || 340, ch = card.offsetHeight || 200;
+  const el = s.sel ? document.querySelector(s.sel) : null;
+  if(!el){
+    hole.classList.remove("on");
+    card.style.left = Math.round(Math.max(12, (vw - cw) / 2)) + "px";
+    card.style.top = Math.round(Math.max(12, (vh - ch) / 2)) + "px";
+    return;
+  }
+  const r = el.getBoundingClientRect();
+  const pad = 6;
+  hole.classList.add("on");
+  hole.style.left = Math.round(r.left - pad) + "px";
+  hole.style.top = Math.round(r.top - pad) + "px";
+  hole.style.width = Math.round(r.width + pad * 2) + "px";
+  hole.style.height = Math.round(r.height + pad * 2) + "px";
+
+  let top = r.bottom + 16;
+  if(top + ch > vh - 12){
+    if(r.top - ch - 16 >= 12) top = r.top - ch - 16;
+    else top = Math.max(12, vh - ch - 12);
+  }
+  const left = Math.max(12, Math.min(vw - cw - 12, r.left));
+  card.style.left = Math.round(left) + "px";
+  card.style.top = Math.round(top) + "px";
+}
+
 /* ==========================================================================
    Boot
    ========================================================================== */
 render();
 initStore();
+if(landSeen()) enterApp(); else showLanding();
 (async function(){
   const inViewer = !!(window.claude && typeof window.claude.use === "function");
   const blobOk = typeof Blob === "function" && typeof URL !== "undefined" && !!URL.createObjectURL;
@@ -2509,5 +3600,6 @@ initStore();
   if(canDownload && loaded) render();
 })();
 </script>
+
 </body>
 </html>

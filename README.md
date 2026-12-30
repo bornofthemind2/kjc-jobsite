@@ -4,6 +4,27 @@ Job, estimate and invoice management for an independent renovation and moving
 contractor. One self-contained HTML file — no build step, no dependencies, no
 server code.
 
+## What a first-time visitor sees
+
+The first visit opens a **welcome page** explaining what the app is for, with two
+ways in:
+
+- **See it in action** — loads a sample company (5 customers, 6 jobs, 4 invoices,
+  3 estimates, a 29-line price book) and runs an eight-step guided tour that
+  walks the dashboard, schedule, job detail, invoices and the importer.
+- **Start with my own data** — goes straight to an empty app.
+
+After that first visit the app opens directly. The tour can be replayed from the
+sidebar ("Take the 60-second tour") or from **Settings → Show me around**, which
+also reopens the welcome page. Sample data is removed by **Settings → Erase
+everything**.
+
+## Editing it
+
+`index.html` is generated — edit `jobsite.html` (the artifact source) and run
+`node build.js`, which wraps it in a standalone `<html>` document and refuses to
+write the file if the script does not parse.
+
 ## Deploying to Render
 
 ### 1. Create an empty repo on GitHub
