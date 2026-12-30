@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: kjc-jobsite
+    name: bookedsolid
     runtime: static
     staticPublishPath: .
     pullRequestPreviewsEnabled: false

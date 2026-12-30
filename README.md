@@ -1,4 +1,4 @@
-# KJC Jobsite
+# BookedSolid
 
 Job, estimate and invoice management for an independent renovation and moving
 contractor. One self-contained HTML file — no build step, no dependencies, no
@@ -25,6 +25,20 @@ everything**.
 `node build.js`, which wraps it in a standalone `<html>` document and refuses to
 write the file if the script does not parse.
 
+## A note on the old name
+
+The app is called **BookedSolid**. The GitHub repo, the Render service and the
+browser storage keys are all still named `kjc-jobsite` / `kjc_jobsite_*`:
+
+- Renaming the **storage keys** would orphan every record already saved in a
+  browser, so they stay as they are. Nobody sees them.
+- Renaming the **repo and the Render service** is safe but changes the live URL
+  from `kjc-jobsite-app.onrender.com`. Do it from the GitHub and Render
+  settings pages if you want the URL to match; nothing in the code depends on
+  either name.
+
+The instructions below use the existing names so they keep working as written.
+
 ## Deploying to Render
 
 ### 1. Create an empty repo on GitHub
@@ -44,7 +58,7 @@ file, then run:
 ```bash
 git init
 git add -A
-git commit -m "KJC Jobsite"
+git commit -m "BookedSolid"
 git branch -M main
 git remote add origin https://github.com/bornofthemind2/kjc-jobsite.git
 git push -u origin main
